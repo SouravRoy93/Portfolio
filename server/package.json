@@ -1,0 +1,17 @@
+{
+  "name": "ask-sourav-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chat service for Sourav Roy's portfolio — proxies to the Anthropic API with the key held server-side.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

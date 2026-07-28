@@ -1,0 +1,36 @@
+## Render Blueprint — deploys both services in one go.
+## In Render: New → Blueprint → connect this repo.
+## You will be asked for ANTHROPIC_API_KEY (it is never stored in this file).
+
+services:
+  # 1. The portfolio itself — static, free, global CDN, always instant.
+  - type: web
+    name: sourav-portfolio
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./public
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+
+  # 2. The chat service — holds the API key, wakes on demand.
+  - type: web
+    name: sourav-portfolio-chat
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false          # you paste this in the Render dashboard
+      - key: ALLOWED_ORIGIN
+        sync: false          # e.g. https://sourav-portfolio.onrender.com
+      - key: MODEL
+        value: claude-haiku-4-5-20251001
