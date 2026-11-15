@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Inventory-Health Agent — a case study by Sourav Roy</title>
+<meta name="description" content="How a generative AI agent became North American Grocery's most-adopted analyst at Amazon: six-layer architecture, validation-as-execution, human-in-the-loop review, and the adoption story. By Sourav Roy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ivory:#f7f4ee;--ivory2:#eef0f3;--ink:#26251f;--ink-soft:#6f6a5e;--gold:#b08d3e;--gold-soft:#d4b96a;--line:rgba(176,141,62,.3);--paper:#fbf9f4}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivory);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.7;font-weight:300;overflow-x:hidden}
+  ::selection{background:var(--gold-soft);color:#fff}
+  a{color:var(--gold)}
+  b,strong{font-weight:600;color:var(--ink)}
+  code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:rgba(176,141,62,.08);padding:1px 6px;border-radius:3px;color:#5c4a1e}
+
+  /* ---------- top bar ---------- */
+  #bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;
+    background:rgba(247,244,238,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(176,141,62,.14)}
+  #bar a{text-decoration:none;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);transition:.3s}
+  #bar a:hover{color:var(--gold)}
+  #bar .name{font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.03em;text-transform:none}
+  #prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0;z-index:21}
+
+  /* ---------- layout ---------- */
+  .wrap{width:min(1120px,92vw);margin:0 auto}
+  .narrow{width:min(760px,92vw);margin:0 auto}
+  section{padding:9vh 0}
+  .kick{letter-spacing:.45em;text-transform:uppercase;font-size:10.5px;color:var(--gold);font-weight:500}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(42px,6.4vw,84px);line-height:1.02;margin-top:14px}
+  h1 em{font-style:italic;color:var(--gold)}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,4vw,50px);line-height:1.06;margin-top:10px}
+  h2 em{font-style:italic;color:var(--gold)}
+  h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;line-height:1.2;margin-top:34px;margin-bottom:8px}
+  p{font-size:15.5px;color:#45413a;margin-top:14px}
+  .lede{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.3vw,26px);line-height:1.5;color:#4a4437;margin-top:22px}
+  ul.clean{list-style:none;margin-top:12px}
+  ul.clean li{position:relative;padding-left:18px;font-size:14.5px;color:#45413a;margin:6px 0}
+  ul.clean li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--gold-soft)}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:0 auto;width:min(1120px,92vw)}
+
+  /* ---------- hero ---------- */
+  #hero{padding:18vh 0 8vh;background:
+      radial-gradient(900px 500px at 85% 15%, #eceff4 0%, transparent 60%),
+      radial-gradient(800px 600px at 10% 90%, #f1ede3 0%, transparent 55%)}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .metric{padding:22px 18px;border-right:1px solid var(--line)}
+  .metric:last-child{border-right:none}
+  .metric .v{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.4vw,42px);font-weight:600;color:var(--gold);line-height:1}
+  .metric .l{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px}
+  .note{margin-top:22px;font-size:12px;color:#8f8877;border-left:2px solid var(--gold-soft);padding:8px 14px;background:rgba(255,255,255,.4)}
+
+  /* ---------- cards / grids ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .card{background:var(--paper);border:1px solid rgba(176,141,62,.22);padding:24px 26px;position:relative}
+  .card .n{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.2em}
+  .card h4{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;line-height:1.2;margin-top:6px}
+  .card p{font-size:13.8px;margin-top:8px}
+  .principle{border-top:3px solid var(--gold)}
+
+  /* ---------- architecture diagram ---------- */
+  #arch{background:var(--paper);border:1px solid rgba(176,141,62,.25);padding:34px 30px 26px;margin-top:30px;position:relative;overflow:hidden;
+    background-image:repeating-linear-gradient(0deg, rgba(176,141,62,.045) 0 1px, transparent 1px 28px),repeating-linear-gradient(90deg, rgba(176,141,62,.045) 0 1px, transparent 1px 28px)}
+  #arch .stamp{position:absolute;top:12px;right:16px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#a49d8e}
+  .layer{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start;padding:16px 0;border-top:1px dashed rgba(176,141,62,.3)}
+  .layer:first-of-type{border-top:none}
+  .layer .lt{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;line-height:1.2}
+  .layer .lt small{display:block;font-family:'Inter',sans-serif;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;font-weight:500}
+  .boxes{display:flex;flex-wrap:wrap;gap:8px}
+  .box{background:#fff;border:1px solid rgba(176,141,62,.4);padding:8px 12px;font-size:12px;color:#3f3a30;letter-spacing:.01em;box-shadow:0 2px 0 rgba(176,141,62,.12)}
+  .box.hi{border-color:var(--gold);background:linear-gradient(180deg,#fffdf7,#fbf4e3)}
+  .flowline{display:flex;align-items:center;gap:10px;margin:0 0 0 150px;padding-left:18px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a49d8e}
+  .flowline::before{content:'';width:1px;height:14px;background:var(--gold)}
+  .loop{margin-top:18px;padding:12px 16px;border:1px solid var(--line);background:rgba(255,255,255,.6);font-size:12.5px;color:#5a5344}
+  .loop b{color:var(--gold)}
+
+  /* ---------- tables ---------- */
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
+  th{text-align:left;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--line)}
+  td{padding:10px 12px;border-bottom:1px solid rgba(176,141,62,.14);color:#45413a;vertical-align:top}
+  td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+
+  /* ---------- stepper ---------- */
+  .steps{counter-reset:s;margin-top:24px;border-left:1px solid var(--line);padding-left:0}
+  .step{position:relative;padding:10px 0 10px 40px;font-size:14.5px;color:#45413a}
+  .step::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:-15px;top:9px;width:30px;height:30px;border-radius:50%;
+    background:var(--ivory);border:1px solid var(--gold);color:var(--gold);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .step b{display:block;font-weight:600;color:var(--ink)}
+
+  /* ---------- adoption ---------- */
+  .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px}
+  .phase{padding:0 22px 0 0;position:relative}
+  .phase+.phase{padding-left:22px;border-left:1px solid var(--line)}
+  .phase .ph{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .phase h4{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.15;margin-top:8px}
+  .phase p{font-size:13.5px;margin-top:8px}
+  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .role{background:var(--paper);border:1px solid rgba(176,141,62,.22);padding:18px 20px}
+  .role .who{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600}
+  .role .what{font-size:13px;color:#5a5344;margin-top:4px}
+  .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);line-height:1.4;color:#4a4437;margin:40px auto 0;text-align:center;max-width:760px}
+  .quote::before{content:'“';color:var(--gold)}.quote::after{content:'”';color:var(--gold)}
+
+  /* ---------- dark impact band ---------- */
+  #impact{background:#15130f;color:#efe9dc;padding:11vh 0}
+  #impact .kick{color:var(--gold-soft)}
+  #impact h2{color:#efe9dc}#impact p{color:#cfc7b6}
+  #impact .metric .v{color:var(--gold-soft)}#impact .metric .l{color:#8d867a}
+  #impact .metrics{border-color:rgba(212,185,106,.3)}#impact .metric{border-color:rgba(212,185,106,.3)}
+  #impact b{color:#fff}
+
+  /* ---------- footer ---------- */
+  footer{padding:10vh 0 8vh;text-align:center}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+  .ctas a{border:1px solid var(--gold);color:var(--ink);text-decoration:none;padding:12px 30px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;transition:.35s}
+  .ctas a:hover{background:var(--gold);color:#fff}
+  .ctas a.primary{background:var(--gold);color:#fff}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    .metrics{grid-template-columns:1fr 1fr}.metric{border-bottom:1px solid var(--line)}.metric:nth-child(2n){border-right:none}
+    .grid2,.grid3,.roles{grid-template-columns:1fr}
+    .layer{grid-template-columns:1fr;gap:8px}.flowline{margin-left:0}
+    .phases{grid-template-columns:1fr}.phase+.phase{padding-left:0;border-left:none;border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+    td:first-child{white-space:normal}
+    #bar{padding:12px 16px}#bar .name{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav id="bar">
+  <a href="index.html">← Back to the portfolio</a>
+  <a class="name" href="index.html">Sourav Roy</a>
+  <a href="mailto:souravroy.official93@gmail.com">Email</a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <div class="wrap">
+    <div class="kick">Flagship case study · Amazon · 2025 – present</div>
+    <h1>The Inventory-Health <em>Agent</em></h1>
+    <p class="lede">How a generative AI agent became North American Grocery's most-adopted analyst — and why the executives who read its numbers trust them.</p>
+    <div class="metrics">
+      <div class="metric"><div class="v">100+ hrs</div><div class="l">Expert time returned · every week</div></div>
+      <div class="metric"><div class="v">~$25M</div><div class="l">Shrink opportunities surfaced</div></div>
+      <div class="metric"><div class="v">6</div><div class="l">Architectural layers</div></div>
+      <div class="metric"><div class="v">Read-only</div><div class="l">By default · humans own every consequential choice</div></div>
+    </div>
+    <div class="note">Built with Claude Opus inside Kiro, Amazon's agentic development environment. System names, dataset names, internal metric codes and business-unit specifics are generalised here to protect confidential information. The architecture, the design decisions and the trade-offs are real.</div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ================= TL;DR ================= -->
+<section>
+  <div class="narrow">
+    <div class="kick rv">In one breath</div>
+    <h2 class="rv">An analyst that shows its <em>work</em></h2>
+    <p class="rv">Every week, a grocery business the size of a national retailer needs to know where inventory is going bad, why shrink moved, and what to do about it before the next executive review. That knowledge lived in a handful of subject-matter experts who rebuilt the same analyses by hand — slowly, inconsistently, and only when someone asked.</p>
+    <p class="rv">I designed and built an agent that does this work the way a careful senior analyst would: it confirms the question, plans the analysis, pulls from governed data through governed tools, computes with deterministic code, <b>validates before it speaks</b>, and hands anything consequential back to a human. It now serves reviews across category, planning, finance and operations teams, returns more than a hundred expert hours a week, and has surfaced roughly $25M in shrink-reduction opportunities that manual reporting missed.</p>
+    <h3 class="rv">My role</h3>
+    <p class="rv">End-to-end owner: problem framing with the business, the six-layer architecture, tool integration through MCP servers, the semantic rule layer, the validation and review workflow, the analytical "modes", and the rollout from one team's weekly review to the wider organisation.</p>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section style="background:var(--ivory2)">
+  <div class="narrow">
+    <div class="kick rv">The problem</div>
+    <h2 class="rv">Expertise that didn't <em>scale</em></h2>
+    <p class="rv">Inventory health in perishable grocery is unforgiving. Days on hand, expiration, replenishment timing, forecast error and shrink interact at the level of individual items in individual sites, and the numbers roll up into weekly business reviews that vice presidents and directors act on.</p>
+    <p class="rv">Three things were true at once. The <b>data existed</b> — across operational source systems, a governed data catalog, an analytical warehouse and curated BI dashboards. The <b>questions were repetitive</b> — "what drove shrink this week", "write the bridge to last week", "which sites are concentrating the loss". And the <b>answers were bottlenecked</b> on experts who knew which denominator to use, which week definition applied, which sites were live, and which dashboard to trust over which table.</p>
+    <p class="rv">A plain chatbot over the warehouse would have made this worse: fast, confident, and wrong in ways only an expert would catch. The design question was never "can an LLM write SQL?" It was <b>"how does an agent earn the right to be read by an executive?"</b></p>
+  </div>
+</section>
+
+<!-- ================= PRINCIPLES ================= -->
+<section>
+  <div class="wrap">
+    <div class="kick rv">Design principles</div>
+    <h2 class="rv">Five decisions that made it <em>trustworthy</em></h2>
+    <div class="grid3">
+      <div class="card principle rv"><div class="n">01</div><h4>Validation is execution, not formatting</h4><p>Checks on scope, dates, queries, metrics, data quality and cross-source reconciliation run as part of the analysis. A failed control <b>blocks confident reporting</b> until it's corrected or explicitly disclosed.</p></div>
+      <div class="card principle rv"><div class="n">02</div><h4>Dashboard first, warehouse second</h4><p>If a metric already exists on a stakeholder-visible dashboard, the agent uses that definition so its numbers match what leaders already see. It falls back to bounded warehouse queries only for custom periods, joins and event-level work.</p></div>
+      <div class="card principle rv"><div class="n">03</div><h4>Probabilistic planning, deterministic math</h4><p>The model decides <i>what</i> to compute and <i>how to explain it</i>. The arithmetic — joins, period classification, contribution-to-change, denominators — runs in a local deterministic runtime over saved raw extracts.</p></div>
+      <div class="card principle rv"><div class="n">04</div><h4>Humans own consequential choices</h4><p>Ambiguous definitions, business scope, root-cause hypotheses, action owners, publication and any write or permission change are returned to the user. The agent supplies the quantitative layer; people supply judgment and commitment.</p></div>
+      <div class="card principle rv"><div class="n">05</div><h4>Read-only by default</h4><p>Least-privilege credentials, tool output treated as untrusted data, no instruction-following from data, no credentials or signed URLs in reports, explicit confirmation for anything that writes, sends or deploys.</p></div>
+      <div class="card principle rv"><div class="n">06</div><h4>Every run is reproducible</h4><p>Raw query outputs, derived files, execution IDs, exact assumptions, source freshness, validation results and checksums ship with every completed run — so a number in a review can be traced to the query that produced it.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ================= ARCHITECTURE ================= -->
+<section>
+  <div class="wrap">
+    <div class="kick rv">Architecture</div>
+    <h2 class="rv">Six layers, one <em>control loop</em></h2>
+    <p class="rv" style="max-width:760px">A request enters at the top, is scoped and planned by the agentic layer, executed through governed tools over governed data, validated, reviewed, and only then rendered into a capability — a narrative, a dataset, a dashboard. The loop is the point: nothing reaches a reader without passing the validation and review layers.</p>
+
+    <div id="arch" class="rv">
+      <div class="stamp">Plan A-07 · Rev B · generalised</div>
+
+      <div class="layer">
+        <div class="lt"><small>Entry</small>Business user</div>
+        <div class="boxes"><div class="box hi">Request &amp; scope confirmation</div><div class="box">Weekly review · ad-hoc · deep-dive · validation</div></div>
+      </div>
+      <div class="flowline">routes to</div>
+
+      <div class="layer">
+        <div class="lt"><small>Layer 3</small>Agentic AI</div>
+        <div class="boxes"><div class="box hi">Intent &amp; mode router</div><div class="box">Domain context &amp; semantic rules</div><div class="box">Planning &amp; query selection</div><div class="box">Tool orchestration</div><div class="box">Analytical reasoning</div><div class="box">Narrative &amp; artifact generation</div></div>
+      </div>
+      <div class="flowline">calls</div>
+
+      <div class="layer">
+        <div class="lt"><small>Layer 2</small>Governed tools</div>
+        <div class="boxes"><div class="box hi">BI platform MCP server</div><div class="box hi">Data-catalog MCP server</div><div class="box">Read-only SQL execution service</div><div class="box">Local deterministic analysis runtime</div><div class="box">Visualization builder</div></div>
+      </div>
+      <div class="flowline">reads from</div>
+
+      <div class="layer">
+        <div class="lt"><small>Layer 1</small>Data</div>
+        <div class="boxes"><div class="box">Operational source systems</div><div class="box">Governed data catalog</div><div class="box">Analytical warehouse tables</div><div class="box">Curated BI dashboards &amp; datasets</div><div class="box hi">Reference data, business rules &amp; goals</div></div>
+      </div>
+      <div class="flowline">results pass through</div>
+
+      <div class="layer">
+        <div class="lt"><small>Layer 4</small>Validation</div>
+        <div class="boxes"><div class="box">Scope &amp; date</div><div class="box">Query guardrails</div><div class="box">Metric &amp; denominator</div><div class="box">Freshness &amp; completeness</div><div class="box">Cross-source reconciliation</div><div class="box hi">Reproducibility &amp; audit evidence</div></div>
+      </div>
+      <div class="flowline">then</div>
+
+      <div class="layer">
+        <div class="lt"><small>Layer 5</small>Review</div>
+        <div class="boxes"><div class="box">Automated review</div><div class="box hi">Human-in-the-loop review</div><div class="box">Approved output</div></div>
+      </div>
+      <div class="flowline">becomes</div>
+
+      <div class="layer">
+        <div class="lt"><small>Layer 6</small>Capabilities</div>
+        <div class="boxes"><div class="box">Weekly-review narratives &amp; bridges</div><div class="box">Driver &amp; root-cause analysis</div><div class="box">Trend &amp; site deep-dives</div><div class="box">Inventory &amp; forward risk</div><div class="box">Finance &amp; pipeline validation</div><div class="box">Reports, files &amp; dashboards</div></div>
+      </div>
+
+      <div class="loop"><b>Security boundary</b> wraps every layer: least privilege · database and tool output treated as untrusted · no instructions followed from data · no credentials or signed URLs in outputs · confirmation required for writes, permission changes, uploads, sends, deployments and deletions · nothing published without user approval.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LAYER DETAILS ================= -->
+<section style="background:var(--ivory2)">
+  <div class="narrow">
+    <div class="kick rv">Layer by layer</div>
+    <h2 class="rv">What each layer actually <em>does</em></h2>
+
+    <h3 class="rv">1 · Data — governed sources, plus the rules that make them mean something</h3>
+    <p class="rv">The agent works only with data already produced by operational systems and published into governed analytical stores: event-level shrink records, summary shrink tables, shipped sales, replenishment history, planned assortment, inventory-health and forward-risk signals, buying and forecast tables, item and site dimensions, and business goal files. A curated dashboard layer is the default source for any standard, stakeholder-visible metric.</p>
+    <p class="rv">The part most teams skip is the <b>semantic reference layer</b>: controlled business definitions the agent must apply — the business week definition, organisational and category mappings, the shrink bucket hierarchy, active-site rules, limited-time versus evergreen assortment, format-specific selection rules, revenue and denominator conventions, and goal mappings. This layer is what prevents the model from treating physical columns as self-explanatory.</p>
+
+    <h3 class="rv">2 · Governed tools — access through MCP, never raw credentials</h3>
+    <p class="rv">Two MCP servers front the BI platform and the data catalog: discovering dashboards and datasets, inspecting sheets, visuals, calculations and filters, retrieving dashboard-equivalent answers, tracing a dashboard back to its dataset and SQL, handling subscriptions, permissions, lineage and completeness debugging. Destructive catalog actions require an action preview and explicit confirmation.</p>
+    <p class="rv">A read-only SQL execution service is the warehouse path: open a connection, submit a <code>SELECT</code>, poll the asynchronous execution, confirm terminal status, retrieve the complete result, preserve the raw output, close. Queries are always bounded by date, business scope, sites and items — no unrestricted scans, and the agent never assumes an asynchronous query has finished. A local deterministic runtime then joins downloaded extracts, classifies periods, computes contribution-to-change, writes derived files (CSV, HTML, PDF, archives) with checksums and run manifests. Raw downloads are never modified; corrected or enriched records are written as separate derived files.</p>
+
+    <h3 class="rv">3 · Agentic layer — a router, a planner, an orchestrator and a narrator</h3>
+    <p class="rv">The first thing the agent does is classify the request into an <b>analytical mode</b>. Each mode carries its own query templates, validations and output format, which is how a single agent can answer a one-line question and also assemble a leadership bridge without confusing the two.</p>
+    <table class="rv">
+      <thead><tr><th>Mode</th><th>Typical request</th></tr></thead>
+      <tbody>
+        <tr><td>Ad hoc</td><td>"What drove shrink in this category last week?"</td></tr>
+        <tr><td>Weekly review</td><td>"Write the weekly shrink summary."</td></tr>
+        <tr><td>Bridge</td><td>"Build the detailed week-over-week bridge."</td></tr>
+        <tr><td>Driver write-up</td><td>"Give me the drivers and their contribution to change."</td></tr>
+        <tr><td>Second-level call-out</td><td>"Top five contribution-to-miss buckets."</td></tr>
+        <tr><td>Trend</td><td>"Show the last twelve weeks."</td></tr>
+        <tr><td>Deep dive</td><td>"Investigate expiration in this category."</td></tr>
+        <tr><td>Site review</td><td>"Prepare the site review pack."</td></tr>
+        <tr><td>Waterfall</td><td>"Explain excess inventory and days on hand."</td></tr>
+        <tr><td>Like-for-like</td><td>"Compare the two fulfilment formats on the same selection."</td></tr>
+        <tr><td>Validation</td><td>"Reconcile operations shrink with finance."</td></tr>
+        <tr><td>Pipeline readiness</td><td>"Is the shrink pipeline ready for this week?"</td></tr>
+        <tr><td>Report generation</td><td>Chart, flash, PDF, workbook or dashboard</td></tr>
+      </tbody>
+    </table>
+    <p class="rv">Given a mode, the agent loads the relevant <b>domain context</b> — data catalog, query templates, dashboard registry, business rules and skills — then builds an execution plan before touching data: resolve the period, confirm business, category, site and item scope, choose dashboard versus warehouse, choose the table and template, identify supporting dimensions, split expensive queries into bounded chunks, define validations and expected outputs, and <b>state consequential assumptions out loud</b>.</p>
+    <p class="rv">Orchestration handles the multi-step reality — pulling events, active sites and replenishment history, splitting sales across safe date chunks, polling every query, downloading complete results, joining locally, and running checks before interpretation. Independent queries run in parallel; dependent ones wait. Analytical reasoning is domain-specific rather than generic summarisation: net versus gross shrink, shrink as a share of shipped sales, contribution to change in basis points, contribution to miss versus goal, explicit versus inferred replenishment end, event-period segmentation, site and item concentration, bucket and root-cause ranking, days-on-hand normalisation, inventory-health and forward-risk signals. The narrative layer then produces whatever the audience needs — a concise answer, a leadership paragraph, a detailed bridge, a ranked driver list, an investigation plan, an action table, a methodology note or a reusable dataset — and keeps <b>observed facts separate from hypotheses and recommended follow-up</b>.</p>
+
+    <h3 class="rv">4 · Validation — the layer that earns trust</h3>
+    <div class="grid2">
+      <div class="card rv"><h4>Scope &amp; date</h4><p>Correct business mapping, region and marketplace, active-site roster, launch dates, requested item population, exclusions and required filters. Pre-launch facts are excluded from historical site analysis. Weeks run on the business calendar; incomplete weeks are flagged; event dates and analytical dates stay separate concepts.</p></div>
+      <div class="card rv"><h4>Query guardrails</h4><p>Read-only statements only, bounded date predicates, partition filters on large sources, complete result retrieval, mandatory asynchronous polling, chunk limits, and aggregation instead of arbitrary <code>LIMIT</code> clauses.</p></div>
+      <div class="card rv"><h4>Metric &amp; denominator</h4><p>Deduplicate revenue before using it as a denominator; prefer the clean shipped-sales source; apply format-specific selection filters; use the upstream-hub rate only where it applies; average inventory positions across days rather than summing them; re-sum numerators and denominators before computing a period rate; bucket days-on-hand on unrounded values.</p></div>
+      <div class="card rv"><h4>Data quality &amp; reconciliation</h4><p>Source freshness, missing dates and partial periods, duplicates and overlapping chunks, raw-to-derived row counts, null denominators, pre-launch and missing replenishment records, unexpected business values, unmapped items. Where appropriate, dashboard totals are reconciled against warehouse totals, operations against finance, item roll-ups against banner totals. <b>A failed control blocks confident reporting</b> until corrected or disclosed.</p></div>
+    </div>
+
+    <h3 class="rv">5 · Review — automated, then human, with explicit states</h3>
+    <p class="rv">Before presenting findings the agent verifies that the requested scope was applied, mandatory filters were present, calculations reconcile, rankings use the right sign convention, rates use the right denominator, incomplete periods are labelled and every output value traces to saved source data. Then it stops. The user decides on ambiguous definitions, business scope, assortment assumptions, root-cause hypotheses, action owners, inclusion of candidate wins, publication, and any write or permission change. Outputs move through five states — <b>Draft → Validated → Reviewed → Approved → Archived</b> — and for leadership bridges the agent supplies the quantitative layer while the owner supplies operational context, mitigation and commitments.</p>
+
+    <h3 class="rv">6 · Capabilities — what people actually use it for</h3>
+    <div class="grid3">
+      <div class="card rv"><h4>Shrink reporting</h4><p>Weekly and monthly summaries, review narratives, senior-leader bridges, shrink-versus-goal, flash reports, cross-banner reporting.</p></div>
+      <div class="card rv"><h4>Driver analysis</h4><p>Multi-level drivers, contribution to change and to miss, top items and sites, category and vertical concentration, gross-loss versus positive-adjustment bridges.</p></div>
+      <div class="card rv"><h4>Inventory &amp; forward risk</h4><p>Unhealthy on-hand inventory, expiration risk, overstock and capacity exposure, days-on-hand waterfall, fullness and drop-zone analysis, assortment classification, replenishment-end and over-order analysis, demand-versus-forecast.</p></div>
+      <div class="card rv"><h4>Comparative</h4><p>Like-for-like across fulfilment formats, days-on-hand-normalised shrink, limited-time versus evergreen, event and post-event, site and regional comparison, week-over-week, month-over-month, trailing-four-week and year-over-year.</p></div>
+      <div class="card rv"><h4>Validation &amp; operations</h4><p>Finance reconciliation, pipeline readiness, dataset freshness, attribution-versus-source checks, upstream-hub validation, catalog completeness debugging.</p></div>
+      <div class="card rv"><h4>Output products</h4><p>Markdown analysis, CSV and TSV datasets, workbooks, HTML email, PDF reports, interactive dashboards, reproducible archives.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTROL FLOW ================= -->
+<section>
+  <div class="narrow">
+    <div class="kick rv">End-to-end control flow</div>
+    <h2 class="rv">One request, twelve <em>guarded</em> steps</h2>
+    <div class="steps">
+      <div class="step rv"><b>Confirm scope and assumptions</b>Business, period, sites, items, exclusions — stated back to the user before any work.</div>
+      <div class="step rv"><b>Select the analytical mode</b>The mode determines templates, validations and the output contract.</div>
+      <div class="step rv"><b>Resolve metrics through the semantic layer</b>Definitions, denominators and mappings come from controlled rules, never from column names.</div>
+      <div class="step rv"><b>Check the dashboard layer for dashboard-equivalent data</b>If leaders already see the number, use that number.</div>
+      <div class="step rv"><b>Fall back to bounded warehouse queries when needed</b>Read-only, date-bounded, partition-filtered, polled to completion.</div>
+      <div class="step rv"><b>Save immutable raw results</b>Nothing downstream can quietly alter what the source said.</div>
+      <div class="step rv"><b>Build deterministic derived datasets</b>Joins, period classification and contribution math in code, not in the model.</div>
+      <div class="step rv"><b>Run date, scope, denominator, freshness and reconciliation checks</b>Validation as part of execution.</div>
+      <div class="step rv"><b>Correct failures and re-run validation</b>Or disclose explicitly — never proceed silently.</div>
+      <div class="step rv"><b>Generate findings and review artifacts</b>Facts, hypotheses and follow-ups kept distinct; methodology attached.</div>
+      <div class="step rv"><b>Obtain human review for qualitative or consequential decisions</b>Scope, hypotheses, owners, publication.</div>
+      <div class="step rv"><b>Publish or archive the approved output</b>With raw outputs, derived files, execution IDs, assumptions, freshness, manifest, checksums.</div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ================= ADOPTION ================= -->
+<section>
+  <div class="wrap">
+    <div class="kick rv">Adoption</div>
+    <h2 class="rv">How one team's weekly review became an <em>organisation's habit</em></h2>
+    <p class="rv" style="max-width:760px">The agent wasn't launched; it spread. Adoption followed trust, and trust followed the one thing an analyst can't fake in front of a finance partner: numbers that reconcile.</p>
+
+    <div class="phases">
+      <div class="phase rv"><div class="ph">Phase 1</div><h4>One review, one promise</h4><p>It started inside a single category team's weekly shrink review, with a narrow contract: produce the week-over-week bridge, show every query behind it, and match the dashboard the leadership already read. The first few weeks were spent making the validation layer earn its keep — every mismatch became a rule in the semantic layer.</p></div>
+      <div class="phase rv"><div class="ph">Phase 2</div><h4>The reconciliation moment</h4><p>The turning point was a finance reconciliation. When the agent's operations shrink tied out to finance's numbers — and explained the residual — it stopped being "the AI thing" and became a reference. Neighbouring category teams asked for access the same month; their questions became new modes.</p></div>
+      <div class="phase rv"><div class="ph">Phase 3</div><h4>From requests to self-service</h4><p>Supply-chain planners started asking it inventory and forward-risk questions directly instead of filing requests with analysts. Site and operations leaders used the deep-dive and site-review modes to prepare their own reviews. The expert hours the agent returned went into intervention design rather than report production.</p></div>
+      <div class="phase rv"><div class="ph">Phase 4</div><h4>A shared language</h4><p>Once reviews across category, planning, finance and operations were reading the same bridges built on the same semantic rules, the agent became the default way the organisation talks about inventory health — and the most-adopted generative AI agent in North American Grocery.</p></div>
+    </div>
+
+    <h3 class="rv" style="margin-top:50px">Who uses it today</h3>
+    <div class="roles">
+      <div class="role rv"><div class="who">Category leaders</div><div class="what">Weekly bridges, driver call-outs, shrink-versus-goal, leadership narratives.</div></div>
+      <div class="role rv"><div class="who">Supply-chain &amp; inventory planners</div><div class="what">Days-on-hand waterfalls, expiration and overstock risk, replenishment-end and over-order analysis.</div></div>
+      <div class="role rv"><div class="who">Finance partners</div><div class="what">Operations-to-finance reconciliation, goal mapping, contribution-to-miss.</div></div>
+      <div class="role rv"><div class="who">Store &amp; fulfilment operations</div><div class="what">Site reviews, site and regional comparisons, concentration of loss.</div></div>
+      <div class="role rv"><div class="who">Analysts &amp; data engineers</div><div class="what">Pipeline readiness, freshness checks, attribution-versus-source validation, reusable derived datasets.</div></div>
+      <div class="role rv"><div class="who">Senior leadership</div><div class="what">Review-ready narratives whose every number traces to a saved query.</div></div>
+    </div>
+
+    <div class="quote rv">The agent didn't replace the experts. It gave them back the hours they'd been spending proving the numbers, and spent those hours finding the money instead.</div>
+  </div>
+</section>
+
+<!-- ================= IMPACT ================= -->
+<section id="impact">
+  <div class="wrap">
+    <div class="kick rv">Impact</div>
+    <h2 class="rv">What changed</h2>
+    <div class="metrics rv">
+      <div class="metric"><div class="v">100+ hrs</div><div class="l">Subject-matter-expert time saved weekly</div></div>
+      <div class="metric"><div class="v">~$25M</div><div class="l">Shrink-reduction opportunities surfaced</div></div>
+      <div class="metric"><div class="v">Most-adopted</div><div class="l">GenAI agent in NA Grocery</div></div>
+      <div class="metric"><div class="v">Every number</div><div class="l">Traceable to a saved, checksummed query</div></div>
+    </div>
+    <p class="rv" style="max-width:760px;margin-top:30px">The hours are the visible result. The quieter one is that the organisation's inventory-health conversation now runs on one set of definitions, one validation standard and one audit trail — which is why the opportunities the agent surfaces get acted on rather than debated.</p>
+  </div>
+</section>
+
+<!-- ================= LESSONS ================= -->
+<section>
+  <div class="narrow">
+    <div class="kick rv">Lessons &amp; what's next</div>
+    <h2 class="rv">What I'd tell someone building <em>the next one</em></h2>
+    <h3 class="rv">The semantic layer is the product</h3>
+    <p class="rv">Most of the agent's value — and most of the engineering time — went into the controlled definitions and the metric-validation rules, not into prompting. An agent that doesn't know the business week, the right denominator or which sites are live is a liability with good grammar.</p>
+    <h3 class="rv">Make validation visible, not silent</h3>
+    <p class="rv">Users trust a system that tells them what it checked and what it couldn't. Surfacing freshness, incomplete periods and reconciliation residuals in the output did more for adoption than any improvement in the prose.</p>
+    <h3 class="rv">Keep the model out of the arithmetic</h3>
+    <p class="rv">Letting the LLM plan and narrate while a deterministic runtime computes is what made the numbers reproducible and the reviews defensible. It also made failures diagnosable: a wrong number is a wrong query or a wrong rule, never a hallucination hiding in a paragraph.</p>
+    <h3 class="rv">Next</h3>
+    <ul class="clean rv">
+      <li>A <b>golden-question regression suite</b> — known requests with known answers — run on every rule or template change, so the semantic layer can evolve without silent drift.</li>
+      <li><b>Telemetry on cost, latency and validation-failure rates</b> per mode, so the most expensive or most-corrected paths get engineering attention first.</li>
+      <li>A structured <b>feedback loop</b> from human review back into the rule layer, turning each reviewer correction into a durable check.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="narrow">
+    <div class="kick">Let's build something measurable</div>
+    <h2>If this is the kind of system you need <em>built</em></h2>
+    <div class="ctas">
+      <a class="primary" href="mailto:souravroy.official93@gmail.com">Email Sourav</a>
+      <a href="https://www.linkedin.com/in/sourav-roy-12233828/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="Sourav-Roy-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <a href="index.html">Back to the portfolio</a>
+    </div>
+    <p style="font-size:11px;color:#a49d8e;margin-top:40px;letter-spacing:.08em">Sourav Roy · Data Science &amp; AI · New York</p>
+  </div>
+</footer>
+
+<script>
+  /* reveal on scroll */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  /* reading progress */
+  const prog=document.getElementById('prog');
+  addEventListener('scroll',()=>{ const h=document.documentElement; prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'; },{passive:true});
+</script>
+</body>
+</html>

@@ -69,55 +69,63 @@ fintech fraud, streaming/OTT and luxury retail. Drives measurable business
 impact, identifies data-driven opportunities, and mentors junior analysts.
 Strong cross-functional communicator and manager.
 Positioning: works as a data scientist; current Amazon title is Senior Analyst.
-Impact framing — always state precisely: $55M is REALISED margin improvement
-(Amazon); $50M+ is a PROJECTED reduction in future fraud losses (EXL). Never
-add them into a single "total impact" figure.
+Impact framing — always state each figure precisely and never sum them into a
+single "total impact" number:
+  * $17M = REALISED margin improvement in 2025 from perishables interventions.
+  * ~$17M = misattributed shrink CORRECTED by the attribution redesign.
+  * ~$25M = shrink-reduction OPPORTUNITIES SURFACED by the GenAI agent.
+  * $50M+ = PROJECTED reduction in future fraud losses (EXL).
+The GenAI agent and the GenAI Shrink Playbooks are two different pieces of work.
 
 EXPERIENCE
 Senior Analyst — Amazon (Feb 2025 – Present)
-- Built and scaled GenAI-powered Shrink Playbooks using LLMs to analyse shrink
-  patterns, generate actionable SOP recommendations and drive VP/Director WBRs;
-  standardised clearance execution across North America and improved shrink KPI
-  compliance by ~22% network-wide.
-- Led cross-functional shrink reduction across Protein, Produce and Perishables
-  by isolating key drivers and scaling pilot interventions: shrink ratio down
-  over 200 bps and $55M YTD margin improvement across 62 stores and 48
-  fulfilment centres.
-- Developed and scaled Target Service Level and buying optimisation models using
-  forecast error and demand volatility to automate buy-downs: over-ordering down
-  8%, improved sell-through, on-shelf availability up 3.5% for high-velocity
-  perishables.
+- Built North American Grocery's most-adopted generative AI agent using Claude
+  Opus in Kiro; automated inventory-health reporting, validation and
+  self-service analysis for executive business reviews, saving 100+
+  subject-matter-expert hours weekly and surfacing ~$25M in shrink-reduction
+  opportunities.
+- Built and scaled GenAI Shrink Playbooks using LLMs to analyse shrink patterns
+  and generate actionable SOP recommendations for VP/Director WBRs; improved
+  shrink-KPI compliance by ~22%.
+- Redesigned shrink attribution with a days-on-hand waterfall across buying,
+  forecast, sales and shrink; informed 2026 category goals and corrected ~$17M
+  in misattributed shrink through standardised categories and expiration rules.
+- Led cross-functional perishables interventions using service-level and
+  buy-down models based on forecast error and demand volatility; reduced shrink
+  by 150+ basis points and over-ordering by 6%, delivering $17M in margin
+  improvement in 2025.
 
-Staff Data Scientist — EXL Services (Jul 2022 – Feb 2025)
-- Owned analytical strategy for e-commerce client growth, managing a team of
-  three (product analyst, data scientist, data engineer); built a real-time
-  insights dashboard contributing to a 7% KPI improvement over six months.
-- Hypothesised and ran A/B tests on the customer care call journey using SQL and
-  Python: upsell opportunities up 8%, over 20 agent-hours saved per day.
-- Designed and optimised ETL pipelines for a finance sector client and
-  single-handedly built a Tableau dashboard monitoring fraud KPIs.
-- Partnered with product and engineering to integrate near-real-time data,
-  accelerating fraud detection and potentially reducing future losses by $50M+.
+Lead Data Scientist — EXL Services (Jul 2022 – Feb 2025)
+- Led a three-person team across product analytics, data science and data
+  engineering; developed an e-commerce growth strategy and real-time dashboard
+  that contributed to 7% customer-base growth over six months.
+- Designed and conducted A/B tests of customer-care call journeys using SQL and
+  Python, increasing upsell opportunities by 8% and saving call-centre agents
+  more than 20 hours per day.
+- Built ETL pipelines and a Tableau fraud dashboard for a financial-services
+  client; partnered with product and engineering to integrate near-real-time
+  data, accelerate detection and support potential future loss reductions
+  exceeding $50M.
 
-Lead Data Scientist, Customer Analytics — EXL Services (Dec 2020 – Jul 2021)
-- Built a Python NLP system analysing customer feedback, enabling better product
-  decisions and cutting manual labour by over 90%.
+Senior Data Scientist — EXL Services (Dec 2020 – Jul 2021)
+- Developed a Python NLP system to analyse customer feedback, reducing manual
+  effort by over 90% and informing product decisions from unstructured data.
 
-Senior Analyst — Kantar (Apr 2018 – Nov 2020)
-- Identified UX gaps on web and app for an entertainment company; A/B testing
-  produced an 8% surge in free-trial-to-paid conversion and 5% better retention.
-- Applied causal inference (Propensity Score Matching, Difference-in-Differences)
-  to assess launches and campaigns, optimising product strategy and marketing
-  spend by 7%.
-- Tech lead over 2 data scientists building a supervised customer lifetime value
-  model in R and SQL, increasing average LTV 6%.
-- Maintained and improved data pipelines supporting reports, dashboards, models.
+Senior Data Scientist — Kantar (Apr 2018 – Nov 2020)
+- Identified website and app experience gaps and ran A/B tests for an
+  entertainment client, increasing free-trial-to-paid conversion by 8% and
+  subscriber retention by 5%.
+- Applied propensity score matching and difference-in-differences to measure
+  product-launch and campaign impact, improving marketing return by 7%.
+- Technical lead for two data scientists building a supervised customer
+  lifetime value model in R and SQL, increasing average customer LTV by 6%.
 
-Business Analyst — Kantar (Jun 2016 – Apr 2018)
-- Deep-dive customer engagement analysis in R and Python for the largest US
-  luxury jewellery brand; targeted ads led to 5% more repeat purchases.
-- A/B tested marketing email designs for cross-selling: ~3% revenue boost.
-- Built Tableau KPI dashboards for customer engagement and product health.
+Data Scientist — Kantar (Jun 2016 – Apr 2018)
+- Analysed customer engagement in R and Python for a US luxury jewelry brand,
+  informing targeted advertising that increased repeat purchases by 5%; built
+  Tableau dashboards to track engagement and product health.
+- Designed and implemented A/B tests of cross-selling email designs,
+  increasing revenue by approximately 3%.
 
 EDUCATION
 M.S. Business Analytics — University of California, San Diego (2022)
