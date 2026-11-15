@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Days-on-Hand Waterfall — a case study by Sourav Roy</title>
+<meta name="description" content="How a sequential days-on-hand waterfall re-attributed ~$17M of misattributed shrink to its real causes and reset 2026 category goals. Interactive worked example. By Sourav Roy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ivory:#f7f4ee;--ivory2:#eef0f3;--ink:#26251f;--ink-soft:#6f6a5e;--gold:#b08d3e;--gold-soft:#d4b96a;--line:rgba(176,141,62,.3);--paper:#fbf9f4}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivory);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.7;font-weight:300;overflow-x:hidden}
+  ::selection{background:var(--gold-soft);color:#fff}
+  a{color:var(--gold)} b,strong{font-weight:600;color:var(--ink)}
+  code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:rgba(176,141,62,.08);padding:1px 6px;border-radius:3px;color:#5c4a1e}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;
+    background:rgba(247,244,238,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(176,141,62,.14)}
+  #bar a{text-decoration:none;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);transition:.3s}
+  #bar a:hover{color:var(--gold)} #bar .name{font-family:'Cormorant Garamond',serif;font-size:18px;text-transform:none}
+  #prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0;z-index:21}
+  .wrap{width:min(1120px,92vw);margin:0 auto}.narrow{width:min(760px,92vw);margin:0 auto}
+  section{padding:9vh 0}
+  .kick{letter-spacing:.45em;text-transform:uppercase;font-size:10.5px;color:var(--gold);font-weight:500}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(42px,6.4vw,84px);line-height:1.02;margin-top:14px}
+  h1 em,h2 em{font-style:italic;color:var(--gold)}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,4vw,50px);line-height:1.06;margin-top:10px}
+  h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;line-height:1.2;margin-top:34px;margin-bottom:8px}
+  p{font-size:15.5px;color:#45413a;margin-top:14px}
+  .lede{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.3vw,26px);line-height:1.5;color:#4a4437;margin-top:22px}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);width:min(1120px,92vw);margin:0 auto}
+  #hero{padding:18vh 0 8vh;background:radial-gradient(900px 500px at 85% 15%, #eceff4 0%, transparent 60%),radial-gradient(800px 600px at 10% 90%, #f1ede3 0%, transparent 55%)}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .metric{padding:22px 18px;border-right:1px solid var(--line)} .metric:last-child{border-right:none}
+  .metric .v{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.4vw,42px);font-weight:600;color:var(--gold);line-height:1}
+  .metric .l{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px}
+  .note{margin-top:22px;font-size:12px;color:#8f8877;border-left:2px solid var(--gold-soft);padding:8px 14px;background:rgba(255,255,255,.4)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .card{background:var(--paper);border:1px solid rgba(176,141,62,.22);padding:24px 26px;position:relative}
+  .card .n{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.2em}
+  .card h4{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;line-height:1.2;margin-top:6px}
+  .card p{font-size:13.8px;margin-top:8px} .principle{border-top:3px solid var(--gold)}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
+  th{text-align:left;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--line)}
+  td{padding:10px 12px;border-bottom:1px solid rgba(176,141,62,.14);color:#45413a;vertical-align:top}
+  td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+  td .g{display:inline-block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#8a7433;border:1px solid var(--line);padding:1px 7px;margin-left:6px;vertical-align:middle}
+  ul.clean{list-style:none;margin-top:12px} ul.clean li{position:relative;padding-left:18px;font-size:14.5px;color:#45413a;margin:6px 0}
+  ul.clean li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--gold-soft)}
+
+  /* ---------- interactive waterfall ---------- */
+  #lab{background:var(--paper);border:1px solid rgba(176,141,62,.25);padding:30px;margin-top:30px;
+    background-image:repeating-linear-gradient(0deg, rgba(176,141,62,.045) 0 1px, transparent 1px 28px),repeating-linear-gradient(90deg, rgba(176,141,62,.045) 0 1px, transparent 1px 28px)}
+  .labGrid{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:start}
+  .ctrl{display:flex;flex-direction:column;gap:12px}
+  .ctrl label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between}
+  .ctrl label b{color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500}
+  .ctrl input[type=range]{width:100%;accent-color:var(--gold)}
+  .ctrl .tog{display:flex;align-items:center;gap:10px;font-size:12px;color:#45413a;margin-top:6px;cursor:pointer}
+  .ctrl .tog input{accent-color:var(--gold);width:16px;height:16px}
+  .ctrl .reset{margin-top:8px;border:1px solid var(--gold);background:none;padding:8px 14px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+  .ctrl .reset:hover{background:var(--gold);color:#fff}
+  #chart{position:relative;height:300px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;gap:10px;padding:0 6px}
+  .col{flex:1;position:relative;height:100%}
+  .col .seg{position:absolute;left:4px;right:4px;background:linear-gradient(180deg,#e2c77f,#b08d3e);border:1px solid #9c7a2f;transition:all .5s cubic-bezier(.2,.7,.2,1)}
+  .col.neg .seg{background:linear-gradient(180deg,#cfd9e6,#8fa3bd);border-color:#6f86a6}
+  .col.tot .seg{background:linear-gradient(180deg,#f5ecd6,#e6d7ad);border-color:#b08d3e}
+  .col.resid .seg{background:repeating-linear-gradient(45deg,#f1e7cf 0 6px,#e6d7ad 6px 12px);border-color:#b08d3e}
+  .col .v{position:absolute;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;color:var(--ink);transition:all .5s}
+  .col .conn{position:absolute;right:-10px;height:1px;background:rgba(176,141,62,.5);width:10px}
+  #xl{display:flex;gap:10px;padding:8px 6px 0}
+  #xl div{flex:1;text-align:center;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);line-height:1.35}
+  #explain{margin-top:18px;font-size:12.5px;color:#5a5344;border-top:1px dashed var(--line);padding-top:12px;font-family:'JetBrains Mono',monospace;line-height:1.9}
+  #explain b{color:var(--gold);font-weight:500}
+  .labNote{font-size:11.5px;color:#8f8877;margin-top:12px}
+
+  /* v1 → v2 */
+  .vers{display:grid;grid-template-columns:1fr 40px 1fr;gap:14px;align-items:center;margin-top:22px}
+  .vers .arrow{text-align:center;color:var(--gold);font-size:26px}
+  .vers .card.old{opacity:.75}
+  .vers .card .tag{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500}
+
+  #impact{background:#15130f;color:#efe9dc;padding:11vh 0}
+  #impact .kick{color:var(--gold-soft)} #impact h2{color:#efe9dc} #impact p{color:#cfc7b6} #impact b{color:#fff}
+  #impact .metric .v{color:var(--gold-soft)} #impact .metric .l{color:#8d867a}
+  #impact .metrics,#impact .metric{border-color:rgba(212,185,106,.3)}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+  .flow .f{background:rgba(255,255,255,.04);border:1px solid rgba(212,185,106,.3);padding:18px}
+  .flow .f i{font-style:normal;display:block;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
+  .flow .f span{display:block;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;margin-top:6px;color:#efe9dc;line-height:1.2}
+  .flow .f small{display:block;font-size:12px;color:#b9b19f;margin-top:6px;line-height:1.55}
+  footer{padding:10vh 0 8vh;text-align:center}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+  .ctas a{border:1px solid var(--gold);color:var(--ink);text-decoration:none;padding:12px 30px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;transition:.35s}
+  .ctas a:hover{background:var(--gold);color:#fff} .ctas a.primary{background:var(--gold);color:#fff}
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+  @media(max-width:860px){
+    .metrics{grid-template-columns:1fr 1fr}.metric{border-bottom:1px solid var(--line)}.metric:nth-child(2n){border-right:none}
+    .grid2,.grid3,.flow{grid-template-columns:1fr}.labGrid{grid-template-columns:1fr}
+    .vers{grid-template-columns:1fr}.vers .arrow{transform:rotate(90deg)}
+    td:first-child{white-space:normal}#bar{padding:12px 16px}#bar .name{display:none}
+    #chart{height:240px}#xl div{font-size:8px}
+  }
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav id="bar">
+  <a href="index.html">← Back to the portfolio</a>
+  <a class="name" href="index.html">Sourav Roy</a>
+  <a href="agent-case-study.html">The AI agent →</a>
+</nav>
+
+<section id="hero">
+  <div class="wrap">
+    <div class="kick">Deep-dive · analytical design · Amazon · 2025</div>
+    <h1>The Days-on-Hand <em>Waterfall</em></h1>
+    <p class="lede">Every unit sitting in a grocery site is there for a reason. Nobody could say which — so shrink kept getting blamed on the wrong one. This is the framework that attributed every unit to its cause, moved roughly $17M of shrink onto the right ledger, and reset how a category plans its year.</p>
+    <div class="metrics">
+      <div class="metric"><div class="v">~$17M</div><div class="l">Misattributed shrink corrected</div></div>
+      <div class="metric"><div class="v">12</div><div class="l">Sequential attribution buckets</div></div>
+      <div class="metric"><div class="v">2026</div><div class="l">Category goals rebuilt on it</div></div>
+      <div class="metric"><div class="v">v2</div><div class="l">Two logic revisions shipped</div></div>
+    </div>
+    <div class="note">System, table and business-unit names are generalised. The attribution logic, the ordering, the gating rules and the worked example are the real method; dollar effects are described at the level the résumé states them.</div>
+  </div>
+</section>
+<div class="rule"></div>
+
+<section>
+  <div class="narrow">
+    <div class="kick rv">In one breath</div>
+    <h2 class="rv">From <em>how much</em> to <em>why</em></h2>
+    <p class="rv">Perishable grocery holds inventory across many sites for a rotating selection of items. Reports could say how many days of cover a category held and how much of it shrank. They could not say <b>why those units were there</b> — demand, a safety floor, a case-pack constraint, a forecast that ran hot, a multi-day buying window, a service-level buffer — and so shrink was attributed to the place it died (the store, "expiration") rather than the decision that created it.</p>
+    <p class="rv">I designed a sequential waterfall that decomposes on-hand units into twelve ordered causes, standardised the categories so every format and site is comparable, and tied expiration risk back to the lever that created the excess. The result: about <b>$17M of shrink re-attributed</b> from operational causes to buying and forecasting levers, and 2026 category goals written against the owners who can actually move them.</p>
+    <h3 class="rv">My role</h3>
+    <p class="rv">Framework design and ordering logic, the data model joining sales, shrink, buying levers and inventory snapshots at the item-site-day grain, the production pipeline, the two logic revisions, and the translation from units to dollars that leadership used for goal setting.</p>
+  </div>
+</section>
+
+<section style="background:var(--ivory2)">
+  <div class="narrow">
+    <div class="kick rv">The problem</div>
+    <h2 class="rv">Shrink was reported where it <em>happened</em>, not where it was <em>decided</em></h2>
+    <p class="rv">Three teams looked at the same expired pallet and saw three different stories. Operations saw execution. Buying saw a forecast that was right on average. Finance saw a line item. Each was partly correct, and the attribution system settled the argument the lazy way: whatever wasn't obviously demand was booked as a shrink problem for the site.</p>
+    <p class="rv">That had two costs. <b>Goals were set against the wrong owner</b> — sites were held accountable for units that a case-pack constraint forced them to receive. And <b>the biggest lever stayed invisible</b>: if a 12-unit case pack lands against four units of daily demand, eight units of exposure were created at the moment of ordering, not at the moment of expiry.</p>
+    <p class="rv">The design question became: can we attribute every on-hand unit to the single cause that put it there, in an order that reflects how inventory decisions are actually made, so that excess — and the shrink it turns into — has an owner?</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick rv">The method</div>
+    <h2 class="rv">A waterfall of <em>reasons</em>, filled in order</h2>
+    <p class="rv" style="max-width:760px">On-hand units at each item-site are attributed sequentially through twelve buckets. Each bucket is evaluated in order and can only take what remains unattributed. The order matters: it runs from <b>what demand requires</b>, to <b>what policy forces</b>, to <b>what buffers add</b>, to <b>what nothing explains</b>. Buckets 7–11 are gated: they only apply when the item's recent orders exceeded one case pack, because buffers are a volume phenomenon and attributing them to a slow item is noise.</p>
+    <table class="rv">
+      <thead><tr><th>#</th><th>Bucket</th><th>What it captures</th><th>Allocation rule</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Sales velocity</td><td>Units covering expected daily demand</td><td>Daily sales</td></tr>
+        <tr><td>2</td><td>Shrink</td><td>Units covering daily shrink. Can be negative when inventory was added back (positive adjustments)</td><td>Daily shrink</td></tr>
+        <tr><td>3</td><td>Minimum safety stock</td><td>A two-unit floor so the shelf is never empty</td><td>2 − (sales + shrink), floored at 0</td></tr>
+        <tr><td>4</td><td>Case-pack size</td><td>Units forced by the pack quantity exceeding what demand needs</td><td>Rounded case pack − max(sum of buckets 1–3, daily forecast)</td></tr>
+        <tr><td>5</td><td>Forecast over sales</td><td>Forecast running hotter than actual demand</td><td>Daily forecast − daily sales</td></tr>
+        <tr><td>6</td><td>Buying period</td><td>Inventory held to cover a multi-day ordering window</td><td>(Forecast × buying period) − forecast, when the window exceeds one day</td></tr>
+        <tr><td>7</td><td>Service-level &amp; demand-variance buffer <span class="g">gated</span></td><td>Target service level and demand variability</td><td>From the buying system's lever values</td></tr>
+        <tr><td>8</td><td>Minimum inventory position <span class="g">gated</span></td><td>Floor constraints on total inventory position</td><td>From lever values</td></tr>
+        <tr><td>9</td><td>Additive buffers <span class="g">gated</span></td><td>Explicit additive inventory buffers</td><td>From lever values</td></tr>
+        <tr><td>10</td><td>Other forecast adjustments <span class="g">gated</span></td><td>Remaining forecast-related adjustments</td><td>From lever values</td></tr>
+        <tr><td>11</td><td>Case-pack rounding <span class="g">gated</span></td><td>Rounding up to the nearest full case</td><td>Rounding residual</td></tr>
+        <tr><td>12</td><td>Residual</td><td>Whatever no rule explains — the signal that the model is missing something</td><td>Remaining units</td></tr>
+      </tbody>
+    </table>
+    <p class="rv" style="font-size:13px;color:#8f8877">Gate for buckets 7–11: more than one case pack ordered across the item's last three orders within a 365-day window.</p>
+
+    <!-- interactive lab -->
+    <div id="lab" class="rv">
+      <div class="kick">Worked example · interactive</div>
+      <h3 style="margin-top:6px">One item, one site, twenty units. Where did they come from?</h3>
+      <p style="font-size:13.5px;max-width:720px">Move the levers. The waterfall re-attributes in real time using the same sequential rules — including the revised case-pack rule. Buffers and the residual are shown together because their lever values live in the buying system.</p>
+      <div class="labGrid">
+        <div class="ctrl">
+          <label>On-hand units <b id="v_oh">20</b></label><input type="range" id="oh" min="1" max="60" value="20">
+          <label>Daily sales <b id="v_sales">3</b></label><input type="range" id="sales" min="0" max="20" value="3">
+          <label>Daily shrink <b id="v_shrink">2</b></label><input type="range" id="shrink" min="-3" max="10" value="2">
+          <label>Daily forecast <b id="v_fc">4</b></label><input type="range" id="fc" min="0" max="20" value="4">
+          <label>Buying period (days) <b id="v_bp">2</b></label><input type="range" id="bp" min="1" max="7" value="2">
+          <label>Case-pack size <b id="v_cp">12</b></label><input type="range" id="cp" min="1" max="36" value="12">
+          <label class="tog"><input type="checkbox" id="gate" checked> Recent orders exceeded one case pack (buffer buckets active)</label>
+          <button class="reset" id="reset">Reset to the worked example</button>
+        </div>
+        <div>
+          <div id="chart"></div>
+          <div id="xl"></div>
+          <div id="explain"></div>
+          <div class="labNote">Blue segments are negative (inventory added back). Hatched segment is buffers + residual. Every bucket is capped by what remains unattributed — the waterfall never allocates more than the units on hand.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--ivory2)">
+  <div class="wrap">
+    <div class="kick rv">Design decisions</div>
+    <h2 class="rv">Why it's built <em>this</em> way</h2>
+    <div class="grid3">
+      <div class="card principle rv"><div class="n">01</div><h4>Sequential, not proportional</h4><p>A proportional split would spread blame evenly and tell nobody anything. Filling buckets in decision order means each unit lands on the first reason that would have put it there — which is also the first lever that could have prevented it.</p></div>
+      <div class="card principle rv"><div class="n">02</div><h4>Demand before policy before buffers</h4><p>Sales and shrink are facts; the safety floor is a rule; case pack and buying period are structural constraints; buffers are choices. The order encodes that hierarchy so that "excess" is only ever what's left after the facts and the constraints.</p></div>
+      <div class="card principle rv"><div class="n">03</div><h4>Gate the buffers on behaviour</h4><p>Service-level and position buffers only matter for items that order in volume. Applying them to an item that receives a single case occasionally would manufacture attribution out of noise, so buckets 7–11 switch on only when recent orders exceeded one case pack.</p></div>
+      <div class="card principle rv"><div class="n">04</div><h4>Let shrink go negative</h4><p>Positive inventory adjustments are real. Forcing the shrink bucket to be non-negative would silently push adjustment units into other causes. The waterfall carries the sign and the totals still reconcile.</p></div>
+      <div class="card principle rv"><div class="n">05</div><h4>Standardise categories across formats</h4><p>Different fulfilment formats described the same causes with different vocabularies. One bucket taxonomy, one set of expiration rules, one grain (item × site × day) — so a site in one format can be compared with a site in another without an analyst translating.</p></div>
+      <div class="card principle rv"><div class="n">06</div><h4>Keep a residual, and watch it</h4><p>Bucket 12 is deliberately unexplained. When it grows for an item or a site, the model is missing a cause — it is the framework's own health check, not a dumping ground.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <div class="kick rv">Iteration</div>
+    <h2 class="rv">Two revisions that made it <em>honest</em></h2>
+    <p class="rv">The first version attributed the right order of magnitude but over-credited the case-pack bucket for fast items and under-weighted buffers for items with lumpy ordering. Both fixes came from reconciling the waterfall against planners' intuition item by item.</p>
+    <h3 class="rv">Revision 1 · the case-pack rule</h3>
+    <div class="vers rv">
+      <div class="card old"><div class="tag">v1</div><h4>Case pack − daily forecast</h4><p>Simple, but if actual demand (sales + shrink + floor) ran above forecast, the case-pack bucket was credited with units that demand had already consumed.</p></div>
+      <div class="arrow">→</div>
+      <div class="card"><div class="tag">v2</div><h4>Rounded case pack − max(demand, forecast)</h4><p>Take the greater of the first three buckets and the daily forecast, round that up to a full case pack, and attribute only the difference — provided enough unattributed inventory remains. The case-pack bucket now measures the pack constraint alone.</p></div>
+    </div>
+    <h3 class="rv">Revision 2 · the order horizon</h3>
+    <div class="vers rv">
+      <div class="card old"><div class="tag">v1</div><h4>Last order only</h4><p>The gate for buffer buckets and the lever values came from a single purchase order, so one anomalous order could flip an item's attribution for weeks.</p></div>
+      <div class="arrow">→</div>
+      <div class="card"><div class="tag">v2</div><h4>Last three orders within 365 days</h4><p>A more robust signal of ordering behaviour: if any of the last three orders exceeded one case pack, buffer buckets apply, and lever values reflect the pattern rather than a one-off.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="wrap">
+    <div class="kick rv">From units to dollars</div>
+    <h2 class="rv">How ~$17M changed ledgers</h2>
+    <p class="rv" style="max-width:760px">Once every unit had a cause, expiration shrink could be traced upstream. Units attributed to case pack, buying period and forecast-over-sales that later expired were re-booked from "site shrink" to the buying and forecasting levers that created them — under standardised categories and explicit expiration rules so the re-attribution was auditable rather than argued.</p>
+    <div class="flow rv">
+      <div class="f"><i>Before</i><span>Shrink booked by location</span><small>Expired units were a site problem by default; buying levers were invisible in the shrink ledger.</small></div>
+      <div class="f"><i>Step 1</i><span>Attribute every unit</span><small>Waterfall at item × site × day; standardised buckets across formats.</small></div>
+      <div class="f"><i>Step 2</i><span>Trace expiry to its cause</span><small>Expiration rules connect days of cover to shelf life; excess beyond the horizon inherits its bucket's owner.</small></div>
+      <div class="f"><i>After</i><span>~$17M re-attributed</span><small>Shrink moved from operational causes to buying and forecasting levers — and 2026 category goals were set per lever owner.</small></div>
+    </div>
+    <div class="metrics rv" style="margin-top:40px">
+      <div class="metric"><div class="v">~$17M</div><div class="l">Shrink re-attributed to its real cause</div></div>
+      <div class="metric"><div class="v">Per owner</div><div class="l">2026 goals: buying vs. operations</div></div>
+      <div class="metric"><div class="v">One taxonomy</div><div class="l">Across fulfilment formats and sites</div></div>
+      <div class="metric"><div class="v">Item × site × day</div><div class="l">Production grain, refreshed daily</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <div class="kick rv">Where it lives now</div>
+    <h2 class="rv">A framework, not a <em>one-off analysis</em></h2>
+    <ul class="clean rv">
+      <li><b>Category goal-setting.</b> 2026 shrink and inventory goals are written against the waterfall's buckets, so each goal has an owner who controls the lever.</li>
+      <li><b>Planners' daily work.</b> Case-pack and buying-period exposure is visible per item before the order is placed, not after the pallet expires.</li>
+      <li><b>The AI agent's "Waterfall" mode.</b> The framework is one of the analytical modes in the <a href="agent-case-study.html">Inventory-Health Agent</a> — "explain excess inventory and days on hand" returns this decomposition with the same validations.</li>
+      <li><b>Weekly reviews.</b> Shrink bridges now split movement by cause, which changed the conversation from "whose fault" to "which lever".</li>
+    </ul>
+    <h3 class="rv">What I'd tell someone building the next one</h3>
+    <p class="rv"><b>Order is the model.</b> Everything interesting about a sequential waterfall is in the ordering decision and the gates; the arithmetic is trivial. Spend the design time there, write the rationale down, and expect to revise it twice. <b>Reconcile against people, not just totals.</b> Both revisions came from planners saying "that's not why I ordered that", item by item. <b>Keep the residual visible.</b> The day it stops being embarrassing is the day the model is done.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="narrow">
+    <div class="kick">Let's build something measurable</div>
+    <h2>If attribution is the argument on your <em>desk</em></h2>
+    <div class="ctas">
+      <a class="primary" href="mailto:souravroy.official93@gmail.com">Email Sourav</a>
+      <a href="agent-case-study.html">The AI agent case study</a>
+      <a href="Sourav-Roy-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <a href="index.html">Back to the portfolio</a>
+    </div>
+    <p style="font-size:11px;color:#a49d8e;margin-top:40px;letter-spacing:.08em">Sourav Roy · Data Science &amp; AI · New York</p>
+  </div>
+</footer>
+
+<script>
+'use strict';
+/* ---------- reveal + progress ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{ const h=document.documentElement; prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'; },{passive:true});
+
+/* ---------- the waterfall engine (sequential, capped by remaining) ---------- */
+function attribute(p){
+  let rem=p.oh; const out=[]; const steps=[];
+  const take=(name,want,note)=>{
+    let got;
+    if(want<0){ got=want; rem-=want; }                 /* negative shrink adds inventory back */
+    else { got=Math.max(0,Math.min(want,rem)); rem-=got; }
+    out.push({name,units:got}); steps.push(`${name}: ${note} → <b>${got}</b>${want>got&&want>=0?` (wanted ${want}, capped)`:''}`);
+  };
+  take('Sales',p.sales,`daily sales ${p.sales}`);
+  take('Shrink',p.shrink,`daily shrink ${p.shrink}`);
+  const floor=Math.max(0,2-(p.sales+Math.max(0,p.shrink)));
+  take('Min stock',floor,`2 − (${p.sales}+${Math.max(0,p.shrink)}) floored at 0 = ${floor}`);
+  const demand=p.sales+Math.max(0,p.shrink)+floor;
+  const base=Math.max(demand,p.fc);
+  const rounded=Math.ceil(base/p.cp)*p.cp;
+  take('Case pack',rounded-base,`max(demand ${demand}, forecast ${p.fc}) = ${base}; round up to pack ${p.cp} → ${rounded}; ${rounded}−${base}`);
+  take('Forecast',Math.max(0,p.fc-p.sales),`forecast ${p.fc} − sales ${p.sales}`);
+  take('Buying period',p.bp>1?Math.max(0,p.fc*p.bp-p.fc):0,p.bp>1?`(${p.fc}×${p.bp}) − ${p.fc}`:`window is 1 day`);
+  const tail=rem;
+  out.push({name:p.gate?'Buffers + residual':'Residual',units:tail,resid:true});
+  steps.push(`${p.gate?'Buffers (gated on) + residual':'Residual (buffers gated off)'}: remaining → <b>${tail}</b>`);
+  return {out,steps};
+}
+
+/* ---------- render ---------- */
+const ids=['oh','sales','shrink','fc','bp','cp'];
+const chart=document.getElementById('chart'), xl=document.getElementById('xl'), explain=document.getElementById('explain');
+function read(){ const p={}; ids.forEach(k=>p[k]=+document.getElementById(k).value); p.gate=document.getElementById('gate').checked; return p; }
+function render(){
+  const p=read();
+  ids.forEach(k=>document.getElementById('v_'+k).textContent=p[k]);
+  const {out,steps}=attribute(p);
+  const total=p.oh;
+  const maxV=Math.max(total,...out.map((_,i)=>out.slice(0,i+1).reduce((a,b)=>a+b.units,0)),1);
+  const H=chart.clientHeight-24;
+  chart.innerHTML=''; xl.innerHTML='';
+  let cum=0;
+  const cols=[{name:'On hand',units:total,tot:true,start:0},...out.map(o=>{ const s=cum; cum+=o.units; return {...o,start:s}; })];
+  cols.forEach((c,i)=>{
+    const col=document.createElement('div'); col.className='col'+(c.tot?' tot':'')+(c.units<0?' neg':'')+(c.resid?' resid':'');
+    const lo=c.tot?0:Math.min(c.start,c.start+c.units), hi=c.tot?c.units:Math.max(c.start,c.start+c.units);
+    const bottom=lo/maxV*H, height=Math.max(2,(hi-lo)/maxV*H);
+    col.innerHTML=`<div class="seg" style="bottom:${bottom}px;height:${height}px"></div><div class="v" style="bottom:${bottom+height+4}px">${c.units}</div>`;
+    if(!c.tot&&i<cols.length-1){ const cn=document.createElement('div'); cn.className='conn'; cn.style.bottom=((c.start+c.units)/maxV*H)+'px'; col.appendChild(cn); }
+    chart.appendChild(col);
+    const l=document.createElement('div'); l.textContent=c.name; xl.appendChild(l);
+  });
+  explain.innerHTML=steps.join('<br>')+`<br>Check: ${out.map(o=>o.units).join(' + ')} = <b>${out.reduce((a,b)=>a+b.units,0)}</b> of ${total} on hand`;
+}
+ids.forEach(k=>document.getElementById(k).addEventListener('input',render));
+document.getElementById('gate').addEventListener('change',render);
+document.getElementById('reset').addEventListener('click',()=>{ const d={oh:20,sales:3,shrink:2,fc:4,bp:2,cp:12}; ids.forEach(k=>document.getElementById(k).value=d[k]); document.getElementById('gate').checked=true; render(); });
+addEventListener('resize',render);
+render();
+</script>
+</body>
+</html>

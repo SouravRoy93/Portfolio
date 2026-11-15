@@ -181,6 +181,9 @@
     transition:.35s;box-shadow:0 10px 30px rgba(176,141,62,.25)}
   .fgBtn:hover{background:#9c7a2f;box-shadow:0 14px 40px rgba(176,141,62,.35);transform:translateY(-1px)}
   .fgSub{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a49d8e}
+  .fgMore{margin-top:22px;font-size:12.5px;color:var(--ink-soft);border-top:1px solid rgba(176,141,62,.2);padding-top:14px;max-width:560px}
+  .fgMore a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(176,141,62,.4);transition:.3s}
+  .fgMore a:hover{border-color:var(--gold)}
   /* the six-layer stack */
   .fgStack{display:block;text-decoration:none;color:var(--ink);position:relative;background:#fbf9f4;border:1px solid rgba(176,141,62,.28);padding:38px 28px 24px;
     background-image:repeating-linear-gradient(0deg, rgba(176,141,62,.05) 0 1px, transparent 1px 26px),repeating-linear-gradient(90deg, rgba(176,141,62,.05) 0 1px, transparent 1px 26px);
@@ -664,6 +667,7 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
         <a class="fgBtn" href="agent-case-study.html">Read the full case study →</a>
         <span class="fgSub">Architecture · validation · review · adoption</span>
       </div>
+      <div class="fgMore">Also in depth: <a href="shrink-attribution-case-study.html">The Days-on-Hand Waterfall — how ~$17M of shrink found its real cause →</a></div>
     </div>
     <a class="fgStack" href="agent-case-study.html" aria-label="Open the architecture case study">
       <div class="fgStamp">Plan A-07 · six layers</div>
@@ -1395,7 +1399,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
   const REELS=[
     /* ---------- feature presentations: work ---------- */
     { kind:'feature', kick:'Agentic AI · Executive Analytics', title:'The Inventory-Health AI Agent', short:'GenAI Agent · Claude in Kiro',
-      org:'Amazon · 2025 – Present', icon:ICON.agent, deep:'agent-case-study.html',
+      org:'Amazon · 2025 – Present', icon:ICON.agent, deep:'agent-case-study.html', flag:true,
       metrics:[{v:'100+ hrs',l:'Expert time saved / week'},{v:'~$25M',l:'Shrink opportunities surfaced'},{v:'#1',l:'Most-adopted in NA Grocery'}],
       tech:['Claude Opus','Kiro','Agent Design','Validation Layer','Python','SQL'],
       problem:'Inventory-health reporting for executive business reviews depended on subject-matter experts hand-building, validating and re-explaining the same analyses every week — slow, inconsistent, and impossible for leaders to query on their own.',
@@ -1411,8 +1415,8 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       result:'Standardised clearance execution across NA and lifted shrink-KPI compliance <b>~22% network-wide</b>, making the playbooks the default language for shrink decisions.' },
 
     { kind:'feature', kick:'Attribution · Analytical Design', title:'Shrink Attribution Waterfall', short:'Shrink Attribution · $17M corrected',
-      org:'Amazon · 2025 – Present', icon:ICON.waterfall,
-      metrics:[{v:'~$17M',l:'Misattributed shrink corrected'},{v:'2026',l:'Category goals informed'}],
+      org:'Amazon · 2025 – Present', icon:ICON.waterfall, deep:'shrink-attribution-case-study.html',
+      metrics:[{v:'~$17M',l:'Misattributed shrink corrected'},{v:'12',l:'Attribution buckets'},{v:'2026',l:'Category goals informed'}],
       tech:['Days-on-Hand Decomposition','SQL','Python','Metric Design'],
       problem:'Shrink was being attributed inconsistently — buying, forecast, sales and expiration effects were tangled together, so categories were held to goals built on numbers that pointed at the wrong causes.',
       approach:'Redesigned attribution as a <b>days-on-hand waterfall</b> that decomposes shrink across buying, forecast, sales and shrink itself, with standardised categories and explicit expiration rules so every dollar lands on one cause.',
@@ -1495,7 +1499,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
     const f=document.createElement('div'); f.className='frame'; f.dataset.i=i;
     f.setAttribute('role','button'); f.setAttribute('tabindex','0');
     f.setAttribute('aria-label',`Screen ${r.title}`);
-    f.innerHTML=`<span class="badge${feature?'':' s'}">${r.deep?'★ Flagship':feature?'Case study':'Project'}</span>
+    f.innerHTML=`<span class="badge${feature?'':' s'}">${r.flag?'★ Flagship':r.deep?'Deep dive':feature?'Case study':'Project'}</span>
       <div class="persph"></div><div class="thumb">${r.icon}</div><div class="persph b"></div>
       <div class="fname">${r.short}</div>`;
     f.addEventListener('click',()=>show(i));
@@ -1519,7 +1523,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
            <div class="csBlk"><span class="csLbl">The result</span><p>${r.result}</p></div>
          </div>
          <div class="cTech">${tags}</div>
-         ${r.deep?`<div class="cActs"><a href="${r.deep}">Read the full case study — architecture, validation &amp; adoption ↗</a></div>`:''}`
+         ${r.deep?`<div class="cActs"><a href="${r.deep}">${r.flag?'Read the full case study — architecture, validation &amp; adoption ↗':'Read the deep-dive — the method, an interactive worked example &amp; the revisions ↗'}</a></div>`:''}`
       : `<div class="cOrg">${r.org}</div>
          <div class="cTech">${tags}</div>
          <div class="cBlurb">${r.blurb}</div>
@@ -1626,7 +1630,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
     {k:['genai','gen ai','llm','llms','generative','ai experience','large language','chatgpt','claude','agentic'],
      a:`This is my most current work, and there are two pieces. First, I built North American Grocery's <b>most-adopted generative AI agent</b> using <b>Claude Opus in Kiro</b> — it automates inventory-health reporting, validates its own outputs against source data, and gives executives self-service analysis for business reviews; it saves <b>100+ subject-matter-expert hours every week</b> and has surfaced <b>~$25M</b> in shrink-reduction opportunities. Second, <b>GenAI Shrink Playbooks</b> — LLMs that read shrink patterns and generate SOP recommendations for VP/Director reviews, lifting shrink-KPI compliance <b>~22%</b>. The full architecture — six layers, validation-as-execution, human-in-the-loop review and the adoption story — is written up in the <a href="agent-case-study.html">flagship case study</a>.`},
     {k:['amazon','what do you do at amazon','amazon work','shrink'],
-     a:`At Amazon I've delivered four main things: North American Grocery's <b>most-adopted GenAI agent</b> (Claude Opus in Kiro — 100+ expert hours saved weekly, ~$25M in shrink opportunities surfaced), <b>GenAI Shrink Playbooks</b> (~22% KPI-compliance lift), a redesigned <b>shrink attribution waterfall</b> that corrected ~$17M of misattributed shrink and set 2026 category goals, and cross-functional <b>perishables interventions</b> using service-level and buy-down models (shrink −150+ bps, over-ordering −6%, <b>$17M</b> margin in 2025).`},
+     a:`At Amazon I've delivered four main things: North American Grocery's <b>most-adopted GenAI agent</b> (Claude Opus in Kiro — 100+ expert hours saved weekly, ~$25M in shrink opportunities surfaced), <b>GenAI Shrink Playbooks</b> (~22% KPI-compliance lift), a redesigned <b>shrink attribution waterfall</b> that corrected ~$17M of misattributed shrink and set 2026 category goals (<a href="shrink-attribution-case-study.html">deep-dive with an interactive worked example</a>), and cross-functional <b>perishables interventions</b> using service-level and buy-down models (shrink −150+ bps, over-ordering −6%, <b>$17M</b> margin in 2025).`},
     {k:['exl','exl services','staff data scientist','fraud'],
      a:`I had two runs at EXL. As <b>Lead Data Scientist</b> (2022–2025) I led a three-person team across product analytics, data science and data engineering, developed an e-commerce growth strategy and real-time dashboard that contributed to <b>7% customer-base growth</b>, ran call-journey A/B tests (<b>+8% upsell</b>, 20+ agent-hours saved daily), and built ETL pipelines plus a fraud dashboard — with near-real-time detection supporting <b>$50M+</b> in future loss reduction. Earlier, as <b>Senior Data Scientist</b> (2020–2021), I built an NLP system that cut manual feedback review by over 90%.`},
     {k:['kantar','early career','first job','started career'],
