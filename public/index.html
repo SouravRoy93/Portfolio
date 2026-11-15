@@ -184,6 +184,7 @@
   .fgMore{margin-top:22px;font-size:12.5px;color:var(--ink-soft);border-top:1px solid rgba(176,141,62,.2);padding-top:14px;max-width:560px}
   .fgMore a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(176,141,62,.4);transition:.3s}
   .fgMore a:hover{border-color:var(--gold)}
+  .fgMore a+br+a{display:inline-block;margin-top:6px}
   /* the six-layer stack */
   .fgStack{display:block;text-decoration:none;color:var(--ink);position:relative;background:#fbf9f4;border:1px solid rgba(176,141,62,.28);padding:38px 28px 24px;
     background-image:repeating-linear-gradient(0deg, rgba(176,141,62,.05) 0 1px, transparent 1px 26px),repeating-linear-gradient(90deg, rgba(176,141,62,.05) 0 1px, transparent 1px 26px);
@@ -348,10 +349,11 @@
   #noteBody .nCat{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
   #noteBody .nName{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,34px);font-weight:600;
     color:var(--ink);line-height:1.06;margin-top:6px}
-  #noteBody .nMeter{margin-top:16px;display:flex;align-items:center;gap:12px}
-  #noteBody .nBar{flex:1;height:5px;background:rgba(176,141,62,.16);border-radius:3px;overflow:hidden}
-  #noteBody .nBar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#9c7a2f,#e8cf86)}
-  #noteBody .nLvl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+  #noteBody .nWhere{margin-top:12px;display:inline-block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(176,141,62,.4);padding:4px 10px}
+  #noteBody .nLink{display:inline-block;margin-top:18px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+    text-decoration:none;border-bottom:1px solid rgba(176,141,62,.5);padding-bottom:2px;transition:.3s}
+  #noteBody .nLink:hover{border-color:var(--gold);color:#8a7433}
   #noteBody .nDesc{margin-top:20px;font-size:14px;line-height:1.85;font-weight:300;color:#4b463c}
   #noteBody .nDesc b{font-weight:600;color:var(--ink)}
   #noteBody .nHint{font-size:13px;line-height:1.8;font-weight:300;color:#8f8877}
@@ -667,7 +669,7 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
         <a class="fgBtn" href="agent-case-study.html">Read the full case study →</a>
         <span class="fgSub">Architecture · validation · review · adoption</span>
       </div>
-      <div class="fgMore">Also in depth: <a href="shrink-attribution-case-study.html">The Days-on-Hand Waterfall — how ~$17M of shrink found its real cause →</a></div>
+      <div class="fgMore">Also in depth: <a href="shrink-attribution-case-study.html">The Days-on-Hand Waterfall — how ~$17M of shrink found its real cause →</a><br><a href="experiment-case-study.html">Measuring what marketing actually moved — a causal-inference design end-to-end →</a></div>
     </div>
     <a class="fgStack" href="agent-case-study.html" aria-label="Open the architecture case study">
       <div class="fgStamp">Plan A-07 · six layers</div>
@@ -754,7 +756,7 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
   <div class="chapterHead">
     <div class="kick">Chapter III</div>
     <h2>The <em>Blueprint</em></h2>
-    <div class="note">Seven discipline cards. Flip one open to reveal its skills, then click a skill for the notes.</div>
+    <div class="note">Seven disciplines, no self-ratings. Flip one open, pick a capability, and read the work behind it.</div>
   </div>
 
   <div id="planWrap">
@@ -1225,54 +1227,97 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
 (function(){
   const grid=document.getElementById('cardGrid');
   const noteBody=document.getElementById('noteBody');
-  /* qualitative tiers — how the skill is actually used, not a self-score */
-  const LEVEL={5:'Daily driver',4:'Production experience',3:'Working knowledge',2:'Working knowledge',1:'Familiar'};
-  const TIER ={5:'Core',4:'Strong',3:'Working',2:'Working',1:'Familiar'};
-
+  /* No self-ratings. Every entry is: [capability, where it was used, the evidence, optional deep-dive link] */
   const ROOMS=[
-    {tag:'01', name:'Programming & Data Eng.', cat:'Programming & Data Engineering', skills:[
-      ['Python',5,'My default instrument. The GenAI Shrink Playbooks, the customer-feedback NLP engine and every A/B-testing pipeline were built in <b>Python</b>.'],
-      ['SQL',5,'The daily driver — slicing shrink, fraud and customer data across <b>NA-scale</b> tables at Amazon and before it.'],
-      ['R',4,'Home for the statistical and causal work at Kantar — <b>LTV models</b>, PSM and DiD all lived in R.'],
-      ['Data Pipelines / ETL',4,'Designed end-to-end <b>ETL</b> for a finance client, enabling near-real-time fraud detection and cleaner reporting.'],
-      ['Feature Engineering',4,'Turning messy operational data into the signals that drove <b>150+ bps</b> of shrink reduction.']]},
-    {tag:'02', name:'Analysis & Visualization', cat:'Data Analysis & Visualization', skills:[
-      ['Pandas',5,'The workhorse behind nearly every wrangling and analysis task, from forecasting to shrink diagnostics.'],
-      ['NumPy',4,'Vectorised the number-crunching under the buying-optimisation and demand-forecasting models.'],
-      ['Tableau',5,'Single-handedly built the <b>fraud-KPI dashboard</b> that sped up decisions for a finance-sector client.'],
-      ['Looker',4,'Executive dashboards that turn raw analytics into decisions leaders can act on.'],
-      ['Matplotlib / Seaborn',4,'Exploratory and explanatory visuals for model diagnostics and readouts.'],
-      ['ggplot2 / dplyr',4,'The R-side analysis and charting toolkit through the Kantar years.']]},
-    {tag:'03', name:'Experimentation', cat:'Experimentation & Causal Inference', skills:[
-      ['A/B Testing',5,'My core craft — <b>+8%</b> free-trial→paid, <b>+8%</b> call-centre upsell and ~3% email revenue all came from disciplined tests.'],
-      ['Metric Design',5,'Defining the metrics that make an experiment trustworthy and a decision obvious.'],
-      ['CUPED',4,'Variance reduction to reach significance faster on noisy business metrics.'],
-      ['Regression Analysis',5,'The backbone of impact estimation across every role.'],
-      ['PSM & DiD',4,'Quasi-experimental methods at Kantar to isolate launch and campaign impact — <b>+7%</b> marketing return.']]},
-    {tag:'04', name:'Machine Learning & Stats', cat:'Machine Learning & Statistics', skills:[
-      ['Regression',5,'Interpretable linear and logistic models for driver analysis and prediction.'],
-      ['Tree Models · XGBoost',4,'Random forests and <b>XGBoost</b> to isolate the real drivers of shrink and fraud.'],
-      ['Clustering',4,'Segmentation for targeting, behaviour analysis and cohorting.'],
-      ['NLP',4,'Built a Python <b>NLP</b> system that cut manual feedback review by <b>90%+</b>.'],
-      ['Matrix Factorization',3,'Latent-factor methods for recommendation and segmentation problems.'],
-      ['scikit-learn',4,'The model-building, evaluation and deployment toolkit, with statsmodels alongside.']]},
-    {tag:'05', name:'Tools & Cloud', cat:'Tools & Cloud Platform', skills:[
-      ['AWS',4,'The cloud backbone for Amazon-scale analytics and production pipelines.'],
-      ['Google Cloud',4,'Cloud analytics and storage across earlier client engagements.'],
-      ['Databricks',4,'Scaled data processing and collaborative analytics on large datasets.'],
-      ['Git',4,'Version control for collaborative, production-ready analytics.'],
-      ['Jupyter / RStudio',5,'Where the exploration, prototyping and storytelling begin.']]},
-    {tag:'06', name:'Applied GenAI & Agents', cat:'Applied GenAI & Agents', skills:[
-      ['Agent Design',5,'Built North American Grocery’s <b>most-adopted GenAI agent</b> — Claude Opus in Kiro — automating inventory-health reporting and self-service analysis for executive reviews.'],
-      ['Claude · Kiro',5,'The model and the agentic development environment behind the agent that saves <b>100+ expert hours a week</b>.'],
-      ['Output Validation',5,'Every agent answer is validated against source data before it reaches a business review — trust is the product.'],
-      ['LLM Playbooks',4,'GenAI Shrink Playbooks that read shrink patterns and generate SOP recommendations for VP/Director WBRs — <b>~22%</b> compliance lift.'],
-      ['Model Evaluation & Deployment',4,'From offline evaluation to adopted production use — the agent surfaced <b>~$25M</b> in shrink opportunities manual reporting had missed.']]},
+    {tag:'01', name:'Applied GenAI & Agents', cat:'Applied GenAI & Agents', skills:[
+      ['Agent architecture & orchestration','Amazon · 2025',
+        'Designed and built a six-layer analytical agent — intent &amp; mode router, domain-context engine, planner, tool orchestrator, analytical reasoning, narrative generation — that became North American Grocery’s <b>most-adopted GenAI agent</b>: 100+ expert hours returned weekly, ~$25M in shrink opportunities surfaced.','agent-case-study.html'],
+      ['Claude Opus · Kiro','Amazon · 2025',
+        'The model and the agentic development environment the agent runs on. Thirteen analytical modes, from one-line questions to leadership bridges, each with its own templates, validations and output contract.','agent-case-study.html'],
+      ['MCP tool integration','Amazon · 2025',
+        'Wired the agent to a BI-platform MCP server and a data-catalog MCP server, a read-only SQL execution service and a deterministic local runtime — governed access, never raw credentials; independent queries in parallel, dependent ones sequenced.','agent-case-study.html'],
+      ['Validation &amp; guardrail design','Amazon · 2025',
+        'Validation as part of execution, not formatting: scope, date, query, metric-and-denominator, freshness and cross-source reconciliation checks; a failed control blocks confident reporting. Read-only by default; confirmation for any write, send or deploy.','agent-case-study.html'],
+      ['Human-in-the-loop review','Amazon · 2025',
+        'Five output states — Draft → Validated → Reviewed → Approved → Archived — with every consequential choice (scope, hypotheses, owners, publication) returned to the user. Every run ships raw outputs, execution IDs, assumptions, freshness and checksums.','agent-case-study.html'],
+      ['LLM-generated operational playbooks','Amazon · 2025',
+        'GenAI Shrink Playbooks: LLMs read shrink patterns and generate SOP recommendations for VP/Director weekly reviews — shrink-KPI compliance up <b>~22%</b>.']]},
+    {tag:'02', name:'Experimentation & Causal Inference', cat:'Experimentation & Causal Inference', skills:[
+      ['A/B test design &amp; analysis','Kantar · EXL',
+        'Subscription funnel tests: <b>+8%</b> free-trial-to-paid, <b>+5%</b> retention. Call-journey tests in SQL and Python: <b>+8%</b> upsell, 20+ agent-hours saved per day. Cross-sell email tests: ~3% revenue.','experiment-case-study.html'],
+      ['Metric trees &amp; guardrails','Kantar · Amazon',
+        'North star → primary → secondaries → guardrails that can veto a positive result (cannibalisation, retention quality, payment health, unit economics). The same discipline sets the metric and denominator rules inside the Amazon agent.','experiment-case-study.html'],
+      ['Propensity-score matching','Kantar',
+        'Logistic propensity models on pre-treatment covariates only; balance verified at standardised mean difference &lt; 0.10, common-support checks, caliper tightening and interaction terms where imbalance persisted.','experiment-case-study.html'],
+      ['Difference-in-differences','Kantar',
+        'Matched-cohort DiD with parallel pre-trend, anticipation and composition checks; extended 14/30/60-day windows showed the incremental lift grow from ~2 to ~3 points — and improved marketing return <b>7%</b> through reallocation.','experiment-case-study.html'],
+      ['Detectable effect &amp; variance reduction','Method',
+        'Minimum-detectable-effect analysis for multi-cell designs; CUPED-style pre-period covariate adjustment to shrink variance without more sample. Both built into the measurement deep-dive as live calculators.','experiment-case-study.html'],
+      ['Regression &amp; impact estimation','All roles',
+        'Linear and logistic regression as the backbone of driver analysis, propensity models and impact estimates — interpretable first, with statsmodels and scikit-learn.']]},
+    {tag:'03', name:'Analytical Design & Attribution', cat:'Analytical Design & Attribution', skills:[
+      ['Sequential attribution frameworks','Amazon · 2025',
+        'The days-on-hand waterfall: twelve ordered buckets from demand to policy to buffers to residual, gated on ordering behaviour. Corrected <b>~$17M</b> of misattributed shrink and became the basis for 2026 category goals.','shrink-attribution-case-study.html'],
+      ['Metric &amp; semantic-rule design','Amazon · 2025',
+        'Controlled business definitions — week calendar, denominators, active-site rules, assortment classes, goal mappings — standardised across fulfilment formats so sites compare like-for-like and the agent never treats a column as self-explanatory.','agent-case-study.html'],
+      ['Shrink &amp; inventory-health analytics','Amazon · 2025',
+        'Led perishables interventions on service-level and buy-down models built from forecast error and demand volatility: shrink <b>−150+ bps</b>, over-ordering <b>−6%</b>, <b>$17M</b> margin in 2025.'],
+      ['Customer lifetime value modelling','Kantar',
+        'Tech lead for a supervised LTV model in R and SQL enabling targeted marketing — average customer LTV up <b>6%</b>.'],
+      ['Segmentation &amp; targeting','Kantar',
+        'Engagement analysis in R and Python for a US luxury jewelry brand informing targeted advertising (<b>+5%</b> repeat purchases); behavioural and geographic segmentation for an entertainment client’s theatrical campaign.'],
+      ['Weekly-review bridges &amp; driver analysis','Amazon · 2025',
+        'Contribution-to-change and contribution-to-miss decompositions, concentration by item and site, gross-loss versus positive-adjustment bridges — the quantitative layer of VP/Director reviews.','agent-case-study.html']]},
+    {tag:'04', name:'Machine Learning & Statistics', cat:'Machine Learning & Statistics', skills:[
+      ['Tree ensembles · XGBoost','Amazon · EXL',
+        'Random forests and XGBoost to isolate the real drivers of shrink and fraud when interpretable models stop being enough.'],
+      ['NLP &amp; text classification','EXL · personal',
+        'A production Python NLP system that mines unstructured customer feedback — manual review effort down <b>90%+</b>. On GitHub: multi-label tag prediction over Stack Overflow questions (TF-IDF, multi-label classification).'],
+      ['Recommenders &amp; matrix factorization','Personal',
+        'From similarity-based collaborative filtering to rating prediction with bias terms to latent-factor matrix factorization, each step measured against the last.'],
+      ['Forecast-error &amp; demand-volatility modelling','Amazon · 2025',
+        'Service-level and buy-down models that decide how much to pull back, and where, from forecast error and volatility rather than point forecasts.'],
+      ['Clustering &amp; cohorting','Kantar · EXL',
+        'Segmentation for targeting, behaviour analysis and cohort construction across streaming, luxury retail and e-commerce clients.'],
+      ['Model evaluation &amp; deployment','Amazon · EXL',
+        'scikit-learn and statsmodels for build and evaluation; models and the agent in adopted production use with validation, reproducibility evidence and monitored outputs.']]},
+    {tag:'05', name:'Data Engineering & Platforms', cat:'Data Engineering & Platforms', skills:[
+      ['SQL at warehouse scale','Amazon · EXL · Kantar',
+        'Daily item × site × day pipelines; bounded, partition-filtered, read-only query patterns; dedup-before-denominator and chunked extraction rules codified into the agent’s query guardrails.','agent-case-study.html'],
+      ['ETL &amp; near-real-time pipelines','EXL',
+        'Designed and optimised end-to-end ETL for a financial-services client; partnered with product and engineering to integrate near-real-time data that accelerated fraud detection — <b>$50M+</b> projected loss reduction.'],
+      ['Python data stack','All roles',
+        'pandas, NumPy, scikit-learn, statsmodels — the working toolkit under every model, pipeline and analysis; Jupyter and Git as the daily environment.'],
+      ['Deterministic analysis runtime &amp; reproducibility','Amazon · 2025',
+        'Local deterministic computation over immutable raw extracts: joins, period classification, contribution math, derived files with run manifests and SHA-256 checksums.','agent-case-study.html'],
+      ['Cloud platforms','Amazon · EXL · Kantar',
+        'AWS, Google Cloud and Databricks across production and client engagements — the platforms under the pipelines above.'],
+      ['Feature engineering','Amazon · EXL',
+        'Turning operational data — days on hand, replenishment history, forecast error, order patterns — into the signals behind shrink-reduction and fraud models.']]},
+    {tag:'06', name:'Visualization & Decision Communication', cat:'Visualization & Decision Communication', skills:[
+      ['Executive dashboards · Tableau',''+'EXL · Kantar',
+        'Single-handedly built the fraud-KPI dashboard for a financial-services client; engagement and product-health dashboards for a luxury retail brand.'],
+      ['Real-time growth dashboard','EXL',
+        'Led a three-person team to an e-commerce growth strategy and real-time dashboard that contributed to <b>7%</b> customer-base growth in six months.'],
+      ['Looker &amp; BI platforms','EXL · Amazon',
+        'Executive reporting in Looker; dashboard-first metric sourcing inside the agent so its numbers match what leaders already see.'],
+      ['Executive narratives &amp; bridges','Amazon · 2025',
+        'VP/Director weekly-review narratives that keep observed facts, hypotheses and recommended follow-up separate — and that moved network-wide decisions.','agent-case-study.html'],
+      ['Statistical graphics','Kantar · all roles',
+        'Matplotlib, Seaborn and ggplot2 for diagnostics and readouts; the waterfall and DiD visuals in these case studies are built from the same instincts.']]},
     {tag:'07', name:'Leadership & Influence', cat:'Leadership & Influence', skills:[
-      ['Exec Storytelling',5,'Turning analysis into <b>VP/Director WBR</b> narratives that moved network-wide decisions.'],
-      ['Cross-func Alignment',5,'Aligning product, engineering, finance and ops to actually ship interventions.'],
-      ['Mentorship',4,'Mentoring junior analysts and leading teams of two to three scientists and engineers.'],
-      ['Stakeholder Mgmt',4,'Owning analytical strategy and stakeholder relationships end-to-end.']]},
+      ['Team leadership','EXL · 2022–2025',
+        'Led a three-person team across product analytics, data science and data engineering; owned the analytical strategy for an e-commerce client’s growth.'],
+      ['Technical leadership','Kantar',
+        'Tech lead for two data scientists building the customer-LTV model in R and SQL.'],
+      ['Cross-functional delivery','Amazon · EXL',
+        'Led perishables interventions across buying, operations and finance; partnered with product and engineering to integrate near-real-time fraud data.'],
+      ['Driving adoption','Amazon · 2025',
+        'Took an agent from one team’s weekly review to the most-adopted GenAI agent in North American Grocery — by making its numbers reconcile before making them pretty.','agent-case-study.html'],
+      ['Executive stakeholder management','Amazon · Kantar',
+        'Regular VP/Director audiences; presenting lower-bound estimates with their caveats and still getting the reallocation approved.'],
+      ['Mentoring','All roles',
+        'Mentoring junior analysts through the EXL and Kantar years; the review workflow in the agent is built to make expert judgment teachable.']]},
   ];
 
   let sel=null;
@@ -1287,13 +1332,13 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
            <div class="rmTag">Room ${room.tag}</div>
            <div>
              <div class="rmTitle">${room.cat}</div>
-             <div class="rmMeta"><span class="c">${room.skills.length} competencies</span><span class="h">Open ▸</span></div>
+             <div class="rmMeta"><span class="c">${room.skills.length} capabilities</span><span class="h">Open ▸</span></div>
            </div>
          </div>
          <div class="rmFace rmBack">
            <div class="rmBackHead"><b>Room ${room.tag} · skills</b><span class="bx" role="button" aria-label="Close">✕</span></div>
            <ul class="skillList">${room.skills.map((s,si)=>
-             `<li class="skillItem" data-ri="${ri}" data-si="${si}" role="button" tabindex="0"><span>${s[0]}</span><span class="lv">${TIER[s[1]]}</span></li>`).join('')}</ul>
+             `<li class="skillItem" data-ri="${ri}" data-si="${si}" role="button" tabindex="0"><span>${s[0]}</span><span class="lv">${s[1]}</span></li>`).join('')}</ul>
          </div>
        </div>`;
     grid.appendChild(card);
@@ -1323,9 +1368,9 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
     noteBody.innerHTML=
       `<div class="nCat">${room.cat}</div>
        <div class="nName">${sk[0]}</div>
-       <div class="nMeter"><div class="nBar"><i></i></div><div class="nLvl">${LEVEL[sk[1]]}</div></div>
-       <div class="nDesc">${sk[2]}</div>`;
-    gsap.fromTo(noteBody.querySelector('.nBar i'),{width:'0%'},{width:(sk[1]/5*100)+'%',duration:.9,ease:'power2.out'});
+       <div class="nWhere">${sk[1]}</div>
+       <div class="nDesc">${sk[2]}</div>
+       ${sk[3]?`<a class="nLink" href="${sk[3]}">See the work behind this →</a>`:''}`;
     gsap.fromTo(noteBody.children,{opacity:0,y:12},{opacity:1,y:0,duration:.5,stagger:.06,ease:'power2.out'});
   }
 
@@ -1344,8 +1389,8 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
        <div class="nCoverTitle">The Skillset</div>
        <div class="nCoverRule"></div>
        <div class="nCoverStats">
-         <div><b>7</b><span>Disciplines</span></div>
-         <div><b>36</b><span>Competencies</span></div>
+         <div><b>${ROOMS.length}</b><span>Disciplines</span></div>
+         <div><b>${ROOMS.reduce((a,r)=>a+r.skills.length,0)}</b><span>Capabilities</span></div>
          <div><b>9+</b><span>Years</span></div>
        </div>
        <div class="nCoverHint">Flip open a discipline card, then select a skill to read its notes.</div>
@@ -1455,7 +1500,8 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       result:'Cut manual review effort by <b>over 90%</b> and put evidence-based insight from unstructured data in front of product teams.' },
 
     { kind:'feature', kick:'Causal Inference', title:'Subscription Conversion Experiments', short:'Conversion Experiments',
-      org:'Kantar · 2018 – 2020', icon:ICON.fcst,
+      org:'Kantar · 2018 – 2020', icon:ICON.fcst, deep:'experiment-case-study.html',
+      deepLabel:'Read the measurement design end-to-end — hypotheses, metric tree, guardrails, DiD &amp; detectable-effect calculators ↗',
       metrics:[{v:'+8%',l:'Trial → paid'},{v:'+5%',l:'Retention'},{v:'+7%',l:'Marketing return'}],
       tech:['A/B Testing','PSM','DiD','R','SQL'],
       problem:'An entertainment client was losing would-be subscribers inside its web and app experience — and could not tell which campaigns were genuinely causing lift.',
@@ -1523,7 +1569,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
            <div class="csBlk"><span class="csLbl">The result</span><p>${r.result}</p></div>
          </div>
          <div class="cTech">${tags}</div>
-         ${r.deep?`<div class="cActs"><a href="${r.deep}">${r.flag?'Read the full case study — architecture, validation &amp; adoption ↗':'Read the deep-dive — the method, an interactive worked example &amp; the revisions ↗'}</a></div>`:''}`
+         ${r.deep?`<div class="cActs"><a href="${r.deep}">${r.deepLabel||(r.flag?'Read the full case study — architecture, validation &amp; adoption ↗':'Read the deep-dive — the method, an interactive worked example &amp; the revisions ↗')}</a></div>`:''}`
       : `<div class="cOrg">${r.org}</div>
          <div class="cTech">${tags}</div>
          <div class="cBlurb">${r.blurb}</div>
@@ -1648,7 +1694,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
     {k:['ab test','a/b test','experiment','experimentation','testing','hypothesis','cuped','split test'],
      a:`Experimentation is my core craft. I've designed and run tests across subscription funnels (<b>+8%</b> trial-to-paid, <b>+5%</b> retention), call-centre journeys (<b>+8%</b> upsell, ~20 agent-hours saved per day), and marketing creative (~3% revenue lift). I work with metric design, CUPED variance reduction, and quasi-experimental methods when a clean test isn't possible.`},
     {k:['causal','psm','propensity','did','difference in differences','inference','counterfactual'],
-     a:`Yes — I use <b>Propensity Score Matching</b> and <b>Difference-in-Differences</b> to measure impact when randomisation isn't available. At Kantar I applied both to assess product launches and campaigns, uncovering the real behavioural drivers and improving marketing return by 7%.`},
+     a:`Yes — I use <b>Propensity Score Matching</b> and <b>Difference-in-Differences</b> to measure impact when randomisation isn't available. At Kantar I applied both to assess product launches and campaigns, uncovering the real behavioural drivers and improving marketing return by 7%. The full design — hypotheses, metric tree, guardrails, balance diagnostics, detectable effect — is written up in <a href="experiment-case-study.html">the measurement deep-dive</a>.`},
     {k:['machine learning','ml','model','models','xgboost','random forest','algorithm','predictive'],
      a:`Applied ML with a bias toward interpretability and impact: linear and logistic regression, <b>tree-based models including XGBoost and Random Forest</b>, clustering for segmentation, NLP, and matrix factorization for recommenders. I build with scikit-learn and statsmodels, and I care as much about deployment and evaluation as about fit.`},
     {k:['nlp','natural language','text','sentiment','unstructured'],

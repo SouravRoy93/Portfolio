@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Measuring What Marketing Actually Moved — an experiment end-to-end by Sourav Roy</title>
+<meta name="description" content="A trial-to-paid impact evaluation with no control group: hypotheses, metric tree, guardrails, propensity-score matching, difference-in-differences, detectable effect, variance reduction, and the decision. Interactive. By Sourav Roy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ivory:#f7f4ee;--ivory2:#eef0f3;--ink:#26251f;--ink-soft:#6f6a5e;--gold:#b08d3e;--gold-soft:#d4b96a;--line:rgba(176,141,62,.3);--paper:#fbf9f4}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivory);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.7;font-weight:300;overflow-x:hidden}
+  ::selection{background:var(--gold-soft);color:#fff}
+  a{color:var(--gold)} b,strong{font-weight:600;color:var(--ink)}
+  code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:rgba(176,141,62,.08);padding:1px 6px;border-radius:3px;color:#5c4a1e}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;
+    background:rgba(247,244,238,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(176,141,62,.14)}
+  #bar a{text-decoration:none;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);transition:.3s}
+  #bar a:hover{color:var(--gold)} #bar .name{font-family:'Cormorant Garamond',serif;font-size:18px;text-transform:none}
+  #prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0;z-index:21}
+  .wrap{width:min(1120px,92vw);margin:0 auto}.narrow{width:min(760px,92vw);margin:0 auto}
+  section{padding:9vh 0}
+  .kick{letter-spacing:.45em;text-transform:uppercase;font-size:10.5px;color:var(--gold);font-weight:500}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(40px,6vw,80px);line-height:1.02;margin-top:14px}
+  h1 em,h2 em{font-style:italic;color:var(--gold)}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,4vw,50px);line-height:1.06;margin-top:10px}
+  h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;line-height:1.2;margin-top:34px;margin-bottom:8px}
+  p{font-size:15.5px;color:#45413a;margin-top:14px}
+  .lede{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.3vw,26px);line-height:1.5;color:#4a4437;margin-top:22px}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);width:min(1120px,92vw);margin:0 auto}
+  #hero{padding:18vh 0 8vh;background:radial-gradient(900px 500px at 85% 15%, #eceff4 0%, transparent 60%),radial-gradient(800px 600px at 10% 90%, #f1ede3 0%, transparent 55%)}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .metric{padding:22px 18px;border-right:1px solid var(--line)} .metric:last-child{border-right:none}
+  .metric .v{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.2vw,40px);font-weight:600;color:var(--gold);line-height:1}
+  .metric .l{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px}
+  .note{margin-top:22px;font-size:12px;color:#8f8877;border-left:2px solid var(--gold-soft);padding:8px 14px;background:rgba(255,255,255,.4)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .card{background:var(--paper);border:1px solid rgba(176,141,62,.22);padding:24px 26px;position:relative}
+  .card .n{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.2em}
+  .card h4{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;line-height:1.2;margin-top:6px}
+  .card p{font-size:13.8px;margin-top:8px} .principle{border-top:3px solid var(--gold)}
+  .card.then{border-left:3px solid #8fa3bd}.card.then .n{color:#6f86a6}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
+  th{text-align:left;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--line)}
+  td{padding:10px 12px;border-bottom:1px solid rgba(176,141,62,.14);color:#45413a;vertical-align:top}
+  td:first-child{font-weight:500;color:var(--ink)}
+  ul.clean{list-style:none;margin-top:12px} ul.clean li{position:relative;padding-left:18px;font-size:14.5px;color:#45413a;margin:6px 0}
+  ul.clean li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--gold-soft)}
+  .hyp{display:grid;grid-template-columns:70px 1fr;gap:14px;margin-top:16px;padding:16px 18px;background:var(--paper);border:1px solid rgba(176,141,62,.22)}
+  .hyp .h{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;color:var(--gold);line-height:1}
+  .hyp p{margin-top:0;font-size:14px}.hyp small{display:block;font-size:12px;color:#8f8877;margin-top:6px}
+
+  /* metric tree */
+  .tree{margin-top:28px;display:grid;grid-template-columns:1fr;gap:0}
+  .tnode{background:#fff;border:1px solid rgba(176,141,62,.42);padding:12px 16px;font-size:13px;color:#3f3a30;box-shadow:0 2px 0 rgba(176,141,62,.12)}
+  .tnode i{display:block;font-style:normal;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:3px}
+  .tnode.star{border-color:var(--gold);background:linear-gradient(180deg,#fffdf7,#fbf4e3);text-align:center;width:min(420px,100%);margin:0 auto}
+  .tnode.guard{border-color:#8fa3bd;background:#f4f7fb}.tnode.guard i{color:#6f86a6}
+  .tlink{width:1px;height:18px;background:var(--gold);margin:0 auto}
+  .trow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .trow4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .tlab{text-align:center;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin:16px 0 8px}
+
+  /* labs */
+  .lab{background:var(--paper);border:1px solid rgba(176,141,62,.25);padding:30px;margin-top:30px;
+    background-image:repeating-linear-gradient(0deg, rgba(176,141,62,.045) 0 1px, transparent 1px 28px),repeating-linear-gradient(90deg, rgba(176,141,62,.045) 0 1px, transparent 1px 28px)}
+  .labGrid{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:start}
+  .ctrl{display:flex;flex-direction:column;gap:12px}
+  .ctrl label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between}
+  .ctrl label b{color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500}
+  .ctrl input[type=range]{width:100%;accent-color:var(--gold)}
+  .ctrl .sub{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+  .did{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border:1px solid var(--line);background:#fff}
+  .did div{padding:12px 14px;border-bottom:1px solid rgba(176,141,62,.14);border-right:1px solid rgba(176,141,62,.14);font-size:13px}
+  .did .hd{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;background:var(--paper)}
+  .did .rl{font-weight:500;color:var(--ink)}
+  .did .num{font-family:'JetBrains Mono',monospace;font-size:14px}
+  .did .lift{background:linear-gradient(180deg,#fffdf7,#fbf4e3);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;color:var(--gold)}
+  .bars{display:flex;gap:18px;align-items:flex-end;height:180px;margin-top:22px;border-bottom:1px solid var(--line);padding:0 10px}
+  .bar{flex:1;position:relative}
+  .bar .b{position:absolute;bottom:0;left:0;right:0;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+  .bar .pre{background:#e4dccb} .bar .post{background:linear-gradient(180deg,#e2c77f,#b08d3e)}
+  .bar .lbl{position:absolute;top:100%;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+  .bar .val{position:absolute;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;color:var(--ink);transition:bottom .45s}
+  .out{margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.9;color:#5a5344;border-top:1px dashed var(--line);padding-top:12px}
+  .out b{color:var(--gold);font-weight:500}
+  .big{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.6vw,56px);font-weight:600;color:var(--gold);line-height:1;margin-top:8px}
+  .bigl{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+  .labNote{font-size:11.5px;color:#8f8877;margin-top:12px}
+
+  #impact{background:#15130f;color:#efe9dc;padding:11vh 0}
+  #impact .kick{color:var(--gold-soft)} #impact h2{color:#efe9dc} #impact p{color:#cfc7b6} #impact b{color:#fff}
+  #impact .metric .v{color:var(--gold-soft)} #impact .metric .l{color:#8d867a}
+  #impact .metrics,#impact .metric{border-color:rgba(212,185,106,.3)}
+  .dec{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+  .dec .f{background:rgba(255,255,255,.04);border:1px solid rgba(212,185,106,.3);padding:18px}
+  .dec .f i{font-style:normal;display:block;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
+  .dec .f span{display:block;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;margin-top:6px;color:#efe9dc;line-height:1.2}
+  .dec .f small{display:block;font-size:12px;color:#b9b19f;margin-top:6px;line-height:1.55}
+  footer{padding:10vh 0 8vh;text-align:center}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+  .ctas a{border:1px solid var(--gold);color:var(--ink);text-decoration:none;padding:12px 30px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;transition:.35s}
+  .ctas a:hover{background:var(--gold);color:#fff} .ctas a.primary{background:var(--gold);color:#fff}
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+  @media(max-width:860px){
+    .metrics{grid-template-columns:1fr 1fr}.metric{border-bottom:1px solid var(--line)}.metric:nth-child(2n){border-right:none}
+    .grid2,.grid3,.dec,.trow,.trow4{grid-template-columns:1fr}.labGrid{grid-template-columns:1fr}
+    .did{grid-template-columns:1fr 1fr 1fr 1fr;font-size:11px}.did div{padding:8px 6px}
+    #bar{padding:12px 16px}#bar .name{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav id="bar">
+  <a href="index.html">← Back to the portfolio</a>
+  <a class="name" href="index.html">Sourav Roy</a>
+  <a href="agent-case-study.html">The AI agent →</a>
+</nav>
+
+<section id="hero">
+  <div class="wrap">
+    <div class="kick">Deep-dive · experimentation &amp; causal inference · Kantar · streaming client</div>
+    <h1>Measuring what marketing <em>actually moved</em></h1>
+    <p class="lede">A streaming service launched a redesigned onboarding flow and a large paid campaign in the same week, with no control group, and asked whether paid conversions went up. This is the full measurement design — hypotheses, metric tree, guardrails, identification, detectable effect, variance reduction — and the decision it produced.</p>
+    <div class="metrics">
+      <div class="metric"><div class="v">+2 → +3 pp</div><div class="l">Incremental trial-to-paid lift · 14 → 30 days</div></div>
+      <div class="metric"><div class="v">~7%</div><div class="l">Marketing efficiency · incremental revenue per $</div></div>
+      <div class="metric"><div class="v">SMD &lt; 0.10</div><div class="l">Covariate balance after matching</div></div>
+      <div class="metric"><div class="v">60 days</div><div class="l">Longest measurement window</div></div>
+    </div>
+    <div class="note">Client identity and exact volumes are withheld; the conversion rates in the worked example are illustrative and preserve the real structure of the result. Everything labelled <b>then</b> is what was done; everything labelled <b>now</b> is what I'd add with today's tooling.</div>
+  </div>
+</section>
+<div class="rule"></div>
+
+<section>
+  <div class="narrow">
+    <div class="kick rv">In one breath</div>
+    <h2 class="rv">The honest answer beat the <em>fast one</em></h2>
+    <p class="rv">A North American anime-focused streaming service ran a 14-day free trial feeding monthly, quarterly and yearly subscription plans plus an ad-supported tier. Two launches landed together: onboarding that asked new users their genre preferences and personalised the home page immediately, and a step-change in paid search, social and display spend. Engagement jumped. Leadership wanted to call it a win.</p>
+    <p class="rv">Engagement doesn't pay the bills. I built a quasi-experimental design — the right population, a treatment proxy from exposure intensity, propensity-score matching on pre-treatment covariates, difference-in-differences on matched cohorts, and extended measurement windows — that produced a defensible incremental lift, showed it grew after the trial ended, and led to a channel reallocation worth about <b>7% more incremental revenue per marketing dollar</b>.</p>
+    <h3 class="rv">My role</h3>
+    <p class="rv">Owned the measurement design end-to-end: population and treatment definition, the matching model and its diagnostics, the DiD specification and assumption checks, the window extension, the revenue bridge, and the readout to leadership — including the parts they didn't want to hear.</p>
+  </div>
+</section>
+
+<section style="background:var(--ivory2)">
+  <div class="narrow">
+    <div class="kick rv">The question, stated properly</div>
+    <h2 class="rv">Hypotheses that could <em>fail</em></h2>
+    <p class="rv">Before touching data I wrote down what we believed, what would count as evidence, and what would falsify it. Three hypotheses, each with a pre-registered falsification condition.</p>
+    <div class="hyp rv"><div class="h">H1</div><div><p>Higher campaign exposure, on top of the new onboarding, increases free-trial-to-paid conversion for new trial starts.</p><small>Falsified if the matched difference-in-differences estimate is indistinguishable from zero or negative at the 14-day window.</small></div></div>
+    <div class="hyp rv"><div class="h">H2</div><div><p>The effect is under-measured at 14 days: value is created during the trial but monetised after it — late conversions and upgrades from the ad-supported tier.</p><small>Falsified if the 30- and 60-day cumulative lift is no larger than the 14-day lift.</small></div></div>
+    <div class="hyp rv"><div class="h">H3</div><div><p>Growth in the ad-supported tier does not cannibalise paid subscriptions.</p><small>Falsified if paid revenue per trial start falls in the high-exposure group while ad-tier engagement rises.</small></div></div>
+    <h3 class="rv">Why this was not an A/B test — and what I would run today</h3>
+    <div class="grid2">
+      <div class="card then rv"><div class="n">THEN</div><h4>No randomisation was available</h4><p>Onboarding shipped to 100% of new users and the campaign launched at scale in the same week. Both decisions had been made before measurement was designed. The job was to recover a credible causal estimate from observational variation.</p></div>
+      <div class="card principle rv"><div class="n">NOW</div><h4>A holdout, designed before launch</h4><p>Randomise onboarding at the user level (90/10) and the campaign at the geo level (matched-market holdout). Pre-register H1–H3, the primary metric and the stopping rule. Everything below still applies; the matching step simply disappears.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick rv">Metric tree</div>
+    <h2 class="rv">One north star, one primary, guardrails that could <em>veto</em></h2>
+    <p class="rv" style="max-width:760px">The tree forces the conversation away from "engagement went up". Secondary metrics explain the mechanism; guardrails can veto a positive primary result. Every metric is defined on the same cohort — new trial starts — and on the same clock, counted from trial start.</p>
+    <div class="tree rv">
+      <div class="tnode star"><i>North star</i>Incremental paid revenue per marketing dollar</div>
+      <div class="tlink"></div>
+      <div class="tnode star" style="border-style:dashed"><i>Primary metric</i>Cumulative trial-to-paid conversion at 14 / 30 / 60 days from trial start</div>
+      <div class="tlab">Secondary — the mechanism</div>
+      <div class="trow">
+        <div class="tnode"><i>Monetisation</i>Paid revenue per trial start · plan-mix (monthly / quarterly / yearly)</div>
+        <div class="tnode"><i>Onboarding behaviour</i>Time to first watch · genre-preference completion · first-week watch depth</div>
+        <div class="tnode"><i>Timing</i>Days from trial start to conversion · share of conversions after day 14</div>
+      </div>
+      <div class="tlab">Guardrails — could veto a positive result</div>
+      <div class="trow4">
+        <div class="tnode guard"><i>Cannibalisation</i>Ad-tier engagement up <b>without</b> paid revenue down</div>
+        <div class="tnode guard"><i>Quality of conversion</i>30- and 60-day retention of new subscribers not worse than baseline</div>
+        <div class="tnode guard"><i>Payment health</i>Refund and chargeback rate flat</div>
+        <div class="tnode guard"><i>Unit economics</i>Blended acquisition cost per paid subscriber not rising faster than revenue</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--ivory2)">
+  <div class="narrow">
+    <div class="kick rv">Design</div>
+    <h2 class="rv">Population, treatment, clock</h2>
+    <table class="rv">
+      <thead><tr><th>Element</th><th>Decision</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Population</td><td>New free-trial starts in the four weeks before and the four weeks after launch. Existing subscribers excluded.</td><td>Onboarding only touches new users; mixing in the base would dilute and bias every estimate.</td></tr>
+        <tr><td>Unit of analysis</td><td>The user, cohorted on trial-start date; no re-entry.</td><td>Stable composition over time — a DiD assumption, not a convenience.</td></tr>
+        <tr><td>Treatment proxy</td><td>Campaign exposure intensity by acquisition source: <b>high</b> = paid search and paid social; <b>low</b> = organic, email, affiliate, referral, direct.</td><td>Everyone received onboarding; exposure intensity was the only variation available. Same product experience, different marketing pressure.</td></tr>
+        <tr><td>Clock</td><td>Day 0 = trial start. Outcomes measured cumulatively at 14, 30 and 60 days.</td><td>Conversion in trial businesses is not a point event; the trial end is the wrong finish line.</td></tr>
+        <tr><td>Pre-period</td><td>Four weeks, with a check for pre-launch conversion spikes.</td><td>Rules out anticipation effects and provides the parallel-trends test.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick rv">Identification</div>
+    <h2 class="rv">Matching removes <em>who</em>; differencing removes <em>when</em></h2>
+    <div class="grid2">
+      <div class="card rv"><div class="n">STEP 1</div><h4>Propensity-score matching</h4><p>Paid-channel users are more promotion-sensitive and less loyal than organic users; comparing them directly is apples to oranges. A logistic model estimated each user's probability of being high-exposure from <b>pre-treatment covariates only</b>: geography (US vs. Canada), device (mobile, web, TV), acquisition channel, sign-up week and proximity to major title releases, time of day and day of week, and pre-trial browsing where it existed. High-exposure users were matched to low-exposure users with similar scores within a caliper.</p><p><b>Why pre-treatment only:</b> matching on anything downstream of onboarding — episodes watched, genre diversity — conditions on a consequence of treatment and absorbs the very effect being measured.</p></div>
+      <div class="card rv"><div class="n">STEP 2</div><h4>Difference-in-differences</h4><p>Matching makes the groups comparable in cross-section; it says nothing about time trends. DiD compares the <b>change</b> in conversion across launch for matched high-exposure users against the change for matched low-exposure users. The estimate is the gap in changes, not the gap in levels — which is what removes the pre-existing difference between paid and organic users.</p><p>Assumptions checked: parallel pre-trends, stable cohort composition, no anticipation, and spillover acknowledged rather than assumed away.</p></div>
+    </div>
+
+    <h3 class="rv">Balance diagnostics</h3>
+    <table class="rv">
+      <thead><tr><th>Check</th><th>Method</th><th>Threshold / result</th></tr></thead>
+      <tbody>
+        <tr><td>Covariate balance</td><td>Standardised mean difference per covariate, before vs. after matching</td><td>All covariates below 0.10 after matching; caliper tightened or interaction terms added where any exceeded it</td></tr>
+        <tr><td>Common support</td><td>Overlap of propensity-score distributions</td><td>No matched mass outside the overlap region</td></tr>
+        <tr><td>Parallel pre-trends</td><td>Weekly conversion for matched groups across the four pre-launch weeks</td><td>Trends moved together; no pre-launch divergence</td></tr>
+        <tr><td>Anticipation</td><td>Pre-period conversion spike test</td><td>None detected</td></tr>
+      </tbody>
+    </table>
+
+    <!-- DiD lab -->
+    <div class="lab rv">
+      <div class="kick">Worked example · interactive</div>
+      <h3 style="margin-top:6px">The difference-in-differences, live</h3>
+      <p style="font-size:13.5px;max-width:720px">Illustrative rates that preserve the real structure. Switch the measurement window to see why 14 days was the wrong finish line, or drag any rate to see how the estimate responds. The lift is the gap in <i>changes</i>, never the gap in levels.</p>
+      <div class="labGrid">
+        <div class="ctrl">
+          <div class="sub">Measurement window</div>
+          <div style="display:flex;gap:8px"><button class="win on" data-w="14">14 days</button><button class="win" data-w="30">30 days</button><button class="win" data-w="60">60 days</button></div>
+          <label>High exposure · pre <b id="v_hp">10%</b></label><input type="range" id="hp" min="0" max="40" value="10" step="0.5">
+          <label>High exposure · post <b id="v_hq">15%</b></label><input type="range" id="hq" min="0" max="40" value="15" step="0.5">
+          <label>Low exposure · pre <b id="v_lp">9%</b></label><input type="range" id="lp" min="0" max="40" value="9" step="0.5">
+          <label>Low exposure · post <b id="v_lq">12%</b></label><input type="range" id="lq" min="0" max="40" value="12" step="0.5">
+          <label>Monthly trial starts <b id="v_ts">50,000</b></label><input type="range" id="ts" min="5000" max="200000" value="50000" step="5000">
+          <label>Avg. revenue per paid sub (illustrative) <b id="v_arpu">$9</b></label><input type="range" id="arpu" min="3" max="30" value="9" step="1">
+        </div>
+        <div>
+          <div class="did">
+            <div class="hd"></div><div class="hd">Pre-launch</div><div class="hd">Post-launch</div><div class="hd">Change</div>
+            <div class="rl">High exposure</div><div class="num" id="c_hp"></div><div class="num" id="c_hq"></div><div class="num" id="c_hd"></div>
+            <div class="rl">Low exposure</div><div class="num" id="c_lp"></div><div class="num" id="c_lq"></div><div class="num" id="c_ld"></div>
+            <div class="rl">Difference-in-differences</div><div></div><div></div><div class="lift" id="c_did"></div>
+          </div>
+          <div class="bars" id="bars"></div>
+          <div class="out" id="didOut"></div>
+          <div class="labNote">Naive comparison = post-launch high minus post-launch low (levels). DiD = (high change) − (low change). The difference between the two is the pre-existing gap between paid and organic users that matching alone can't erase.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--ivory2)">
+  <div class="wrap">
+    <div class="kick rv">Detectable effect &amp; variance</div>
+    <h2 class="rv">Could we have seen it if it were <em>there</em>?</h2>
+    <p class="rv" style="max-width:760px">A lift estimate without a detectability statement is a number without a ruler. Before reading results, the question is: given the matched cohort size and the baseline rate, what is the smallest incremental effect this design could reliably detect? A DiD on proportions sums four cells of variance, so it needs roughly twice the sample of a simple two-group comparison for the same detectable effect.</p>
+
+    <div class="lab rv">
+      <div class="kick">Detectability · interactive</div>
+      <h3 style="margin-top:6px">Minimum detectable DiD effect</h3>
+      <div class="labGrid">
+        <div class="ctrl">
+          <label>Matched users per cell <b id="v_n">12,500</b></label><input type="range" id="n" min="500" max="100000" value="12500" step="500">
+          <label>Baseline conversion <b id="v_p">10%</b></label><input type="range" id="p" min="1" max="40" value="10" step="0.5">
+          <label>Significance α (two-sided) <b id="v_a">0.05</b></label><input type="range" id="a" min="1" max="10" value="5" step="1">
+          <label>Power (1 − β) <b id="v_pw">80%</b></label><input type="range" id="pw" min="70" max="95" value="80" step="5">
+          <div class="sub" style="margin-top:14px">Now · variance reduction</div>
+          <label>Pre-period covariate correlation ρ <b id="v_rho">0.40</b></label><input type="range" id="rho" min="0" max="90" value="40" step="5">
+        </div>
+        <div>
+          <div class="grid2" style="margin-top:0">
+            <div><div class="big" id="mde">—</div><div class="bigl">Smallest detectable DiD lift (percentage points)</div></div>
+            <div><div class="big" id="mdeC">—</div><div class="bigl">With CUPED-style adjustment at this ρ</div></div>
+          </div>
+          <div class="out" id="mdeOut"></div>
+          <div class="labNote">Formula: MDE = (z<sub>1−α/2</sub> + z<sub>1−β</sub>) · √( Σ p(1−p)/n ) across the four cells. A CUPED-style adjustment with a pre-period covariate correlated ρ with the outcome scales the variance by (1 − ρ²), so the detectable effect shrinks by √(1 − ρ²).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card then rv"><div class="n">THEN</div><h4>What reduced variance in the original design</h4><p>Matching on pre-treatment covariates and differencing against the pre-period already removes a large share of between-user and between-period noise — DiD on matched cohorts is a form of pre-period adjustment. Results were also read across three windows and several segments; stability across them was treated as evidence, instability as a reason to widen intervals.</p></div>
+      <div class="card principle rv"><div class="n">NOW</div><h4>What I'd add: CUPED and a pre-registered MDE</h4><p>Use pre-trial engagement (browsing depth, visit frequency in the weeks before sign-up) as a CUPED covariate: regress the outcome on it, subtract θ·(X − X̄), and run the DiD on the adjusted outcome. With a typical ρ of 0.3–0.5 that cuts the detectable effect by 5–13% at no cost in sample. Publish the MDE before launch so "we didn't see an effect" and "we couldn't have" are never confused.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <div class="kick rv">Results</div>
+    <h2 class="rv">What the matched cohorts <em>said</em></h2>
+    <ul class="clean rv">
+      <li><b>H1 held.</b> Incremental trial-to-paid lift of roughly <b>2 percentage points</b> at 14 days on matched cohorts — not the 5-point raw jump the dashboard showed, because three of those points were a pre-existing paid-vs-organic gap plus the general trend.</li>
+      <li><b>H2 held, and mattered most.</b> Cumulative lift grew to about <b>3 points at 30 days</b>, strongest in the US. Some users converted shortly after the trial ended; others upgraded from the ad-supported tier later. A 14-day readout would have understated the programme by a third.</li>
+      <li><b>H3 held.</b> Ad-tier engagement rose; paid revenue per trial start did not fall. No material cannibalisation — the guardrail did not veto.</li>
+      <li><b>Segments.</b> US stronger than Canada; monthly plans captured most of the lift; yearly plans were unmoved — deliberate, long-consideration purchases that marketing pressure doesn't accelerate.</li>
+      <li><b>Mechanism.</b> Time-to-first-watch and genre-preference completion improved across <i>both</i> exposure groups — evidence that onboarding changed behaviour for everyone, while exposure intensity amplified conversion.</li>
+    </ul>
+    <h3 class="rv">Revenue bridge</h3>
+    <p class="rv">Incremental paid subscriptions = new trial starts × incremental lift; revenue = that × plan-mix-weighted revenue per subscription. Illustratively, 50,000 monthly trial starts at a 3-point lift is ~1,500 additional paid subscribers a month. The bridge was presented with its interval, not just its point estimate.</p>
+
+    <h3 class="rv">Threats to validity — stated, not hidden</h3>
+    <table class="rv">
+      <thead><tr><th>Threat</th><th>How it shows up here</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Selection bias</td><td>Paid-channel users are inherently more promotion-sensitive</td><td>Matching on pre-treatment covariates; balance verified at SMD &lt; 0.10</td></tr>
+        <tr><td>Spillover</td><td>Organic users saw display and social ads without clicking, inflating the "low-exposure" baseline</td><td>Organic-only users analysed separately; estimate presented as a conservative lower bound</td></tr>
+        <tr><td>Unobserved confounding</td><td>Fandom depth may drive both paid-channel acquisition and conversion</td><td>Sensitivity analysis: calipers tightened 0.05 → 0.01, channel definitions widened and narrowed, results stable</td></tr>
+        <tr><td>Survivorship</td><td>Dropping mid-trial churners would overstate lift</td><td>Cohort fixed at trial start; non-converters stay in the denominator</td></tr>
+        <tr><td>Entanglement</td><td>Onboarding and campaign launched together</td><td>Not fully separable without a holdout — stated plainly; the estimate is the joint effect, with engagement diagnostics showing onboarding's consistent behavioural effect</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="wrap">
+    <div class="kick rv">Decision</div>
+    <h2 class="rv">What leadership did with it</h2>
+    <div class="dec rv">
+      <div class="f"><i>Reallocate</i><span>Spend moved to high-lift channels</span><small>Budget shifted toward the acquisition sources the matched DiD identified as driving incremental conversion. Pre- vs. post-reallocation incremental revenue per dollar improved <b>~7%</b>.</small></div>
+      <div class="f"><i>Keep</i><span>Onboarding stayed, personalisation expanded</span><small>Behavioural diagnostics showed consistent early-engagement gains for every exposure group.</small></div>
+      <div class="f"><i>Re-clock</i><span>30-day became the reporting window</span><small>Trial-to-paid stopped being reported at 14 days; the programme's value had been systematically understated.</small></div>
+      <div class="f"><i>Next time</i><span>Holdouts before launch</span><small>The recommendation that outlived the project: design the control before the campaign, not the analysis after it.</small></div>
+    </div>
+    <div class="metrics rv" style="margin-top:40px">
+      <div class="metric"><div class="v">~7%</div><div class="l">More incremental revenue per marketing $</div></div>
+      <div class="metric"><div class="v">+3 pp</div><div class="l">Incremental conversion at 30 days</div></div>
+      <div class="metric"><div class="v">0</div><div class="l">Guardrails breached</div></div>
+      <div class="metric"><div class="v">Lower bound</div><div class="l">How the estimate was presented</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <div class="kick rv">Lessons</div>
+    <h2 class="rv">What this taught me about <em>measurement</em></h2>
+    <p class="rv"><b>Define the population before the method.</b> Half the bias in launch analyses comes from measuring the wrong people. <b>Value and monetisation happen at different times</b> in trial businesses; put the finish line where the money is. <b>Pre-treatment only</b> is a discipline, not a preference — one post-treatment covariate quietly erases the effect. <b>State the ruler</b>: a detectable-effect number turns "no effect found" into a claim with content. And <b>say what you can't separate</b>: leadership trusted the 3-point number more because I was explicit about the one thing the design couldn't do.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="narrow">
+    <div class="kick">Let's build something measurable</div>
+    <h2>If the hard part is proving it <em>worked</em></h2>
+    <div class="ctas">
+      <a class="primary" href="mailto:souravroy.official93@gmail.com">Email Sourav</a>
+      <a href="agent-case-study.html">The AI agent case study</a>
+      <a href="shrink-attribution-case-study.html">The days-on-hand waterfall</a>
+      <a href="index.html">Back to the portfolio</a>
+    </div>
+    <p style="font-size:11px;color:#a49d8e;margin-top:40px;letter-spacing:.08em">Sourav Roy · Data Science &amp; AI · New York</p>
+  </div>
+</footer>
+
+<script>
+'use strict';
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{ const h=document.documentElement; prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'; },{passive:true});
+
+/* ---------- DiD lab ---------- */
+const WIN={14:{hp:10,hq:15,lp:9,lq:12},30:{hp:12,hq:18.5,lp:11,lq:14.5},60:{hp:13,hq:19.5,lp:12,lq:15.5}};
+const $=id=>document.getElementById(id);
+const fmtP=v=>v.toFixed(1).replace(/\.0$/,'')+'%';
+function did(){
+  const hp=+$('hp').value,hq=+$('hq').value,lp=+$('lp').value,lq=+$('lq').value,ts=+$('ts').value,arpu=+$('arpu').value;
+  $('v_hp').textContent=fmtP(hp);$('v_hq').textContent=fmtP(hq);$('v_lp').textContent=fmtP(lp);$('v_lq').textContent=fmtP(lq);
+  $('v_ts').textContent=ts.toLocaleString();$('v_arpu').textContent='$'+arpu;
+  const hd=hq-hp, ld=lq-lp, lift=hd-ld, naive=hq-lq;
+  $('c_hp').textContent=fmtP(hp);$('c_hq').textContent=fmtP(hq);$('c_hd').textContent=(hd>=0?'+':'')+fmtP(hd).replace('%',' pp');
+  $('c_lp').textContent=fmtP(lp);$('c_lq').textContent=fmtP(lq);$('c_ld').textContent=(ld>=0?'+':'')+fmtP(ld).replace('%',' pp');
+  $('c_did').textContent=(lift>=0?'+':'')+lift.toFixed(1)+' pp';
+  const subs=Math.round(ts*lift/100), rev=subs*arpu;
+  $('didOut').innerHTML=`DiD = (${fmtP(hq)} − ${fmtP(hp)}) − (${fmtP(lq)} − ${fmtP(lp)}) = <b>${lift.toFixed(1)} pp</b><br>`+
+    `Naive post-launch gap = ${fmtP(hq)} − ${fmtP(lq)} = ${naive.toFixed(1)} pp → <b>${(naive-lift).toFixed(1)} pp</b> of it is pre-existing difference, not impact<br>`+
+    `Revenue bridge: ${ts.toLocaleString()} trial starts × ${lift.toFixed(1)}% = <b>${subs.toLocaleString()}</b> incremental paid subs / month ≈ <b>$${rev.toLocaleString()}</b> / month at $${arpu} each (illustrative)`;
+  const mx=Math.max(hp,hq,lp,lq,1);
+  const H=180-30;
+  $('bars').innerHTML=[['High · pre',hp,'pre'],['High · post',hq,'post'],['Low · pre',lp,'pre'],['Low · post',lq,'post']].map(([l,v,c])=>
+    `<div class="bar"><div class="b ${c}" style="height:${v/mx*H}px"></div><div class="val" style="bottom:${v/mx*H+4}px">${fmtP(v)}</div><div class="lbl">${l}</div></div>`).join('');
+}
+['hp','hq','lp','lq','ts','arpu'].forEach(id=>$(id).addEventListener('input',did));
+document.querySelectorAll('.win').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.win').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  const w=WIN[b.dataset.w]; Object.keys(w).forEach(k=>$(k).value=w[k]); did();
+}));
+/* button styling */
+const st=document.createElement('style');st.textContent='.win{border:1px solid var(--gold);background:none;padding:7px 12px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--ink);font-family:Inter,sans-serif}.win.on,.win:hover{background:var(--gold);color:#fff}';document.head.appendChild(st);
+did();
+
+/* ---------- MDE lab ---------- */
+/* inverse normal (Acklam) */
+function qnorm(p){const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01],c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];const pl=0.02425,ph=1-pl;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}if(p<=ph){q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+function mde(){
+  const n=+$('n').value,p=+$('p').value/100,a=+$('a').value/100,pw=+$('pw').value/100,rho=+$('rho').value/100;
+  $('v_n').textContent=n.toLocaleString();$('v_p').textContent=fmtP(p*100);$('v_a').textContent=a.toFixed(2);$('v_pw').textContent=Math.round(pw*100)+'%';$('v_rho').textContent=rho.toFixed(2);
+  const z=qnorm(1-a/2)+qnorm(pw);
+  const se=Math.sqrt(4*p*(1-p)/n);          /* four cells, equal n, same baseline */
+  const m=z*se*100, mc=m*Math.sqrt(1-rho*rho);
+  $('mde').textContent=m.toFixed(2)+' pp'; $('mdeC').textContent=mc.toFixed(2)+' pp';
+  $('mdeOut').innerHTML=`z = ${qnorm(1-a/2).toFixed(2)} + ${qnorm(pw).toFixed(2)} = <b>${z.toFixed(2)}</b> · SE(DiD) = √(4 × ${p.toFixed(3)} × ${(1-p).toFixed(3)} / ${n.toLocaleString()}) = <b>${(se*100).toFixed(3)} pp</b><br>`+
+    `MDE = ${z.toFixed(2)} × ${(se*100).toFixed(3)} = <b>${m.toFixed(2)} pp</b> → a 2-point lift is ${m<=2?'<b>detectable</b>':'<b>not reliably detectable</b>'} at this size; a 3-point lift is ${m<=3?'<b>detectable</b>':'<b>not reliably detectable</b>'}<br>`+
+    `With CUPED at ρ = ${rho.toFixed(2)}: variance × (1 − ${(rho*rho).toFixed(2)}) → MDE × ${Math.sqrt(1-rho*rho).toFixed(3)} = <b>${mc.toFixed(2)} pp</b> — the same as adding <b>${Math.round((1/(1-rho*rho)-1)*100)}%</b> more users`;
+}
+['n','p','a','pw','rho'].forEach(id=>$(id).addEventListener('input',mde));
+mde();
+</script>
+</body>
+</html>
