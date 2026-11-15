@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sourav Roy — Data Science & AI</title>
-<meta name="description" content="Sourav Roy — data scientist and AI builder. 8+ years at Amazon, EXL and Kantar.">
+<meta name="description" content="Sourav Roy — data scientist specialising in experimentation, causal inference and applied GenAI. 9+ years at Amazon, EXL and Kantar; $55M margin delivered, LLM playbooks at network scale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -25,6 +25,8 @@
       linear-gradient(180deg,#f8f5ef 0%, #eef1f5 100%);
     transition:opacity 1.1s ease, visibility 1.1s;}
   #gate.closed{opacity:0;visibility:hidden}
+  /* P0: the gate is now only a soft ivory curtain while fonts load — no content, no click */
+  #gate > *{display:none}
   #gate .kicker{letter-spacing:.45em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:500;margin-bottom:26px}
   #gate h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(42px,7.5vw,92px);line-height:1.02}
   #gate h1 em{font-style:italic;color:var(--gold)}
@@ -555,7 +557,7 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
 <div id="gate">
   <div class="kicker">A cinematic portfolio</div>
   <h1>The Architect's <em>World</em></h1>
-  <div class="sub">Step inside the mind of <b>Sourav Roy</b> — eight years of data science, experimentation and AI, told as a world you can explore.</div>
+  <div class="sub">Step inside the mind of <b>Sourav Roy</b> — nine-plus years of data science, experimentation and AI, told as a world you can explore.</div>
   <button id="enterBtn">Enter the world</button>
   <button id="skipBtn">Skip intro</button>
   <div class="foot">Chapter I — The Introduction</div>
@@ -578,15 +580,15 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
 
   <div id="copy">
     <div id="copyTilt">
-      <div id="kicker">Sourav Roy · Data Science &amp; AI</div>
+      <div id="kicker">Data Scientist · Experimentation &amp; Applied GenAI</div>
       <h1 id="bigName" aria-label="Sourav Roy"><span class="ln" data-text="SOURAV"></span><span class="ln" data-text="ROY"></span></h1>
-      <div id="role">Senior Analyst at <b>Amazon</b> · builder of models, experiments &amp; GenAI systems</div>
-      <p id="bio">I turn messy data into measured impact — <b>$55M</b> in margin recovered through shrink science, <b>$50M+</b> in fraud losses averted, and LLM-powered playbooks running at network scale. Eight years across <b>Amazon, EXL and Kantar</b>; MSBA from UC San Diego; endlessly curious about what agentic AI builds next.</p>
+      <div id="role">Causal inference, experimentation &amp; LLM systems that move the P&amp;L — currently at <b>Amazon</b></div>
+      <p id="bio">I own both the measurement and the system that acts on it. <b>$55M</b> in margin delivered through shrink science, <b>$50M+</b> in projected fraud losses averted, and LLM-powered playbooks running across Amazon's North American network. Nine-plus years across <b>Amazon, EXL and Kantar</b>, spanning retail operations, fintech fraud, streaming and luxury retail; MSBA from UC San Diego.</p>
       <div id="stats">
-        <div class="stat"><div class="n">8+</div><div class="l">Years</div></div>
-        <div class="stat"><div class="n">$105M</div><div class="l">Impact protected</div></div>
-        <div class="stat"><div class="n">3</div><div class="l">Companies</div></div>
-        <div class="stat"><div class="n">∞</div><div class="l">Curiosity</div></div>
+        <div class="stat"><div class="n">9+</div><div class="l">Years</div></div>
+        <div class="stat"><div class="n">$55M</div><div class="l">Margin delivered</div></div>
+        <div class="stat"><div class="n">$50M+</div><div class="l">Fraud loss averted (proj.)</div></div>
+        <div class="stat"><div class="n">4</div><div class="l">Industries</div></div>
       </div>
       <div id="ctas">
         <a class="primary" href="Sourav-Roy-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
@@ -716,7 +718,7 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
 <section id="contact" aria-label="Contact">
   <div class="kick">Chapter V</div>
   <h2>Let's build something <em>measurable</em></h2>
-  <p class="lede">Eight years turning messy data into decisions leaders act on — <b>$105M</b> of margin protected, GenAI playbooks running at network scale, and experiments that moved real customer behaviour. If that's the kind of problem on your desk, I'd like to hear about it.</p>
+  <p class="lede">Nine-plus years turning messy data into decisions leaders act on — <b>$55M</b> of margin delivered, <b>$50M+</b> in projected fraud losses averted, GenAI playbooks running at network scale, and experiments that moved real customer behaviour. If that's the kind of problem on your desk, I'd like to hear about it.</p>
 
   <div id="openTo"><span class="dot"></span>Open to Senior / Staff Data Science &amp; Analytics roles</div>
 
@@ -752,7 +754,7 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
     <img class="av" src="Profile_pic.jpg" alt="">
     <div class="who">
       <div class="n">Ask about Sourav</div>
-      <div class="s">Usually answers instantly</div>
+      <div class="s">Curated answers instantly · open questions go to AI</div>
     </div>
     <button id="chatClose" aria-label="Close chat">&#10005;</button>
   </div>
@@ -894,11 +896,17 @@ addEventListener('resize', sizeCanvas);
 /* ============================================================
    ENTRANCE — gate opens, the introduction assembles itself
    ============================================================ */
-/* hold the page at the top while the gate is up */
-document.body.classList.add('gated');
+/* P0: no gate. Recruiters won't click "Enter" — land on the introduction and
+   let the choreography play on its own. The gate markup stays for the
+   no-script fallback only. */
 window.scrollTo(0,0);
 
 let opened = false;
+window.addEventListener('load', ()=>{
+  const go = ()=>openWorld(false);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go, go);
+  setTimeout(go, 1800);   /* never wait on fonts for more than a beat */
+});
 function openWorld(instant){
   if(opened) return; opened = true;
   document.getElementById('gate').classList.add('closed');
@@ -1245,7 +1253,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
        <div class="nCoverStats">
          <div><b>6</b><span>Disciplines</span></div>
          <div><b>31</b><span>Competencies</span></div>
-         <div><b>8+</b><span>Years</span></div>
+         <div><b>9+</b><span>Years</span></div>
        </div>
        <div class="nCoverHint">Flip open a discipline card, then select a skill to read its notes.</div>
      </div>`;
@@ -1510,11 +1518,11 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
   /* ---------- the knowledge base ---------- */
   const KB=[
     {k:['who is sourav','about you','about him','tell me about','introduce','summary','who are you','elevator pitch','background','who is he','who he is','summarize','summarise','overview','his career','career summary','profile','bio'],
-     a:`I'm a data science professional with <b>8+ years</b> across Amazon, EXL Services and Kantar. My work sits where analytics meets real money — <b>$55M</b> in margin recovered through shrink science, <b>$50M+</b> in fraud losses averted, and GenAI playbooks running at network scale. I hold an <b>MSBA from UC San Diego</b> and a B.Tech from NIT Durgapur.`},
+     a:`I'm a data scientist specialising in <b>experimentation, causal inference and applied GenAI</b>, with <b>9+ years</b> across Amazon, EXL Services and Kantar. My work sits where analytics meets real money — <b>$55M</b> in margin delivered through shrink science, <b>$50M+</b> in projected fraud losses averted, and GenAI playbooks running at network scale. I hold an <b>MSBA from UC San Diego</b> and a B.Tech from NIT Durgapur.`},
     {k:['current role','where do you work','who do you work for','current job','right now','currently','present role','amazon role'],
-     a:`I'm a <b>Senior Analyst at Amazon</b>, where I've been since February 2025. I work on shrink reduction, GenAI-powered operational playbooks, and buying/service-level optimisation across the North American network.`},
+     a:`I'm at <b>Amazon</b> (title: Senior Analyst) since February 2025, working as the data scientist behind shrink reduction, GenAI-powered operational playbooks, and buying/service-level optimisation across the North American network.`},
     {k:['how many years','years of experience','experience level','how long','seniority','yoe'],
-     a:`<b>8+ years</b> of professional data science and analytics experience — Kantar (2016–2020), EXL Services (2020–2021 and 2022–2025), and Amazon (2025–present), with an MSBA at UC San Diego in between.`},
+     a:`<b>9+ years</b> of professional data science and analytics experience — Kantar (2016–2020), EXL Services (2020–2021 and 2022–2025), and Amazon (2025–present), with an MSBA at UC San Diego in between.`},
     {k:['genai','gen ai','llm','llms','generative','ai experience','large language','chatgpt','claude','agentic'],
      a:`This is my most current work. At Amazon I <b>built and scaled GenAI Shrink Playbooks</b> — LLMs that analyse shrink patterns and generate actionable SOP recommendations, feeding VP and Director weekly business reviews. They standardised clearance execution across North America and improved shrink-KPI compliance <b>~22% network-wide</b>. I'm also deeply curious about where agentic AI goes next.`},
     {k:['amazon','what do you do at amazon','amazon work','shrink'],
@@ -1526,7 +1534,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
     {k:['education','degree','study','studied','university','college','school','msba','ucsd','uc san diego','nit','durgapur','qualification'],
      a:`<b>M.S. in Business Analytics</b> from the University of California, San Diego (Rady School, 2022), and a <b>B.Tech in Electrical Engineering</b> from the National Institute of Technology, Durgapur (2016).`},
     {k:['biggest impact','impact','achievement','proudest','accomplishment','results','roi','value delivered','money saved'],
-     a:`The headline numbers: <b>$55M</b> YTD margin improvement at Amazon from shrink reduction, <b>$50M+</b> in fraud losses averted at EXL, <b>~22%</b> network-wide lift in shrink-KPI compliance from the GenAI playbooks, and a string of experiment wins — +8% conversion, +8% upsell, +5% retention. Roughly <b>$105M</b> of protected value in total.`},
+     a:`The headline numbers: <b>$55M</b> YTD margin improvement at Amazon from shrink reduction, <b>$50M+</b> in fraud losses averted at EXL, <b>~22%</b> network-wide lift in shrink-KPI compliance from the GenAI playbooks, and a string of experiment wins — +8% conversion, +8% upsell, +5% retention. To be precise about it: the <b>$55M</b> is realised margin; the <b>$50M+</b> is the projected loss reduction from the fraud-detection work.`},
     {k:['skills','tech stack','technologies','tools','what can you do','technical skills','stack'],
      a:`Core stack: <b>Python, SQL and R</b>; Pandas/NumPy and scikit-learn; Tableau and Looker for executive dashboards; AWS, GCP and Databricks; Git, Jupyter and RStudio. Methodologically I'm strongest in <b>experimentation and causal inference</b> (A/B testing, CUPED, PSM, DiD) and applied ML (regression, tree models/XGBoost, clustering, NLP).`},
     {k:['python','programming language','code','coding'],
@@ -1687,7 +1695,13 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       await new Promise(r=>setTimeout(r,420));   // a beat, so it reads as considered
       reply=m.entry.a;
     }else{
+      /* P0: the AI service sleeps on the free tier — say so instead of looking broken */
+      const wake=setTimeout(()=>{
+        t.classList.remove('typing');
+        t.innerHTML='<span style="font-size:12px;color:#8f8877">Waking the AI service — the first open question after a quiet spell can take up to a minute. Curated answers (experience, skills, impact, contact) are instant.</span>';
+      },4000);
       const server=await askServer(q);
+      clearTimeout(wake);
       if(server){ reply=server.replace(/\n/g,'<br>'); src='AI answer'; }
       else if(m && m.entry && m.score>=2.6){ reply=m.entry.a; }
       else reply=FALLBACK;

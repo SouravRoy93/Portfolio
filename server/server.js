@@ -62,10 +62,16 @@ Based in New York, USA. Open to relocation.
 Open to Senior / Staff level Data Science and Analytics roles.
 
 SUMMARY
-Data science professional with 8+ years in data analytics, machine learning and
-A/B testing. Drives measurable business impact, identifies data-driven
-opportunities, and mentors junior analysts. Strong cross-functional
-communicator and manager.
+Data scientist specialising in experimentation, causal inference and applied
+GenAI, with 9+ years (Jun 2016 – present, excluding one year of graduate study)
+in data analytics, machine learning and A/B testing across retail operations,
+fintech fraud, streaming/OTT and luxury retail. Drives measurable business
+impact, identifies data-driven opportunities, and mentors junior analysts.
+Strong cross-functional communicator and manager.
+Positioning: works as a data scientist; current Amazon title is Senior Analyst.
+Impact framing — always state precisely: $55M is REALISED margin improvement
+(Amazon); $50M+ is a PROJECTED reduction in future fraud losses (EXL). Never
+add them into a single "total impact" figure.
 
 EXPERIENCE
 Senior Analyst — Amazon (Feb 2025 – Present)
