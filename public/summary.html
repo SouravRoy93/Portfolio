@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sourav Roy — 60-second summary · Product Data Scientist</title>
+<meta name="description" content="Sourav Roy, product data scientist: 9+ years in experimentation, causal inference and applied GenAI at Amazon, EXL and Kantar. One-page summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#f7f4ee; --paper:#fdfbf6; --ink:#26251f; --ink-soft:#5b5649; --gold:#b08d3e; --gold-deep:#80621f;
+    --line:rgba(176,141,62,.28);
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 500px at 85% -10%, #eceff4 0%, transparent 60%),radial-gradient(800px 600px at -10% 110%, #f1ede3 0%, transparent 60%)}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .mono{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+
+  .bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:14px clamp(18px,4vw,48px);background:rgba(247,244,238,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .bar a,.bar button{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);background:none;border:none;cursor:pointer}
+  .bar a:hover,.bar button:hover{color:var(--ink)}
+  .bar .acts{display:flex;gap:10px;align-items:center}
+  .bar .btn{border:1px solid var(--gold);padding:9px 14px;color:var(--ink)}
+  .bar .btn.dark{background:var(--ink);border-color:var(--ink);color:#f7f4ee}
+  .bar .btn.dark:hover{background:var(--gold-deep);border-color:var(--gold-deep);color:#fff}
+
+  main{width:min(920px,92vw);margin:0 auto;padding:56px 0 80px}
+  .sheet{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 30px 80px rgba(38,37,31,.08);padding:clamp(26px,5vw,56px)}
+
+  header.id{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--line)}
+  .kick{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep)}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,7vw,72px);line-height:.95;letter-spacing:-.01em;margin-top:10px}
+  .tag{margin-top:12px;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.4vw,24px);color:#4a4438}
+  .contact{list-style:none;text-align:right;font-size:14px;color:var(--ink-soft);line-height:1.9}
+  .contact a{text-decoration:none;border-bottom:1px solid rgba(176,141,62,.35)}
+  .contact a:hover{color:var(--ink);border-color:var(--gold)}
+
+  .numbers{display:grid;grid-template-columns:repeat(4,1fr);margin:30px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .numbers div{padding:18px 16px 18px 0}
+  .numbers div+div{padding-left:20px;border-left:1px solid var(--line)}
+  .numbers b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,40px);line-height:1;color:var(--gold)}
+  .numbers span{display:block;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-soft);line-height:1.45}
+
+  section{margin-top:40px}
+  h2{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:18px}
+  h2::after{content:'';flex:1;height:1px;background:var(--line)}
+  .lead{font-size:17.5px;line-height:1.7;color:#3f3b33;max-width:720px}
+
+  .role{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-top:1px dashed rgba(176,141,62,.25)}
+  .role:first-of-type{border-top:none;padding-top:0}
+  .when{font-family:var(--mono);font-size:12px;color:var(--ink-soft);padding-top:5px}
+  .role h3{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.15}
+  .role h3 em{font-style:normal;color:var(--gold-deep);font-family:var(--sans);font-size:14px;font-weight:500;margin-left:6px}
+  .role ul{margin-top:8px;padding-left:18px;color:#3f3b33;font-size:15px}
+  .role li{margin-top:4px}
+  .role li::marker{color:var(--gold)}
+
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px}
+  .skills div{font-size:15px;color:#3f3b33}
+  .skills b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
+
+  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .case{display:block;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:16px 16px 18px;background:#fff;transition:.3s}
+  .case:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 14px 30px rgba(38,37,31,.08)}
+  .case .mono{font-size:10.5px;color:var(--gold-deep)}
+  .case strong{display:block;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.15;margin-top:6px}
+  .case span.d{display:block;margin-top:6px;font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+
+  .edu{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;font-size:15px}
+  .edu b{display:block;font-family:var(--serif);font-size:20px;font-weight:600}
+  .edu span{color:var(--ink-soft)}
+
+  .open{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--line)}
+  .open p{font-size:15px;color:#3f3b33}
+  .open p::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#5f9e6a;margin-right:10px;box-shadow:0 0 0 3px rgba(95,158,106,.2)}
+  .open a{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:12px 18px;background:var(--ink);color:#f7f4ee}
+  .open a:hover{background:var(--gold-deep)}
+
+  @media(max-width:760px){
+    header.id{grid-template-columns:1fr}
+    .contact{text-align:left}
+    .numbers{grid-template-columns:repeat(2,1fr)}
+    .numbers div:nth-child(3){padding-left:0;border-left:none}
+    .numbers div:nth-child(n+3){border-top:1px solid var(--line)}
+    .role{grid-template-columns:1fr;gap:4px}
+    .skills,.edu,.cases{grid-template-columns:1fr}
+    .bar .hide-s{display:none}
+  }
+  @media print{
+    body{background:#fff;font-size:11.5pt}
+    .bar,.open a{display:none}
+    main{padding:0;width:100%}
+    .sheet{border:none;box-shadow:none;padding:0}
+    section{margin-top:22px;break-inside:avoid}
+    .role{break-inside:avoid}
+    .case{border-color:#ddd}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a href="index.html">← Full portfolio</a>
+  <div class="acts">
+    <button class="hide-s" type="button" onclick="window.print()">Print</button>
+    <a class="btn hide-s" href="mailto:emailsouravroy93@gmail.com">Email</a>
+    <a class="btn dark" href="Sourav-Roy-Resume.pdf" target="_blank" rel="noopener">Résumé PDF</a>
+  </div>
+</div>
+
+<main>
+  <article class="sheet">
+    <header class="id">
+      <div>
+        <div class="kick">60-second summary</div>
+        <h1>Sourav Roy</h1>
+        <div class="tag">Product Data Scientist · Experimentation, Causal Inference &amp; GenAI</div>
+      </div>
+      <ul class="contact">
+        <li>New York, NY · open to relocation</li>
+        <li><a href="mailto:emailsouravroy93@gmail.com">emailsouravroy93@gmail.com</a></li>
+        <li><a href="tel:+16462291562">+1 (646) 229-1562</a></li>
+        <li><a href="https://www.linkedin.com/in/sourav-roy-12233828/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/SouravRoy93" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </header>
+
+    <div class="numbers" role="list">
+      <div role="listitem"><b>9+</b><span>Years in data science</span></div>
+      <div role="listitem"><b>$17M</b><span>Margin improvement, 2025</span></div>
+      <div role="listitem"><b>~$32M</b><span>Misattributed liquidation corrected</span></div>
+      <div role="listitem"><b>1,000+</b><span>Agent queries from 35+ users</span></div>
+    </div>
+
+    <section>
+      <h2>In one paragraph</h2>
+      <p class="lead">Product data scientist with 9+ years designing experiments, measuring causal impact, and building ML models that shape product and growth strategy. At Amazon I build inventory-optimization models and an LLM-based analytics agent; before that I led product analytics and data science at EXL and ran experimentation and causal-inference work at Kantar. Python, SQL and R.</p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="role">
+        <div class="when">Feb 2025 – now</div>
+        <div>
+          <h3>Amazon <em>Senior Analyst (Data Science, Inventory Optimization &amp; GenAI)</em></h3>
+          <ul>
+            <li>Service-level and buy-down optimization models for perishables: liquidation −150+ bps, over-ordering −6%, <b>$17M</b> 2025 margin improvement.</li>
+            <li>Days-on-hand decomposition model: corrected <b>~$32M</b> in misattributed liquidation and set 2026 category inventory targets.</li>
+            <li>LLM-based analytics agent: <b>1,000+ queries</b> from 35+ users, reporting effort cut ~60%, ~$25M in liquidation-reduction opportunities surfaced.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Jul 2022 – Feb 2025</div>
+        <div>
+          <h3>EXL Services <em>Lead Data Scientist</em></h3>
+          <ul>
+            <li>Led a three-person team across product analytics, data science and data engineering; growth strategy and real-time dashboard contributed to <b>7%</b> customer-base growth in six months.</li>
+            <li>A/B tests of customer-care call journeys: upsell opportunities <b>+8%</b>, 20+ agent hours saved per day.</li>
+            <li>ETL pipelines and fraud dashboard with near-real-time data, supporting potential future loss reductions over $50M.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Dec 2020 – Jul 2021</div>
+        <div>
+          <h3>EXL Services <em>Senior Data Scientist</em></h3>
+          <ul><li>Python NLP system for customer feedback: manual effort down <b>90%+</b>.</li></ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Jun 2016 – Nov 2020</div>
+        <div>
+          <h3>Kantar <em>Data Scientist → Senior Data Scientist</em></h3>
+          <ul>
+            <li>A/B tests for an entertainment client: free-trial-to-paid conversion <b>+8%</b>, subscriber retention +5%.</li>
+            <li>Propensity score matching and difference-in-differences for launch and campaign impact: marketing return +7%.</li>
+            <li>Technical lead for two data scientists on a customer LTV model in R and SQL: average LTV +6%.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skills">
+        <div><b>Experimentation &amp; statistics</b>A/B testing, CUPED, metric design, causal inference (PSM, DiD), regression, quasi-experiments</div>
+        <div><b>Machine learning</b>Random Forest, XGBoost, clustering, NLP, matrix factorization, model evaluation and deployment</div>
+        <div><b>Programming &amp; analytics</b>Python, SQL, R, pandas, NumPy, scikit-learn, statsmodels, ETL, feature engineering</div>
+        <div><b>Applied GenAI &amp; platforms</b>LLM agents with tool calling, output validation, Tableau, Looker, AWS, Google Cloud, Databricks, Git</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Read the work</h2>
+      <div class="cases">
+        <a class="case" href="agent-case-study.html"><span class="mono">Applied GenAI</span><strong>The inventory-health agent</strong><span class="d">Architecture, validation and adoption of an LLM analytics agent.</span></a>
+        <a class="case" href="shrink-attribution-case-study.html"><span class="mono">Analytical design</span><strong>The days-on-hand waterfall</strong><span class="d">How ~$32M of liquidation was re-attributed to its real cause.</span></a>
+        <a class="case" href="experiment-case-study.html"><span class="mono">Causal inference</span><strong>What marketing actually moved</strong><span class="d">A causal-inference design, end to end.</span></a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu">
+        <div><b>M.S. Business Analytics</b><span>University of California, San Diego · 2022</span></div>
+        <div><b>B.Tech Electrical Engineering</b><span>National Institute of Technology, Durgapur · 2016</span></div>
+      </div>
+    </section>
+
+    <div class="open">
+      <p>Open to Senior / Staff Product Data Science roles · New York or relocation</p>
+      <a href="mailto:emailsouravroy93@gmail.com">Get in touch</a>
+    </div>
+  </article>
+</main>
+</body>
+</html>

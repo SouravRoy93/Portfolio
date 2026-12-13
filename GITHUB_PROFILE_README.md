@@ -2,14 +2,14 @@
   Paste everything below this comment into github.com/SouravRoy93/SouravRoy93 → README.md
   (replace the whole file). Then, on your GitHub profile:
     1. Pin: Recommender-System, StackOverflow-Tag-Prediction, Portfolio (and unpin / archive the rest).
-    2. Profile → Edit: bio = "Data Scientist · Experimentation, Causal Inference & Applied GenAI · Amazon"
+    2. Profile → Edit: bio = "Product Data Scientist · Experimentation, Causal Inference & Applied GenAI · Amazon"
        website = https://sourav-portfolio-ccb0.onrender.com · location = New York, USA
     3. Make sure the public email on the profile is emailsouravroy93@gmail.com (same as the site & résumé).
 -->
 
 # Sourav Roy
 
-**Data Scientist — experimentation, causal inference & applied GenAI.** Currently at **Amazon**, where I build inventory-optimization models, liquidation attribution and an LLM-based analytics agent.
+**Product Data Scientist — experimentation, causal inference & applied GenAI.** Currently at **Amazon**, where I build inventory-optimization models, liquidation attribution and an LLM-based analytics agent.
 
 Nine-plus years across Amazon, EXL and Kantar, spanning grocery operations, fintech fraud, streaming/OTT and luxury retail. I own both the measurement and the system that acts on it.
 
@@ -28,4 +28,4 @@ Nine-plus years across Amazon, EXL and Kantar, spanning grocery operations, fint
 
 **Find me** — [Portfolio](https://sourav-portfolio-ccb0.onrender.com) · [LinkedIn](https://www.linkedin.com/in/sourav-roy-12233828/) · emailsouravroy93@gmail.com
 
-Open to Senior / Staff Data Science and applied-AI roles · New York, USA · open to relocation
+Open to Senior / Staff Product Data Science and applied-AI roles · New York, USA · open to relocation

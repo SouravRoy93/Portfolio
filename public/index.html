@@ -3,18 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sourav Roy — Data Science & AI</title>
-<meta name="description" content="Sourav Roy — data scientist specialising in experimentation, causal inference and applied GenAI. 9+ years at Amazon, EXL and Kantar; built an LLM analytics agent used by 35+ colleagues, $17M margin delivered in 2025.">
+<title>Sourav Roy — Product Data Scientist · Experimentation, Causal Inference & GenAI</title>
+<meta name="description" content="Sourav Roy — product data scientist specialising in experimentation, causal inference and applied GenAI. 9+ years at Amazon, EXL and Kantar; built an LLM analytics agent used by 35+ colleagues, $17M margin delivered in 2025.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --ivory:#f7f4ee; --ivory2:#eef0f3; --ink:#26251f; --ink-soft:#6f6a5e;
     --gold:#b08d3e; --gold-soft:#d4b96a;
+    --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  html,body{background:var(--ivory);color:var(--ink);font-family:'Inter',sans-serif;overflow-x:hidden}
+  html,body{background:var(--ivory);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
   body.gated{overflow:hidden;height:100vh}
   ::selection{background:var(--gold-soft);color:#fff}
 
@@ -28,17 +30,17 @@
   /* P0: the gate is now only a soft ivory curtain while fonts load — no content, no click */
   #gate > *{display:none}
   #gate .kicker{letter-spacing:.45em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:500;margin-bottom:26px}
-  #gate h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(42px,7.5vw,92px);line-height:1.02}
-  #gate h1 em{font-style:italic;color:var(--gold)}
+  #gate .gTitle{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(42px,7.5vw,92px);line-height:1.02}
+  #gate .gTitle em{font-style:italic;color:var(--gold)}
   #gate .sub{margin-top:20px;color:var(--ink-soft);font-size:15px;max-width:480px;line-height:1.75;font-weight:300}
   #enterBtn{margin-top:46px;position:relative;border:1px solid var(--gold);background:transparent;color:var(--ink);
-    padding:16px 56px;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+    padding:16px 56px;font-family:var(--sans);font-size:12px;letter-spacing:.32em;text-transform:uppercase;
     cursor:pointer;transition:.4s;overflow:hidden}
   #enterBtn:hover{color:#fff;box-shadow:0 12px 40px rgba(176,141,62,.35)}
   #enterBtn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
   #enterBtn:hover::before{transform:scaleX(1)}
   #gate .foot{position:absolute;bottom:28px;font-size:10px;letter-spacing:.22em;color:#a49d8e;text-transform:uppercase}
-  #skipBtn{margin-top:18px;background:none;border:none;color:#a49d8e;font-family:'Inter',sans-serif;font-size:10px;
+  #skipBtn{margin-top:18px;background:none;border:none;color:#a49d8e;font-family:var(--sans);font-size:10px;
     letter-spacing:.24em;text-transform:uppercase;cursor:pointer;padding:8px 14px;transition:color .3s}
   #skipBtn:hover{color:var(--gold)}
   /* if scripting fails, never trap the visitor behind the gate */
@@ -223,7 +225,7 @@
   .cp .disc{fill:#fbf9f4;stroke:var(--gold);stroke-width:1.6;
     filter:drop-shadow(0 6px 16px rgba(176,141,62,.28))}
   .cp .yr{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;fill:var(--gold);text-anchor:middle;dominant-baseline:central}
-  .cp .cap{font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;fill:#5a5344;text-anchor:middle;font-weight:500}
+  .cp .cap{font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;fill:#5a5344;text-anchor:middle;font-weight:500}
   .cp.active .disc{fill:var(--gold);stroke:var(--gold-soft)}
   .cp.active .yr{fill:#fff}
   .cp .ping{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:0}
@@ -391,7 +393,7 @@
   /* ================= ASK SOURAV — CHAT ================= */
   #chatFab{position:fixed;right:22px;bottom:24px;z-index:70;display:flex;align-items:center;gap:10px;
     background:var(--gold);color:#fff;border:none;border-radius:30px;padding:13px 20px;cursor:pointer;
-    font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+    font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;
     box-shadow:0 14px 36px rgba(176,141,62,.42);transition:.35s;opacity:0;visibility:hidden;transform:translateY(10px)}
   #chatFab.show{opacity:1;visibility:visible;transform:translateY(0)}
   #chatFab:hover{background:#9c7a2f;box-shadow:0 18px 44px rgba(176,141,62,.5)}
@@ -438,12 +440,12 @@
 
   #chatChips{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 12px}
   #chatChips button{background:rgba(212,185,106,.1);border:1px solid rgba(176,141,62,.35);color:#6b5b31;
-    border-radius:20px;padding:7px 12px;font-family:'Inter',sans-serif;font-size:10.5px;cursor:pointer;transition:.25s}
+    border-radius:20px;padding:7px 12px;font-family:var(--sans);font-size:10.5px;cursor:pointer;transition:.25s}
   #chatChips button:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
 
   #chatForm{display:flex;gap:8px;padding:12px 14px;border-top:1px solid rgba(176,141,62,.28);background:#f8f5ed}
   #chatInput{flex:1;min-width:0;background:#fff;border:1px solid rgba(176,141,62,.35);border-radius:22px;
-    padding:11px 16px;font-family:'Inter',sans-serif;font-size:13px;color:var(--ink);outline:none;transition:.25s}
+    padding:11px 16px;font-family:var(--sans);font-size:13px;color:var(--ink);outline:none;transition:.25s}
   #chatInput:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,62,.14)}
   #chatSend{flex:none;width:42px;height:42px;border-radius:50%;border:none;background:var(--gold);color:#fff;
     cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center}
@@ -582,6 +584,161 @@
     flex-wrap:wrap;gap:10px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#a49d8e}
   #toTop{cursor:pointer;transition:color .3s}
   #toTop:hover{color:var(--gold)}
+
+  /* ================= REFINEMENT LAYER — v2 =================
+     Same ivory / gold identity; sharper hierarchy, readable sizes,
+     AA-contrast small text, a mono voice for data labels. */
+  :root{--ink-soft:#5b5649;--gold-deep:#80621f;--line:rgba(176,141,62,.28);--serif:'Cormorant Garamond',Georgia,serif}
+  body{font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  /* paper grain — a whisper of texture over the flat gradients */
+  body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.045;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+  /* mono voice: every label that names a number, a date or a category */
+  #kicker,.fgKick,.kick,.stat .l,.fgMetrics span,.fgSub,.fgStamp,.gYr,.glanceHead,.rmTag,.rmMeta .c,.rmMeta .h,
+  .skillItem .lv,#notes .nHead,#noteBody .nCat,#noteBody .nWhere,#noteBody .nLink,#notes .nFoot,.nCoverStats span,
+  #summaryCard .cRole,#summaryCard .chip,#caption .metric .l,#caption .csLbl,#caption .tag,#caption .cOrg,
+  #screen .frameLbl,#screen .frameNo,#poster .pKick,#poster .pOrg,.stripGrp,#filmCtl .cnt,.frame .badge,
+  #openTo,#contactMeta b,#colophon,.chapCue,#cardHint,.fgBoundary,.sheetMark{font-family:var(--mono)!important;letter-spacing:.08em!important}
+
+  /* readable small text: nothing under 10.5px, darker gold on light paper */
+  #kicker{font-size:12px;color:var(--gold-deep);letter-spacing:.12em!important}
+  .fgKick,#journey .chapterHead .kick,#skills .chapterHead .kick,#contact .kick{font-size:12px;color:var(--gold-deep)}
+  #films .chapterHead .kick{font-size:12px}
+  .stat .l,.fgMetrics span,.fgSub,.gYr,.rmTag,.rmMeta .c,.rmMeta .h,.skillItem .lv,#noteBody .nCat,#noteBody .nWhere,
+  #noteBody .nLink,.glanceHead,#cardHint,.chapCue,#summaryCard .cRole,#contactMeta b,#colophon,.nCoverStats span{font-size:11px}
+  .stat .l,.fgMetrics span,.rmMeta .c,#noteBody .nCat,.glanceHead,#cardHint,.chapCue,#colophon{color:var(--ink-soft)}
+  .rmTag,.rmMeta .h,.skillItem .lv,.gYr,#noteBody .nWhere,#noteBody .nLink,#contactMeta b,#summaryCard .chip{color:var(--gold-deep)}
+  #caption .metric .l{font-size:10.5px;color:#b9ad92}
+  #caption .csLbl{font-size:10.5px;color:var(--gold-soft)}
+  #caption .tag,.stripGrp,#filmCtl .cnt,#screen .frameNo,#screen .frameLbl{font-size:10.5px}
+  .frame .badge{font-size:9px}
+
+  /* body copy: regular weight, comfortable measure */
+  #bio{font-size:clamp(14.5px,1.12vw,16px);line-height:1.75;font-weight:400;color:#3f3b33;max-width:600px}
+  .fgLede{font-size:16.5px;line-height:1.75;font-weight:400;color:#3f3b33}
+  #journey .chapterHead .note,#skills .chapterHead .note,#films .chapterHead .note{font-size:15px;font-weight:400;max-width:620px;margin-left:auto;margin-right:auto;line-height:1.6}
+  #summaryCard .cBody,#noteBody .nDesc{font-size:15px;font-weight:400;line-height:1.75;color:#3f3b33}
+  #caption .csBlk p{font-size:14px;line-height:1.7;font-weight:400;color:#d9cfb8}
+  #caption .cBlurb{font-size:15px;font-weight:400}
+  #contact .lede{font-size:16.5px;line-height:1.8;font-weight:400;color:#3f3b33;max-width:680px}
+  .skillItem{font-size:13.5px}
+  .gRole{font-size:12px}
+  #contactMeta{font-size:13px}
+
+  /* section titles: a little more presence, a hairline rule under the label */
+  #journey .chapterHead h2,#skills .chapterHead h2,#films .chapterHead h2,#contact h2{letter-spacing:-.01em}
+  #journey .chapterHead .kick::after,#skills .chapterHead .kick::after,#films .chapterHead .kick::after,#contact .kick::after{
+    content:'';display:block;width:40px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,currentColor,transparent)}
+
+  /* ----- top bar ----- */
+  #topBar{position:fixed;top:0;left:0;right:0;z-index:45;height:64px;display:flex;align-items:center;justify-content:space-between;
+    gap:24px;padding:0 clamp(18px,3.6vw,52px);background:rgba(247,244,238,.6);
+    -webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px);
+    border-bottom:1px solid transparent;transition:background .4s,border-color .4s,box-shadow .4s,opacity .8s .4s}
+  body.pre #topBar{opacity:0}
+  #topBar.scrolled{background:rgba(247,244,238,.86);border-bottom-color:var(--line);box-shadow:0 10px 30px rgba(38,37,31,.06)}
+  #topBar.dark{background:rgba(24,18,11,.82);border-bottom-color:rgba(212,185,106,.22)}
+  .tbBrand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:22px;font-weight:600;line-height:1}
+  .tbBrand small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin-top:4px;font-weight:400}
+  .tbLinks{display:flex;gap:clamp(14px,2.2vw,32px)}
+  .tbLinks a{position:relative;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;padding:6px 0;transition:color .3s}
+  .tbLinks a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+  .tbLinks a:hover,.tbLinks a.on{color:var(--ink)}
+  .tbLinks a:hover::after,.tbLinks a.on::after{transform:scaleX(1)}
+  .tbActs{display:flex;align-items:center;gap:10px}
+  .tbGhost,.tbCta{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:10px 16px;border:1px solid var(--gold);transition:.3s;white-space:nowrap}
+  .tbGhost{color:var(--ink)}
+  .tbGhost:hover{background:rgba(176,141,62,.1)}
+  .tbCta{background:var(--ink);border-color:var(--ink);color:#f7f4ee}
+  .tbCta:hover{background:var(--gold-deep);border-color:var(--gold-deep)}
+  #topBar.dark .tbBrand,#topBar.dark .tbLinks a:hover,#topBar.dark .tbLinks a.on,#topBar.dark .tbGhost{color:#f3e8cf}
+  #topBar.dark .tbLinks a{color:#c9bfa6}
+  #topBar.dark .tbBrand small{color:var(--gold-soft)}
+  #topBar.dark .tbCta{background:var(--gold);border-color:var(--gold);color:#1a140c}
+  #chapNav{display:none!important}           /* the top bar replaces the dot rail */
+  @media(max-width:980px){.tbLinks{display:none}}
+  @media(max-width:520px){.tbGhost{display:none}.tbBrand{font-size:19px}}
+
+  /* ----- hero ----- */
+  #copy{padding-top:64px}
+  #bigName{letter-spacing:-.005em}
+  #role{color:#4a4438}
+  .stat{padding:4px 30px}
+  .stat .n{font-size:clamp(26px,2.9vw,36px)}
+  #ctas{gap:10px}
+  #ctas a{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;padding:13px 22px;border-radius:1px}
+  #ctas a.primary{background:var(--ink);border-color:var(--ink)}
+  #ctas a.primary:hover{background:var(--gold-deep);border-color:var(--gold-deep)}
+  #bigName{font-size:clamp(52px,7vw,118px)}
+  #scrollCue{display:none}                   /* the top bar now carries navigation */
+  @media(min-width:861px) and (max-height:900px){
+    #bigName{font-size:clamp(52px,6.2vw,96px)}
+    #kicker{margin-bottom:1.6vh}#role{margin-top:1.8vh}#bio{margin-top:1.6vh;line-height:1.65}
+    #stats{margin-top:2.2vh}#ctas{margin-top:2.4vh}
+  }
+  #heroLinks{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 20px;transform:translateZ(40px)}
+  #heroLinks a{font-size:13px;color:var(--ink-soft);text-decoration:none;border-bottom:1px solid rgba(176,141,62,.35);padding-bottom:1px;transition:.3s}
+  #heroLinks a:hover{color:var(--ink);border-color:var(--gold)}
+  .pre #heroLinks{opacity:0}
+  html.nojs body.pre #heroLinks{opacity:1}
+  @media(max-width:860px){
+    /* stacked hero flows top-to-bottom, so a long bio can never slide under the photo */
+    #hero{height:auto;min-height:100vh;display:flex;flex-direction:column;padding:88px 0 56px}
+    #photoStage{position:relative;inset:auto;padding:0;justify-content:center}
+    #photoWrap{width:min(62vw,340px)}
+    #copy{position:relative;inset:auto;width:100%;padding:8px 7vw 0;justify-content:flex-start}
+    #kicker{line-height:1.6;margin-bottom:12px}
+    #bigName{font-size:clamp(46px,13vw,84px)}
+    #bio{font-size:14px}
+    #heroLinks{gap:6px 14px}#heroLinks a{font-size:12px}
+    #ctas a{padding:12px 16px;font-size:10.5px}
+  }
+
+  /* ----- flagship ----- */
+  .fgBtn{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;background:var(--ink);box-shadow:0 12px 30px rgba(38,37,31,.18)}
+  .fgBtn:hover{background:var(--gold-deep)}
+  .fgMore{font-size:14px;line-height:1.7}
+  .fgL{font-size:13px}
+  .fgStack{border-radius:4px}
+
+  /* ----- journey ----- */
+  #summaryCard{border-radius:8px;box-shadow:0 30px 70px rgba(38,37,31,.14),0 2px 0 rgba(176,141,62,.12),inset 0 1px 0 rgba(255,255,255,.7)}
+  .gWhere{font-size:19px}
+  .gItem{padding:12px 14px 14px}
+
+  /* ----- skills ----- */
+  .rmCard{height:252px}
+  .rmFace{border-width:1px;border-radius:6px;padding:18px 18px 16px;box-shadow:0 1px 0 rgba(176,141,62,.18),inset 0 0 0 3px rgba(176,141,62,.04)}
+  .rmFront{transition:background .3s,box-shadow .3s,transform .3s}
+  .rmCard:not(.flipped) .rmFront:hover{background:#fffdf8;box-shadow:0 16px 36px rgba(38,37,31,.10)}
+  .rmTitle{margin-top:14px;font-size:23px;font-weight:600;color:var(--ink)}
+  .rmPeek{list-style:none;margin:12px 0 0;padding:0}
+  .rmPeek li{position:relative;padding:5px 0 5px 14px;font-size:13px;line-height:1.35;color:#4b463c;border-top:1px dashed rgba(176,141,62,.22)}
+  .rmPeek li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .rmMeta{margin-top:auto;padding-top:10px}
+  #notes,#cardGrid{border-radius:8px}
+
+  /* ----- case files ----- */
+  #screen{border-radius:10px;aspect-ratio:21/8}   /* a wide title card, so the case notes sit higher on screen */
+  @media(max-width:760px){#screen{aspect-ratio:4/3}}
+  .cMine{max-width:760px;margin:0 auto 22px;text-align:left;padding:14px 18px;border:1px solid rgba(212,185,106,.28);border-left:3px solid var(--gold);border-radius:4px;background:rgba(212,185,106,.06)}
+  .cMine .csLbl{border-bottom:none!important;padding-bottom:0!important;margin-bottom:6px!important}
+  .cMine p{margin:0;font-size:14.5px;line-height:1.65;color:#efe4cb}
+  .frame{width:158px;border-radius:5px}
+  .frame .fname{font-size:12px}
+  @media(max-width:860px){.cMine{text-align:center}}
+
+  /* ----- contact ----- */
+  #contactActs a{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;padding:13px 22px}
+  #contactActs a.primary{background:var(--ink);border-color:var(--ink)}
+  #openTo{font-size:11.5px}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  }
 </style>
 <script>
 /* Always begin at the top: browsers otherwise restore the previous
@@ -593,6 +750,22 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
 </script>
 </head>
 <body class="pre">
+
+<!-- persistent top bar: who, where to go, and the résumé one click away -->
+<header id="topBar">
+  <a class="tbBrand" href="#hero" aria-label="Sourav Roy — back to top">Sourav Roy<small>Product Data Scientist</small></a>
+  <nav class="tbLinks" aria-label="Sections">
+    <a href="#flagship">Flagship</a>
+    <a href="#journey">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#films">Case studies</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="tbActs">
+    <a class="tbGhost" href="summary.html">60-sec summary</a>
+    <a class="tbCta" href="Sourav-Roy-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+  </div>
+</header>
 
 <!-- chapter navigation -->
 <nav id="chapNav" aria-label="Chapter navigation">
@@ -607,7 +780,7 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
 <!-- ================= GATE ================= -->
 <div id="gate">
   <div class="kicker">A cinematic portfolio</div>
-  <h1>The Architect's <em>World</em></h1>
+  <div class="gTitle">The Architect's <em>World</em></div>
   <div class="sub">Step inside the mind of <b>Sourav Roy</b> — nine-plus years of data science, experimentation and AI, told as a world you can explore.</div>
   <button id="enterBtn">Enter the world</button>
   <button id="skipBtn">Skip intro</button>
@@ -631,7 +804,7 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
 
   <div id="copy">
     <div id="copyTilt">
-      <div id="kicker">Data Scientist · Experimentation &amp; Applied GenAI</div>
+      <div id="kicker">Product Data Scientist · Experimentation · Causal Inference · GenAI</div>
       <h1 id="bigName" aria-label="Sourav Roy"><span class="ln" data-text="SOURAV"></span><span class="ln" data-text="ROY"></span></h1>
       <div id="role">Causal inference, experimentation &amp; LLM systems that move the P&amp;L — currently at <b>Amazon</b></div>
       <p id="bio">I own both the measurement and the system that acts on it. At Amazon I built an <b>LLM-based analytics agent</b> — 1,000+ queries from 35+ users, ~60% less reporting effort, <b>~$25M</b> in liquidation-reduction opportunities surfaced — and a days-on-hand decomposition that corrected <b>~$32M</b> of misattributed liquidation, while delivering <b>$17M</b> in margin through perishables optimization. Nine-plus years across <b>Amazon, EXL and Kantar</b>, spanning grocery operations, fintech fraud, streaming and luxury retail; MSBA from UC San Diego.</p>
@@ -642,11 +815,14 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
       </div>
       <div id="ctas">
         <a class="primary" href="Sourav-Roy-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
-        <a href="agent-case-study.html">The AI agent · case study</a>
+        <a href="summary.html">60-second summary</a>
+        <a href="#films">Case studies</a>
+      </div>
+      <div id="heroLinks">
         <a href="https://www.linkedin.com/in/sourav-roy-12233828/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/SouravRoy93" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:emailsouravroy93@gmail.com">Email</a>
-        <a href="tel:+16462291562">Call</a>
+        <a href="mailto:emailsouravroy93@gmail.com">emailsouravroy93@gmail.com</a>
+        <a href="tel:+16462291562">+1 (646) 229-1562</a>
       </div>
     </div>
   </div>
@@ -696,9 +872,9 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
 <!-- ================= CHAPTER II — THE JOURNEY ================= -->
 <section id="journey" aria-label="The Journey">
   <div class="chapterHead">
-    <div class="kick">Chapter II</div>
+    <div class="kick">Chapter II · Experience</div>
     <h2>The <em>Journey</em></h2>
-    <div class="note">A drive through the years. Tap any checkpoint and let the car take you there.</div>
+    <div class="note">Nine-plus years, newest first on screen. Tap any checkpoint to drive back through the route.</div>
   </div>
 
   <div id="trackStage">
@@ -742,7 +918,7 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
 
   <div id="cardStage">
     <div id="summaryCard"></div>
-    <div id="cardHint">Select a checkpoint to begin the drive</div>
+    <div id="cardHint">Tap any checkpoint or year below to see that chapter</div>
   </div>
 
   <div id="glanceWrap">
@@ -756,9 +932,9 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
 <!-- ================= CHAPTER III — THE BLUEPRINT ================= -->
 <section id="skills" aria-label="Skills">
   <div class="chapterHead">
-    <div class="kick">Chapter III</div>
+    <div class="kick">Chapter III · Skills</div>
     <h2>The <em>Blueprint</em></h2>
-    <div class="note">Seven disciplines, no self-ratings. Flip one open, pick a capability, and read the work behind it.</div>
+    <div class="note">Seven disciplines, no self-ratings. Each card names its top capabilities; open one to read the work behind each.</div>
   </div>
 
   <div id="planWrap">
@@ -779,7 +955,7 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
 <!-- ================= CHAPTER IV — THE CASE FILES ================= -->
 <section id="films" aria-label="Projects">
   <div class="chapterHead">
-    <div class="kick">Chapter IV</div>
+    <div class="kick">Chapter IV · Case studies</div>
     <h2>The <em>Case Files</em></h2>
     <div class="note">Eight work case studies and three personal projects. Open a file to read the problem, the approach and the result.</div>
   </div>
@@ -807,11 +983,11 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
 
 <!-- ================= CHAPTER V — THE INVITATION ================= -->
 <section id="contact" aria-label="Contact">
-  <div class="kick">Chapter V</div>
+  <div class="kick">Chapter V · Contact</div>
   <h2>Let's build something <em>measurable</em></h2>
   <p class="lede">Nine-plus years turning messy data into decisions leaders act on — a GenAI agent executives use every week, <b>$17M</b> of margin delivered in 2025, <b>~$32M</b> of misattributed liquidation corrected, fraud detection supporting <b>$50M+</b> in potential future loss reduction, and experiments that moved real customer behaviour. If that's the kind of problem on your desk, I'd like to hear about it.</p>
 
-  <div id="openTo"><span class="dot"></span>Open to Senior / Staff Data Science &amp; Analytics roles</div>
+  <div id="openTo"><span class="dot"></span>Open to Senior / Staff Product Data Science roles</div>
 
   <div id="contactActs">
     <a class="primary" href="Sourav-Roy-Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
@@ -830,7 +1006,7 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
   </div>
 
   <div id="colophon">
-    <span>Sourav Roy — Data Science &amp; AI</span>
+    <span>Sourav Roy — Product Data Science</span>
     <span id="toTop">Back to the beginning ↑</span>
   </div>
 </section>
@@ -1118,10 +1294,11 @@ function placeAt(frac){
   gsap.set('#car', {motionPath:{path:track, align:track, alignOrigin:[.5,.5], autoRotate:true, start:frac, end:frac}});
 }
 gsap.set('#car', {scale:1.35, transformOrigin:'50% 50%'});
-placeAt(FRACS[0]);
-cpEls[0].classList.add('active');
+const LATEST = ERAS.length-1;          /* open on the current role, not on a blank stage */
+placeAt(FRACS[LATEST]);
+cpEls[LATEST].classList.add('active');
 
-let current = 0, busy = false;
+let current = LATEST, busy = false;
 
 /* ---------- gold particle burst at a checkpoint ---------- */
 function burst(p){
@@ -1164,7 +1341,7 @@ function hideCard(cb){
 }
 
 /* ---------- drive the car from current → target ---------- */
-let currentTarget = 0;
+let currentTarget = LATEST;
 function travelTo(i){
   if(busy) return;
   if(i===current){ // already here: just (re)reveal the card
@@ -1201,6 +1378,7 @@ ERAS.forEach((e,i)=>{
   glance.appendChild(g);
 });
 const gItems=[...glance.children];
+gItems[LATEST].classList.add('on');
 
 /* ---------- reveal Chapter II when it scrolls into view ---------- */
 const jrny = document.getElementById('journey');
@@ -1210,6 +1388,7 @@ new IntersectionObserver((entries,obs)=>{
     if(en.isIntersecting){
       gsap.to('#journey .chapterHead', {opacity:1, y:0, duration:1, ease:'power3.out'});
       gsap.to('#trackStage', {opacity:1, y:0, duration:1.1, ease:'power3.out', delay:.15});
+      gsap.delayedCall(.7, ()=>{ burst(pts[LATEST]); showCard(LATEST); });
       obs.disconnect();
     }
   });
@@ -1337,7 +1516,8 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
            <div class="rmTag">Room ${room.tag}</div>
            <div>
              <div class="rmTitle">${room.cat}</div>
-             <div class="rmMeta"><span class="c">${room.skills.length} capabilities</span><span class="h">Open ▸</span></div>
+             <ul class="rmPeek">${room.skills.slice(0,2).map(s=>`<li>${s[0]}</li>`).join('')}</ul>
+             <div class="rmMeta"><span class="c">+${room.skills.length-2} more</span><span class="h">Open ▸</span></div>
            </div>
          </div>
          <div class="rmFace rmBack">
@@ -1448,7 +1628,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
 
   const REELS=[
     /* ---------- feature presentations: work ---------- */
-    { kind:'feature', kick:'Agentic AI · Executive Analytics', title:'The Inventory-Health AI Agent', short:'GenAI Analytics Agent',
+    { kind:'feature', kick:'Agentic AI · Executive Analytics', title:'The Inventory-Health AI Agent', mine:'Designed and built it end to end: problem framing, architecture, tool integration, the validation and review workflow, and rollout.', short:'GenAI Analytics Agent',
       org:'Amazon · 2025 – Present', icon:ICON.agent, deep:'agent-case-study.html', flag:true,
       metrics:[{v:'1,000+',l:'Queries from 35+ users'},{v:'~60%',l:'Less reporting effort'},{v:'~$25M',l:'Liquidation-reduction opportunities'}],
       tech:['LLMs','Tool Calling','Agent Design','Validation Layer','Python','SQL'],
@@ -1456,7 +1636,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       approach:'Built an <b>LLM-based analytics agent</b> with a knowledge base and tool-calling skills: it automates inventory-health reporting, runs validation against source data before anything reaches a review, and gives executives <b>self-service analysis</b> in plain language.',
       result:'Scaled to <b>1,000+ queries from 35+ users</b>, cut reporting effort <b>~60%</b>, and surfaced <b>~$25M</b> in liquidation-reduction opportunities that manual reporting had missed.' },
 
-    { kind:'feature', kick:'GenAI · Operations', title:'GenAI Shrink Playbooks', short:'GenAI Shrink Playbooks',
+    { kind:'feature', kick:'GenAI · Operations', title:'GenAI Shrink Playbooks', mine:'Built and scaled the playbooks, and wired their output into VP and Director weekly business reviews.', short:'GenAI Shrink Playbooks',
       org:'Amazon · 2025 – Present', icon:ICON.ai,
       metrics:[{v:'~22%',l:'KPI compliance ↑'},{v:'Network',l:'Deployment'},{v:'VP/Dir',l:'Audience'}],
       tech:['LLMs / GenAI','Python','SQL','SOP Automation'],
@@ -1464,7 +1644,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       approach:'Built and scaled <b>GenAI Shrink Playbooks</b> — LLMs that read shrink patterns and generate actionable SOP recommendations — then wired their output directly into VP and Director weekly business reviews.',
       result:'Standardised clearance execution and lifted shrink-KPI compliance <b>~22% network-wide</b>, making the playbooks the default language for shrink decisions.' },
 
-    { kind:'feature', kick:'Attribution · Analytical Design', title:'Shrink Attribution Waterfall', short:'Liquidation Attribution · $32M corrected',
+    { kind:'feature', kick:'Attribution · Analytical Design', title:'Shrink Attribution Waterfall', mine:'Designed and coded the days-on-hand decomposition model and standardized the root-cause and expiration rules.', short:'Liquidation Attribution · $32M corrected',
       org:'Amazon · 2025 – Present', icon:ICON.waterfall, deep:'shrink-attribution-case-study.html',
       metrics:[{v:'~$32M',l:'Misattributed liquidation corrected'},{v:'12',l:'Attribution buckets'},{v:'2026',l:'Category goals informed'}],
       tech:['Days-on-Hand Decomposition','SQL','Python','Metric Design'],
@@ -1472,7 +1652,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       approach:'Redesigned attribution as a <b>days-on-hand waterfall</b> that decomposes shrink across buying, forecast, sales and shrink itself, with standardised categories and explicit expiration rules so every dollar lands on one cause.',
       result:'Corrected <b>~$32M</b> of misattributed liquidation and became the basis for <b>2026 category inventory targets</b>.' },
 
-    { kind:'feature', kick:'Margin · Perishables Interventions', title:'Perishables Shrink Reduction', short:'Shrink Reduction · $17M margin',
+    { kind:'feature', kick:'Margin · Perishables Interventions', title:'Perishables Shrink Reduction', mine:'Developed the service-level and buy-down models and partnered cross-functionally to deploy them.', short:'Shrink Reduction · $17M margin',
       org:'Amazon · 2025', icon:ICON.box,
       metrics:[{v:'$17M',l:'Margin improvement · 2025'},{v:'150+ bps',l:'Liquidation ↓'},{v:'−6%',l:'Over-ordering'}],
       tech:['Service-Level Models','Buy-Down Models','Forecast Error','Demand Volatility','SQL','Python'],
@@ -1480,7 +1660,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       approach:'Led cross-functional perishables interventions built on <b>service-level and buy-down models</b> that use forecast error and demand volatility to decide how much to pull back, and where.',
       result:'Reduced liquidation by <b>150+ basis points</b> and over-ordering by <b>6%</b>, delivering <b>$17M</b> in margin improvement in 2025.' },
 
-    { kind:'feature', kick:'Risk · Real-Time Data', title:'Near-Real-Time Fraud Detection', short:'Fraud Detection · $50M',
+    { kind:'feature', kick:'Risk · Real-Time Data', title:'Near-Real-Time Fraud Detection', mine:'Built the ETL pipelines and the Tableau fraud dashboard; partnered with product and engineering on near-real-time data.', short:'Fraud Detection · $50M',
       org:'EXL · Finance client', icon:ICON.shield,
       metrics:[{v:'$50M+',l:'Potential loss reduction'},{v:'Near-RT',l:'Detection latency'}],
       tech:['ETL','Tableau','SQL','Python'],
@@ -1488,7 +1668,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       approach:'Designed and optimised end-to-end <b>ETL pipelines</b>, single-handedly built a Tableau fraud-KPI dashboard, and partnered with product and engineering to integrate near-real-time data.',
       result:'Accelerated detection and sharpened reporting accuracy — supporting potential future fraud-loss reductions of <b>over $50M</b>.' },
 
-    { kind:'feature', kick:'Experimentation', title:'Call-Journey Experimentation', short:'Call-Journey A/B Tests',
+    { kind:'feature', kick:'Experimentation', title:'Call-Journey Experimentation', mine:'Designed and ran the A/B tests in SQL and Python, and measured revenue and handling-time effects.', short:'Call-Journey A/B Tests',
       org:'EXL · 2022 – 2025', icon:ICON.ab,
       metrics:[{v:'+8%',l:'Upsell'},{v:'20 hrs',l:'Saved per day'}],
       tech:['A/B Testing','SQL','Python','Metric Design'],
@@ -1496,7 +1676,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       approach:'Hypothesised and ran structured <b>A/B tests</b> across the call journey in SQL and Python, measuring revenue and handling-time effects side by side.',
       result:'Increased upsell opportunities <b>8%</b> and saved over <b>20 agent-hours per day</b> for the call centre.' },
 
-    { kind:'feature', kick:'NLP · Voice of Customer', title:'Customer-Feedback NLP Engine', short:'Feedback NLP Engine',
+    { kind:'feature', kick:'NLP · Voice of Customer', title:'Customer-Feedback NLP Engine', mine:'Developed and implemented the Python NLP system.', short:'Feedback NLP Engine',
       org:'EXL · 2020 – 2021', icon:ICON.chat,
       metrics:[{v:'90%+',l:'Manual effort removed'}],
       tech:['Python','NLP','Text Classification'],
@@ -1504,7 +1684,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       approach:'Developed and implemented a Python <b>NLP system</b> that parses open-text feedback and turns it into structured, actionable themes.',
       result:'Cut manual review effort by <b>over 90%</b> and put evidence-based insight from unstructured data in front of product teams.' },
 
-    { kind:'feature', kick:'Causal Inference', title:'Subscription Conversion Experiments', short:'Conversion Experiments',
+    { kind:'feature', kick:'Causal Inference', title:'Subscription Conversion Experiments', mine:'Identified the experience gaps, ran the A/B tests, and applied propensity score matching and difference-in-differences.', short:'Conversion Experiments',
       org:'Kantar · 2018 – 2020', icon:ICON.fcst, deep:'experiment-case-study.html',
       deepLabel:'Read the measurement design end-to-end — hypotheses, metric tree, guardrails, DiD &amp; detectable-effect calculators ↗',
       metrics:[{v:'+8%',l:'Trial → paid'},{v:'+5%',l:'Retention'},{v:'+7%',l:'Marketing return'}],
@@ -1568,6 +1748,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
     caption.innerHTML = feature
       ? `<div class="metrics">${r.metrics.map(m=>
            `<div class="metric"><div class="v">${m.v}</div><div class="l">${m.l}</div></div>`).join('')}</div>
+         ${r.mine?`<div class="cMine"><span class="csLbl">My role</span><p>${r.mine}</p></div>`:''}
          <div class="csGrid">
            <div class="csBlk"><span class="csLbl">The problem</span><p>${r.problem}</p></div>
            <div class="csBlk"><span class="csLbl">The approach</span><p>${r.approach}</p></div>
@@ -1673,7 +1854,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
   /* ---------- the knowledge base ---------- */
   const KB=[
     {k:['who is sourav','about you','about him','tell me about','introduce','summary','who are you','elevator pitch','background','who is he','who he is','summarize','summarise','overview','his career','career summary','profile','bio'],
-     a:`I'm a data scientist specialising in <b>experimentation, causal inference and applied GenAI</b>, with <b>9+ years</b> across Amazon, EXL Services and Kantar. My work sits where analytics meets real money — at Amazon I built an <b>LLM-based analytics agent</b> (1,000+ queries from 35+ users, ~60% less reporting effort, ~$25M in liquidation-reduction opportunities surfaced), corrected <b>~$32M</b> of misattributed liquidation, and delivered <b>$17M</b> in margin in 2025; earlier, near-real-time fraud detection supporting <b>$50M+</b> in future loss reduction. I hold an <b>MSBA from UC San Diego</b> and a B.Tech from NIT Durgapur.`},
+     a:`I'm a product data scientist specialising in <b>experimentation, causal inference and applied GenAI</b>, with <b>9+ years</b> across Amazon, EXL Services and Kantar. My work sits where analytics meets real money — at Amazon I built an <b>LLM-based analytics agent</b> (1,000+ queries from 35+ users, ~60% less reporting effort, ~$25M in liquidation-reduction opportunities surfaced), corrected <b>~$32M</b> of misattributed liquidation, and delivered <b>$17M</b> in margin in 2025; earlier, near-real-time fraud detection supporting <b>$50M+</b> in future loss reduction. I hold an <b>MSBA from UC San Diego</b> and a B.Tech from NIT Durgapur.`},
     {k:['current role','where do you work','who do you work for','current job','right now','currently','present role','amazon role'],
      a:`I'm at <b>Amazon</b> (title: Senior Analyst — Data Science, Inventory Optimization &amp; GenAI) since February 2025, working on an LLM-based analytics agent, inventory and liquidation attribution, and buying/service-level optimisation.`},
     {k:['how many years','years of experience','experience level','how long','seniority','yoe'],
@@ -1719,7 +1900,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
     {k:['location','where are you based','where do you live','city','based','relocate','relocation','move','remote'],
      a:`I'm based in <b>New York, USA</b>, and I'm <b>open to relocation</b>.`},
     {k:['available','availability','looking','open to','job search','new role','hiring','opportunity','interested in'],
-     a:`I'm <b>open to Senior and Staff-level Data Science and Analytics roles</b>. If you have something in mind, the fastest path is to reach me at ${CONTACT}.`},
+     a:`I'm <b>open to Senior and Staff-level Product Data Science roles</b>, including experimentation and applied-AI work. If you have something in mind, the fastest path is to reach me at ${CONTACT}.`},
     {k:['contact','email','reach','get in touch','phone','number','call','connect','linkedin'],
      a:`Best ways to reach me:<br>Email — <a href="mailto:${EMAIL}">${EMAIL}</a><br>Phone — ${PHONE}<br><a href="https://www.linkedin.com/in/sourav-roy-12233828/" target="_blank" rel="noopener">LinkedIn</a>`},
     {k:['resume','cv','download','pdf'],
@@ -1873,6 +2054,29 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
 
   /* expose the matcher for automated testing */
   window.__askKB=(q)=>{ const m=match(q); return m&&m.entry?{score:+m.score.toFixed(1),a:m.entry.a}:null; };
+})();
+</script>
+<script>
+/* top bar: solid once scrolled, inverted over the dark chapter, current section underlined */
+(function(){
+  const bar=document.getElementById('topBar'); if(!bar) return;
+  const links=[...bar.querySelectorAll('.tbLinks a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const films=document.getElementById('films');
+  function tick(){
+    bar.classList.toggle('scrolled', scrollY>24);
+    const y=scrollY+bar.offsetHeight+4;
+    const f=films.getBoundingClientRect();
+    bar.classList.toggle('dark', f.top<=bar.offsetHeight && f.bottom>bar.offsetHeight);
+    const mid=scrollY+innerHeight*0.4; let act=-1;
+    secs.forEach((s,i)=>{ if(s && s.offsetTop<=mid) act=i; });
+    links.forEach((a,i)=>a.classList.toggle('on',i===act));
+  }
+  links.concat([bar.querySelector('.tbBrand')]).forEach(a=>a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href')); if(!t) return;
+    e.preventDefault(); t.scrollIntoView({behavior:'smooth'});
+  }));
+  addEventListener('scroll',tick,{passive:true}); addEventListener('resize',tick); tick();
 })();
 </script>
 </body>

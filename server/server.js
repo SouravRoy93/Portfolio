@@ -59,10 +59,10 @@ CONTACT
 Email: emailsouravroy93@gmail.com | Phone: +1 (646) 229-1562
 LinkedIn: https://www.linkedin.com/in/sourav-roy-12233828/
 Based in New York, USA. Open to relocation.
-Open to Senior / Staff level Data Science and Analytics roles.
+Open to Senior / Staff Product Data Science roles (including experimentation and applied-AI work).
 
 SUMMARY
-Data scientist specialising in experimentation, causal inference and applied
+Product data scientist specialising in experimentation, causal inference and applied
 GenAI, with 9+ years (Jun 2016 – present, excluding one year of graduate study)
 in data analytics, machine learning and A/B testing across retail operations,
 fintech fraud, streaming/OTT and luxury retail. Drives measurable business
