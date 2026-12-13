@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Days-on-Hand Waterfall — a case study by Sourav Roy</title>
-<meta name="description" content="How a sequential days-on-hand waterfall re-attributed ~$17M of misattributed shrink to its real causes and reset 2026 category goals. Interactive worked example. By Sourav Roy.">
+<meta name="description" content="How a sequential days-on-hand waterfall corrected ~$32M of misattributed liquidation and set 2026 category inventory targets. Interactive worked example. By Sourav Roy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -116,9 +116,9 @@
   <div class="wrap">
     <div class="kick">Deep-dive · analytical design · Amazon · 2025</div>
     <h1>The Days-on-Hand <em>Waterfall</em></h1>
-    <p class="lede">Every unit sitting in a grocery site is there for a reason. Nobody could say which — so shrink kept getting blamed on the wrong one. This is the framework that attributed every unit to its cause, moved roughly $17M of shrink onto the right ledger, and reset how a category plans its year.</p>
+    <p class="lede">Every unit sitting in a grocery site is there for a reason. Nobody could say which — so shrink kept getting blamed on the wrong one. This is the framework that attributed every unit to its cause, moved roughly $32M of liquidation onto the right ledger, and reset how a category plans its year.</p>
     <div class="metrics">
-      <div class="metric"><div class="v">~$17M</div><div class="l">Misattributed shrink corrected</div></div>
+      <div class="metric"><div class="v">~$32M</div><div class="l">Misattributed liquidation corrected</div></div>
       <div class="metric"><div class="v">12</div><div class="l">Sequential attribution buckets</div></div>
       <div class="metric"><div class="v">2026</div><div class="l">Category goals rebuilt on it</div></div>
       <div class="metric"><div class="v">v2</div><div class="l">Two logic revisions shipped</div></div>
@@ -133,7 +133,7 @@
     <div class="kick rv">In one breath</div>
     <h2 class="rv">From <em>how much</em> to <em>why</em></h2>
     <p class="rv">Perishable grocery holds inventory across many sites for a rotating selection of items. Reports could say how many days of cover a category held and how much of it shrank. They could not say <b>why those units were there</b> — demand, a safety floor, a case-pack constraint, a forecast that ran hot, a multi-day buying window, a service-level buffer — and so shrink was attributed to the place it died (the store, "expiration") rather than the decision that created it.</p>
-    <p class="rv">I designed a sequential waterfall that decomposes on-hand units into twelve ordered causes, standardised the categories so every format and site is comparable, and tied expiration risk back to the lever that created the excess. The result: about <b>$17M of shrink re-attributed</b> from operational causes to buying and forecasting levers, and 2026 category goals written against the owners who can actually move them.</p>
+    <p class="rv">I designed a sequential waterfall that decomposes on-hand units into twelve ordered causes, standardised the categories so every format and site is comparable, and tied expiration risk back to the lever that created the excess. The result: about <b>$32M of liquidation re-attributed</b> from operational causes to buying and forecasting levers, and 2026 category goals written against the owners who can actually move them.</p>
     <h3 class="rv">My role</h3>
     <p class="rv">Framework design and ordering logic, the data model joining sales, shrink, buying levers and inventory snapshots at the item-site-day grain, the production pipeline, the two logic revisions, and the translation from units to dollars that leadership used for goal setting.</p>
   </div>
@@ -238,16 +238,16 @@
 <section id="impact">
   <div class="wrap">
     <div class="kick rv">From units to dollars</div>
-    <h2 class="rv">How ~$17M changed ledgers</h2>
+    <h2 class="rv">How ~$32M changed ledgers</h2>
     <p class="rv" style="max-width:760px">Once every unit had a cause, expiration shrink could be traced upstream. Units attributed to case pack, buying period and forecast-over-sales that later expired were re-booked from "site shrink" to the buying and forecasting levers that created them — under standardised categories and explicit expiration rules so the re-attribution was auditable rather than argued.</p>
     <div class="flow rv">
       <div class="f"><i>Before</i><span>Shrink booked by location</span><small>Expired units were a site problem by default; buying levers were invisible in the shrink ledger.</small></div>
       <div class="f"><i>Step 1</i><span>Attribute every unit</span><small>Waterfall at item × site × day; standardised buckets across formats.</small></div>
       <div class="f"><i>Step 2</i><span>Trace expiry to its cause</span><small>Expiration rules connect days of cover to shelf life; excess beyond the horizon inherits its bucket's owner.</small></div>
-      <div class="f"><i>After</i><span>~$17M re-attributed</span><small>Shrink moved from operational causes to buying and forecasting levers — and 2026 category goals were set per lever owner.</small></div>
+      <div class="f"><i>After</i><span>~$32M re-attributed</span><small>Liquidation moved from operational causes to buying and forecasting levers — and 2026 category goals were set per lever owner.</small></div>
     </div>
     <div class="metrics rv" style="margin-top:40px">
-      <div class="metric"><div class="v">~$17M</div><div class="l">Shrink re-attributed to its real cause</div></div>
+      <div class="metric"><div class="v">~$32M</div><div class="l">Liquidation re-attributed to its real cause</div></div>
       <div class="metric"><div class="v">Per owner</div><div class="l">2026 goals: buying vs. operations</div></div>
       <div class="metric"><div class="v">One taxonomy</div><div class="l">Across fulfilment formats and sites</div></div>
       <div class="metric"><div class="v">Item × site × day</div><div class="l">Production grain, refreshed daily</div></div>
@@ -275,7 +275,8 @@
     <div class="kick">Let's build something measurable</div>
     <h2>If attribution is the argument on your <em>desk</em></h2>
     <div class="ctas">
-      <a class="primary" href="mailto:souravroy.official93@gmail.com">Email Sourav</a>
+      <a class="primary" href="mailto:emailsouravroy93@gmail.com">Email Sourav</a>
+      <a href="tel:+16462291562">Call +1 (646) 229-1562</a>
       <a href="agent-case-study.html">The AI agent case study</a>
       <a href="Sourav-Roy-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       <a href="index.html">Back to the portfolio</a>

@@ -56,7 +56,7 @@ const PROFILE = `
 SOURAV ROY — professional profile
 
 CONTACT
-Email: souravroy.official93@gmail.com | Phone: +1 (646) 229-1562
+Email: emailsouravroy93@gmail.com | Phone: +1 (646) 229-1562
 LinkedIn: https://www.linkedin.com/in/sourav-roy-12233828/
 Based in New York, USA. Open to relocation.
 Open to Senior / Staff level Data Science and Analytics roles.
@@ -68,32 +68,37 @@ in data analytics, machine learning and A/B testing across retail operations,
 fintech fraud, streaming/OTT and luxury retail. Drives measurable business
 impact, identifies data-driven opportunities, and mentors junior analysts.
 Strong cross-functional communicator and manager.
-Positioning: works as a data scientist; current Amazon title is Senior Analyst.
+Positioning: works as a data scientist; current Amazon title is Senior Analyst
+(Data Science, Inventory Optimization & GenAI).
 Impact framing — always state each figure precisely and never sum them into a
 single "total impact" number:
-  * $17M = REALISED margin improvement in 2025 from perishables interventions.
-  * ~$17M = misattributed shrink CORRECTED by the attribution redesign.
-  * ~$25M = shrink-reduction OPPORTUNITIES SURFACED by the GenAI agent.
-  * $50M+ = PROJECTED reduction in future fraud losses (EXL).
-The GenAI agent and the GenAI Shrink Playbooks are two different pieces of work.
+  * $17M = REALISED margin improvement in 2025 from perishables optimization.
+  * ~$32M = misattributed liquidation CORRECTED by the days-on-hand model.
+  * ~$25M = liquidation-reduction OPPORTUNITIES SURFACED by the LLM agent.
+  * $50M+ = POTENTIAL future fraud-loss reduction the EXL work supports (not
+    realised savings).
+The LLM agent and the GenAI Shrink Playbooks are two different pieces of work.
+Confidentiality: never name Amazon-internal tools, models, teams or org
+rankings. Describe the agent only as an LLM-based analytics agent with a
+knowledge base and tool-calling skills.
 
 EXPERIENCE
-Senior Analyst — Amazon (Feb 2025 – Present)
-- Built North American Grocery's most-adopted generative AI agent using Claude
-  Opus in Kiro; automated inventory-health reporting, validation and
-  self-service analysis for executive business reviews, saving 100+
-  subject-matter-expert hours weekly and surfacing ~$25M in shrink-reduction
-  opportunities.
-- Built and scaled GenAI Shrink Playbooks using LLMs to analyse shrink patterns
-  and generate actionable SOP recommendations for VP/Director WBRs; improved
+Senior Analyst (Data Science, Inventory Optimization & GenAI) — Amazon (Feb 2025 – Present)
+- Developed service-level and buy-down optimization models for perishables,
+  setting order quantities from forecast error and demand volatility; partnered
+  cross-functionally to deploy them, cutting liquidation 150+ bps and
+  over-ordering 6% for $17M in 2025 margin improvement.
+- Designed and coded a days-on-hand decomposition model that attributes excess
+  inventory to buying, forecast, sales and liquidation drivers; standardized
+  root-cause and expiration rules, correcting ~$32M in misattributed
+  liquidation and setting 2026 category inventory targets.
+- Built an LLM-based analytics agent (knowledge base plus tool-calling skills)
+  that automates inventory-health analysis, validation and executive
+  reporting; scaled to 1,000+ queries from 35+ users, cut reporting effort
+  ~60%, and surfaced ~$25M in liquidation-reduction opportunities.
+- Built GenAI Shrink Playbooks using LLMs to analyse shrink patterns and
+  generate SOP recommendations for VP/Director weekly reviews; improved
   shrink-KPI compliance by ~22%.
-- Redesigned shrink attribution with a days-on-hand waterfall across buying,
-  forecast, sales and shrink; informed 2026 category goals and corrected ~$17M
-  in misattributed shrink through standardised categories and expiration rules.
-- Led cross-functional perishables interventions using service-level and
-  buy-down models based on forecast error and demand volatility; reduced shrink
-  by 150+ basis points and over-ordering by 6%, delivering $17M in margin
-  improvement in 2025.
 
 Lead Data Scientist — EXL Services (Jul 2022 – Feb 2025)
 - Led a three-person team across product analytics, data science and data
@@ -150,7 +155,7 @@ Recommender System — similarity-based collaborative filtering, rating predicti
 with biases, and latent-factor matrix factorization (Jupyter/Python).
 Stack Overflow Tag Prediction — large-scale multi-label NLP text classification.
 Simple Image Detection — hands-on computer vision notebook.
-(GitHub account is temporarily unavailable.)
+GitHub: https://github.com/SouravRoy93
 `.trim();
 
 const SYSTEM = `You are the assistant on Sourav Roy's personal portfolio website.
@@ -167,7 +172,7 @@ RULES
 - Use concrete numbers from the profile whenever they support the answer.
 - NEVER invent employers, dates, titles, metrics, tools or projects. If a detail
   is not in the profile, say you would rather cover it directly and point to
-  souravroy.official93@gmail.com or +1 (646) 229-1562.
+  emailsouravroy93@gmail.com or +1 (646) 229-1562.
 - Compensation expectations, visa/work authorisation, notice period and start
   dates: do not speculate. Direct them to contact Sourav directly.
 - Do not share confidential or proprietary employer information beyond what the

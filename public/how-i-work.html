@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I work — Sourav Roy</title>
+<meta name="description" content="Nine operating principles, each with the real story behind it; what I'm working on; a reading list; and answers to the questions recruiters ask first. Sourav Roy, data scientist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ivory:#f7f4ee;--ivory2:#eef0f3;--ink:#26251f;--ink-soft:#6f6a5e;--gold:#b08d3e;--gold-soft:#d4b96a;--line:rgba(176,141,62,.3);--paper:#fbf9f4}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivory);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.7;font-weight:300;overflow-x:hidden}
+  ::selection{background:var(--gold-soft);color:#fff}
+  a{color:var(--gold)} b,strong{font-weight:600;color:var(--ink)}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;
+    background:rgba(247,244,238,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(176,141,62,.14)}
+  #bar a{text-decoration:none;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);transition:.3s}
+  #bar a:hover{color:var(--gold)} #bar .name{font-family:'Cormorant Garamond',serif;font-size:18px;text-transform:none}
+  #prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0;z-index:21}
+  .wrap{width:min(1120px,92vw);margin:0 auto}.narrow{width:min(760px,92vw);margin:0 auto}
+  section{padding:9vh 0}
+  .kick{letter-spacing:.45em;text-transform:uppercase;font-size:10.5px;color:var(--gold);font-weight:500}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(42px,6.4vw,84px);line-height:1.02;margin-top:14px}
+  h1 em,h2 em{font-style:italic;color:var(--gold)}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,4vw,50px);line-height:1.06;margin-top:10px}
+  h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;line-height:1.2;margin-top:34px;margin-bottom:8px}
+  p{font-size:15.5px;color:#45413a;margin-top:14px}
+  .lede{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.3vw,26px);line-height:1.5;color:#4a4437;margin-top:22px}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);width:min(1120px,92vw);margin:0 auto}
+  #hero{padding:18vh 0 8vh;background:radial-gradient(900px 500px at 85% 15%, #eceff4 0%, transparent 60%),radial-gradient(800px 600px at 10% 90%, #f1ede3 0%, transparent 55%)}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+  .toc a{text-decoration:none;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);padding:8px 14px;transition:.3s;background:rgba(255,255,255,.4)}
+  .toc a:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* principles */
+  .pr{display:grid;grid-template-columns:120px 1fr;gap:28px;padding:48px 0;border-top:1px solid rgba(176,141,62,.18)}
+  .pr:first-of-type{border-top:none}
+  .pr .n{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,64px);font-weight:600;color:var(--gold);line-height:.9}
+  .pr .n small{display:block;font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px;font-weight:500}
+  .pr h2{font-size:clamp(26px,3.2vw,40px);margin-top:0}
+  .pr .rule1{font-size:14.5px;color:#5a5344;margin-top:10px;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:19px}
+  .story{margin-top:18px;background:var(--paper);border:1px solid rgba(176,141,62,.22);border-left:3px solid var(--gold);padding:22px 26px}
+  .story .sk{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .story p{font-size:14px;margin-top:8px}
+  .story .out{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .story .out span{font-size:11px;color:#5c4a1e;border:1px solid var(--line);padding:4px 10px;background:#fff}
+  .story .more{display:inline-block;margin-top:12px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(176,141,62,.5)}
+
+  /* working on */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+  .card{background:var(--paper);border:1px solid rgba(176,141,62,.22);padding:24px 26px}
+  .card h4{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;line-height:1.2}
+  .card p{font-size:13.8px;margin-top:8px}
+
+  /* reading */
+  .reads{margin-top:26px;border-top:1px solid var(--line)}
+  .read{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;padding:16px 0;border-bottom:1px solid rgba(176,141,62,.14)}
+  .read .t{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;line-height:1.2}
+  .read .t small{display:block;font-family:'Inter',sans-serif;font-size:11px;color:var(--ink-soft);font-weight:300;margin-top:3px}
+  .read .w{font-size:13.5px;color:#45413a}
+
+  /* faq */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .q{padding:18px 0;border-bottom:1px solid rgba(176,141,62,.14);display:grid;grid-template-columns:1fr 1.6fr;gap:20px}
+  .q .qq{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;line-height:1.2}
+  .q .qa{font-size:14px;color:#45413a}
+  .q .qa b{color:var(--ink)}
+
+  footer{padding:10vh 0 8vh;text-align:center}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+  .ctas a{border:1px solid var(--gold);color:var(--ink);text-decoration:none;padding:12px 30px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;transition:.35s}
+  .ctas a:hover{background:var(--gold);color:#fff} .ctas a.primary{background:var(--gold);color:#fff}
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+  @media(max-width:860px){.pr{grid-template-columns:1fr;gap:10px}.pr .n{font-size:40px}.pr .n small{display:inline;margin-left:10px}
+    .grid2,.read,.q{grid-template-columns:1fr;gap:6px}#bar{padding:12px 16px}#bar .name{display:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav id="bar">
+  <a href="index.html">← Back to the portfolio</a>
+  <a class="name" href="index.html">Sourav Roy</a>
+  <a href="#faq">Recruiter FAQ</a>
+</nav>
+
+<section id="hero">
+  <div class="wrap">
+    <div class="kick">How I work</div>
+    <h1>Nine rules, each with the <em>story</em> that taught it</h1>
+    <p class="lede">Principles are cheap. These are the ones I actually paid for — each one comes from a specific project where doing it differently would have cost money, trust, or both. Names and internal details are generalised; the decisions are real.</p>
+    <div class="toc">
+      <a href="#p1">1 · Clarify the decision</a><a href="#p2">2 · The north star is the money</a><a href="#p3">3 · Say where not to look</a>
+      <a href="#p4">4 · Validate cheap, then build</a><a href="#p5">5 · Show the range</a><a href="#p6">6 · Value over effort, in order</a>
+      <a href="#p7">7 · Build for Monday morning</a><a href="#p8">8 · Pre-treatment only</a>
+      <a href="#p9">9 · Humans own the choices</a><a href="#working">What I'm working on</a><a href="#reading">Reading</a><a href="#faq">FAQ</a>
+    </div>
+  </div>
+</section>
+<div class="rule"></div>
+
+<section>
+  <div class="wrap">
+
+    <div class="pr rv" id="p1">
+      <div class="n">01<small>Before analysis</small></div>
+      <div>
+        <h2>Clarify the decision before you touch the data</h2>
+        <div class="rule1">"Are we explaining this for the review, or deciding an operational change this week?" — the answer sets how much rigour the question deserves.</div>
+        <div class="story">
+          <div class="sk">The story · Amazon</div>
+          <p>Mid-way through scaling the GenAI shrink playbooks, with perishables pilots running in parallel, leadership flagged a week-over-week shrink spike in one region and wanted a deep-dive before the weekly business review. Dropping everything for a three-day analysis would have missed the review and stalled the rollout; rushing it would have risked a misdiagnosis.</p>
+          <p>I asked the clarifying question first, then time-boxed a <b>two-to-three-hour diagnostic</b>: decompose shrink into removals, adjustments and expiration; check whether the spike concentrated in one bucket, one cluster of stores or one fulfilment node; look for recent operational changes. I told stakeholders the trade-off explicitly — a review-ready summary today, a causal deep-dive in two to three days if they wanted it — and delegated the next playbook milestone against an existing checklist so the strategic work kept moving.</p>
+          <p>The spike was inventory adjustments in stores that had just moved to a more frequent cycle-count cadence: counting more often surfaces old discrepancies faster. It was a timing-of-reporting effect, not operational deterioration. Leadership standardised the count schedule and updated the reporting interpretation instead of launching network-wide controls.</p>
+          <div class="out"><span>Network-wide overreaction avoided</span><span>Playbook rollout stayed on schedule</span><span>Rigour matched to the stakes</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pr rv" id="p2">
+      <div class="n">02<small>Metrics</small></div>
+      <div>
+        <h2>The north star is the money, not the engagement</h2>
+        <div class="rule1">Leading indicators are useful. They are not a substitute for the revenue metric, and a result that doesn't match expectations is a signal to investigate, not to hide.</div>
+        <div class="story">
+          <div class="sk">The story · Kantar · streaming client · measuring the experiment</div>
+          <p>An A/B test on trial onboarding and content recommendations lit up every engagement metric — click-through, trial starts, time on platform. Stakeholders were ready to declare success. The primary metric, paid conversion, hadn't moved inside the 14-day window. I was uncomfortable calling it a win, so I slowed the celebration down.</p>
+          <p>I rebuilt the funnel step by step — trial starts, trial completions, paywall hits, conversions by tier — and then looked at <b>time-to-convert</b>. Users were engaging more but reaching the paywall after the window closed; some were converting to lower-priced tiers, diluting revenue. Cohort views by trial-start week showed organic cohorts converting strongly, just later; paid cohorts barely moving.</p>
+          <p>Two changes followed: the success metric became lag-aware (cumulative 30-day conversion), and paywall timing became behaviour-driven — high-intent users saw monetisation prompts earlier, everyone else stayed on the original schedule. The transparent framing — "we see behavioural change; the monetisation effect lags; here's the evidence" — built more trust than a premature success story would have.</p>
+          <div class="out"><span>+8% trial-to-paid conversion</span><span>+5% retention</span><span>Lag-aware metrics became the standard</span></div>
+          <a class="more" href="#p4">The same experiment from the build side — Principle 04 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pr rv" id="p3">
+      <div class="n">03<small>Diagnosis</small></div>
+      <div>
+        <h2>Sometimes the most useful thing is to say where <em>not</em> to look</h2>
+        <div class="rule1">Rule out the obvious cheaply, then follow the strongest signal — even when it's unstructured.</div>
+        <div class="story">
+          <div class="sk">The story · an e-commerce &amp; entertainment client</div>
+          <p>Net Promoter Score fell sharply over a few weeks with no obvious trigger, and the instinct in the room was to blame the product. I went to the funnel first: no drop-off anomalies at any step, so the dissatisfaction wasn't with how the product worked. That ruled out weeks of UX experiments before anyone proposed them.</p>
+          <p>The signal was in the open-ended survey comments. I ran a standard NLP pipeline — cleaning, lemmatisation, TF-IDF — then topic modelling with LDA, tuning the number of topics against coherence and perplexity, checking the intertopic distance plot for overlap, and reviewing each topic manually with the relevance dial. One topic dominated the negative comments: <b>broken, damaged, packaging, arrived</b>. Customers were unhappy with how physical media was arriving, not with the platform.</p>
+          <p>A packaging-vendor change lined up with the start of the decline. Supply chain switched vendors.</p>
+          <div class="out"><span>+20% NPS the following quarter</span><span>Product team spared a wild-goose chase</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pr rv" id="p4">
+      <div class="n">04<small>Sequencing</small></div>
+      <div>
+        <h2>Validate cheap before you build expensive</h2>
+        <div class="rule1">Reframe the problem from the strongest signal, ship a baseline that can test the hypothesis, then earn the right to the heavier model.</div>
+        <div class="story">
+          <div class="sk">The story · Kantar · streaming client · building the experiment</div>
+          <p>The brief was "grow paid subscribers". Every user — day one of a trial or a long-term subscriber — saw the same home page. The diagnostic that reframed everything was search: a large share of users searched, and those who did had higher watch time, completion and conversion. They weren't disengaged; the platform was ignoring their clearest signal of intent.</p>
+          <p>I didn't start with the sophisticated model. A <b>collaborative-filtering baseline</b> tested the hypothesis quickly; directional lift justified moving to latent-factor matrix factorisation; and because new trial users have no history, a hybrid served them the baseline while users with history got the factor model — no cold-start cliff for the segment that mattered most.</p>
+          <p>The experiment pre-specified trial users and paid subscribers as separate analysis groups (conversion for one, renewal for the other), ran six weeks so every entering cohort completed its trial window, and carried two guardrails: early trial cancellation and a content-diversity index, because personalisation that collapses into a filter bubble flatters engagement and kills retention.</p>
+          <div class="out"><span>The same +8% conversion · +5% retention as Principle 02 — one result</span><span>Engagement lift held through the second half — not a novelty spike</span></div>
+          <a class="more" href="#p2">The same experiment from the measurement side — Principle 02 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pr rv" id="p5">
+      <div class="n">05<small>Communication</small></div>
+      <div>
+        <h2>Show the range, not the point estimate</h2>
+        <div class="rule1">"Ten percent at risk under a conservative forecast, twenty-five under the mean" changes the conversation from "is this number right?" to "what is our risk tolerance?"</div>
+        <div class="story">
+          <div class="sk">The story · Amazon</div>
+          <p>Senior leadership asked a deceptively simple question — "how healthy is our inventory?" — across four business lines with different constraints and different definitions of healthy. The first trap is treating inventory health as a single number. It's availability, freshness, forecast uncertainty, markdown economics and cross-network comparability at once, and it's dynamic: what matters is what happens to today's units over the next 7, 14 and 30 days.</p>
+          <p>I built a five-layer scorecard that drills from executive summary to root cause, and made three calls I'd defend: route <b>forecast percentiles by volatility</b> (volatile items judged against P70/P90, stable items against the mean, tied to service-level targets); present <b>risk bands</b> rather than point estimates; and de-duplicate inventory as it moves between network tiers so no node is penalised for holding stock that's healthy in context. One deep-dive found that newly opened rapid-delivery sites were structurally over-buying because of vendor case-pack minimums — a vendor-negotiation action, not an operations failure.</p>
+          <div class="out"><span>$1M+ at-risk inventory identified</span><span>Weekly review with named action owners</span><span>One language for inventory health across four business lines</span></div>
+          <a class="more" href="shrink-attribution-case-study.html">The attribution method that grew out of this →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pr rv" id="p6">
+      <div class="n">06<small>Programmes</small></div>
+      <div>
+        <h2>Value over effort — and build it in that order</h2>
+        <div class="rule1">A technically sound system built in the wrong order is a failed programme. Discover first, quantify the dollars, then sequence by value against effort.</div>
+        <div class="story">
+          <div class="sk">The story · EXL · financial-services client</div>
+          <p>Fraud analytics ran on data that was a day old; in fraud, hours matter. The goal was a near-real-time platform joining multiple systems of record for faster decisioning, with more than <b>fifty stakeholders</b> across fraud strategy, analytics, platform, architecture and engineering, and seven fraud products at different lifecycle stages.</p>
+          <p>The first three months were discovery and alignment only: which analytics each product ran, on which data, where delay cost money. That surfaced ten core systems — eight able to stream, two limited to multiple daily batches. Then business prioritisation with the fraud directors: which use cases (velocity signals like repeat applications on one identifier, sudden balance drops) were worth the most if decided earlier, quantified in fraud dollars. The roadmap ran five quarters on one rule — <b>expected dollars saved versus engineering effort</b> — so value landed early and built momentum.</p>
+          <p>The architecture was layered — raw, enriched, refined — producing 300+ continuously computed features for a customer-360 view. And the trade-off I'd defend hardest: 15-minute micro-batches rather than true streaming, because for most products the extra fifteen minutes of fraud prevented didn't justify always-on infrastructure, 24/7 operations and the stricter fault-tolerance engineering.</p>
+          <div class="out"><span>$50M+ projected loss reduction over four years</span><span>Live for two products across five systems, rest on roadmap</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pr rv" id="p7">
+      <div class="n">07<small>Delivery</small></div>
+      <div>
+        <h2>Build for the person who opens it Monday morning</h2>
+        <div class="rule1">The deliverable isn't the analysis; it's the stakeholder being able to act on it without you in the room.</div>
+        <div class="story">
+          <div class="sk">The story · Kantar · streaming &amp; e-commerce client</div>
+          <p>As newly appointed analytics consultants, our week was manual: download data from third-party platforms, transform in Excel and R, hand-build a PowerPoint. Informative, backwards-looking by the time it landed, and a data science team spending half its time assembling slides.</p>
+          <p>On my own time I wrote Python pipelines to automate the extracts, put <b>data-quality checks</b> in front of the reporting (reconciliation and range checks against history, so bad data never reached a chart), taught myself Tableau, and rebuilt the KPI framework as dashboards organised the way stakeholders think — engagement, product health, commercial performance. The first demo ended with requests for more KPIs, not questions about the old deck.</p>
+          <div class="out"><span>−70% manual reporting effort</span><span>+200% report utilisation</span><span>Contract value doubled at renewal</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pr rv" id="p8">
+      <div class="n">08<small>Causal design</small></div>
+      <div>
+        <h2>Match on what happened before the treatment, never after</h2>
+        <div class="rule1">Adjust for anything downstream of the change and you quietly subtract the effect you came to measure.</div>
+        <div class="story">
+          <div class="sk">The story &middot; Kantar &middot; onboarding &amp; marketing launch</div>
+          <p>A streaming client launched a new onboarding flow and a large paid-marketing push at the same time, and leadership wanted to know whether either had moved paid conversion, not just engagement. Everyone received the new onboarding, so there was no randomised control group. The only usable variation was marketing pressure: paid-search and paid-social sign-ups were exposed far more heavily than organic ones. But paid users are more promotion-sensitive and less loyal, so comparing them directly would have been apples to oranges.</p>
+          <p>I matched high-exposure users to low-exposure users on a propensity score built from <b>pre-treatment covariates only</b> &mdash; geography, device, acquisition channel, sign-up week, proximity to major title releases, pre-trial browsing. The tempting variables were the behavioural ones: episodes watched, genre diversity. I left them out deliberately. They are consequences of onboarding; matching on them would have absorbed the very effect being measured. Difference-in-differences across launch then removed the time trend that matching can&rsquo;t see.</p>
+          <div class="out"><span>~2-point incremental lift at 14 days, ~3 by day 30</span><span>Every covariate under 0.10 SMD after matching</span><span>~7% more incremental revenue per marketing dollar</span></div>
+          <a class="more" href="experiment-case-study.html">The matching and DiD design, step by step &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pr rv" id="p9">
+      <div class="n">09<small>AI systems</small></div>
+      <div>
+        <h2>Humans own the consequential choices</h2>
+        <div class="rule1">The agent supplies the quantitative layer. People supply judgment and commitment.</div>
+        <div class="story">
+          <div class="sk">The story &middot; Amazon &middot; inventory-health agent</div>
+          <p>A plain chatbot over the warehouse would have been fast, confident and wrong in ways only an expert would catch &mdash; and its numbers were going to land in weekly business reviews that vice presidents and directors act on. So the design question was never &ldquo;can an LLM write SQL?&rdquo; It was &ldquo;how does an agent earn the right to be read by an executive?&rdquo;</p>
+          <p>The agent validates before it speaks &mdash; scope applied, mandatory filters present, calculations reconciled, denominators correct, every value traced to saved source data &mdash; and then it <b>stops</b>. Ambiguous definitions, business scope, root-cause hypotheses, action owners, publication and any write or permission change go back to a person. It runs read-only by default, and outputs move through five states: Draft, Validated, Reviewed, Approved, Archived. The turning point was a finance reconciliation &mdash; when its numbers tied out to finance&rsquo;s and explained the residual, it stopped being &ldquo;the AI thing&rdquo; and became a reference.</p>
+          <div class="out"><span>1,000+ queries from 35+ users</span><span>~60% less reporting effort</span><span>~$25M in liquidation-reduction opportunities surfaced</span></div>
+          <a class="more" href="agent-case-study.html">The six-layer architecture &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="working" style="background:var(--ivory2)">
+  <div class="narrow">
+    <div class="kick rv">Honest about myself</div>
+    <h2 class="rv">What I'm <em>working on</em></h2>
+    <p class="rv">Strengths are easy to list. The useful part of a profile is the other half — the things I'd tell a manager in the first week so we can plan around them.</p>
+    <div class="grid2">
+      <div class="card rv"><h4>I set deadlines on myself that don't respect the mess</h4><p>I commit to ambitious timelines that under-count edge cases, stakeholder loops and how long rigorous work actually takes. The fix I use: estimate, then add the review cycle explicitly before I say a date.</p></div>
+      <div class="card rv"><h4>I can over-engineer the answer</h4><p>My instinct is the most defensible estimate. Sometimes the stakeholder needs the good-enough one today. Principle 01 above is the discipline I built for this: ask what the decision is, then match the rigour.</p></div>
+      <div class="card rv"><h4>I hold on to analytical work I could hand off</h4><p>Because I care about rigour, I create bottlenecks. Leading a three-person team taught me to delegate against a checklist and review daily instead of doing — the playbook rollout in Principle 01 is that habit in practice.</p></div>
+      <div class="card rv"><h4>What I'm told I'm good at</h4><p>Earning stakeholder trust by explaining the why and flagging assumptions openly; going deep with limited or messy data; and breaking large analytical questions into pieces people can track.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reading">
+  <div class="narrow">
+    <div class="kick rv">Reading</div>
+    <h2 class="rv">References I keep <em>coming back to</em></h2>
+    <div class="reads">
+      <div class="read rv"><div class="t">Trustworthy Online Controlled Experiments<small>Kohavi, Tang &amp; Xu</small></div><div class="w">The book behind Principle 02. Guardrail metrics, novelty effects, and why the primary metric must be chosen before the test are all in here.</div></div>
+      <div class="read rv"><div class="t">The Effect<small>Nick Huntington-Klein</small></div><div class="w">The clearest treatment of difference-in-differences, matching and what "identification" actually means — the vocabulary of the experiment deep-dive.</div></div>
+      <div class="read rv"><div class="t">The Book of Why<small>Judea Pearl &amp; Dana Mackenzie</small></div><div class="w">The book behind Principle 08: why conditioning on a post-treatment variable destroys a causal estimate, explained without the algebra. Useful for stakeholders too.</div></div>
+      <div class="read rv"><div class="t">Building Effective Agents<small>Anthropic</small></div><div class="w">The essay that argues for simple, composable agent patterns over frameworks — the design stance behind the Inventory-Health Agent's six layers.</div></div>
+      <div class="read rv"><div class="t">Model Context Protocol — specification<small>modelcontextprotocol.io</small></div><div class="w">The standard the agent's governed tool layer is built on. Worth reading once, properly, before wiring any model to a database.</div></div>
+      <div class="read rv"><div class="t">Designing Data-Intensive Applications<small>Martin Kleppmann</small></div><div class="w">Batch versus stream, exactly-once, and the cost of latency — the chapter I reread before arguing for 15-minute micro-batches in Principle 06.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--ivory2)">
+  <div class="narrow">
+    <div class="kick rv">Recruiter FAQ</div>
+    <h2 class="rv">The questions every screen asks, <em>answered first</em></h2>
+    <div class="faq">
+      <div class="q rv"><div class="qq">What roles are you looking for?</div><div class="qa"><b>Senior or Staff Data Scientist</b>, and applied-AI roles where the job is building and validating LLM-based systems against business metrics. The common thread: own both the measurement and the system that acts on it.</div></div>
+      <div class="q rv"><div class="qq">Where are you, and would you relocate?</div><div class="qa"><b>New York City.</b> Open to relocation within the US for the right role.</div></div>
+      <div class="q rv"><div class="qq">Remote, hybrid or on-site?</div><div class="qa">All three work. Hybrid is my default preference; I've delivered in fully remote and fully on-site setups.</div></div>
+      <div class="q rv"><div class="qq">What are you currently doing?</div><div class="qa">Senior Analyst at Amazon, working on an LLM-based analytics agent, inventory and liquidation attribution, and perishables optimization.</div></div>
+      <div class="q rv"><div class="qq">Which domains would you move into?</div><div class="qa">Retail and e-commerce operations, fintech and fraud, subscription and media, marketplaces — anywhere there's a P&amp;L to measure against. I've shipped in four of those already.</div></div>
+      <div class="q rv"><div class="qq">What are you not looking for?</div><div class="qa">Pure dashboard-maintenance roles, or AI roles with no path to production. I want to be accountable for an outcome, not a deliverable.</div></div>
+      <div class="q rv"><div class="qq">What's the fastest way to assess fit?</div><div class="qa">Read the <a href="agent-case-study.html">agent case study</a> for AI roles or the <a href="experiment-case-study.html">measurement deep-dive</a> for experimentation roles, then <a href="tel:+16462291562">call</a> or <a href="mailto:emailsouravroy93@gmail.com">email</a>. I usually reply the same day.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="narrow">
+    <div class="kick">Let's build something measurable</div>
+    <h2>If that's how you'd want the work <em>done</em></h2>
+    <div class="ctas">
+      <a class="primary" href="mailto:emailsouravroy93@gmail.com">Email Sourav</a>
+      <a href="tel:+16462291562">Call +1 (646) 229-1562</a>
+      <a href="Sourav-Roy-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <a href="index.html">Back to the portfolio</a>
+    </div>
+    <p style="font-size:11px;color:#a49d8e;margin-top:40px;letter-spacing:.08em">Sourav Roy · Data Science &amp; AI · New York</p>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.08});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  const prog=document.getElementById('prog');
+  addEventListener('scroll',()=>{ const h=document.documentElement; prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'; },{passive:true});
+</script>
+</body>
+</html>

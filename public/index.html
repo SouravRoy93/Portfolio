@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sourav Roy — Data Science & AI</title>
-<meta name="description" content="Sourav Roy — data scientist specialising in experimentation, causal inference and applied GenAI. 9+ years at Amazon, EXL and Kantar; built NA Grocery's most-adopted GenAI agent, $17M margin delivered in 2025.">
+<meta name="description" content="Sourav Roy — data scientist specialising in experimentation, causal inference and applied GenAI. 9+ years at Amazon, EXL and Kantar; built an LLM analytics agent used by 35+ colleagues, $17M margin delivered in 2025.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -185,6 +185,7 @@
   .fgMore a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(176,141,62,.4);transition:.3s}
   .fgMore a:hover{border-color:var(--gold)}
   .fgMore a+br+a{display:inline-block;margin-top:6px}
+  .fgMore .fgAll{font-weight:500;letter-spacing:.04em}
   /* the six-layer stack */
   .fgStack{display:block;text-decoration:none;color:var(--ink);position:relative;background:#fbf9f4;border:1px solid rgba(176,141,62,.28);padding:38px 28px 24px;
     background-image:repeating-linear-gradient(0deg, rgba(176,141,62,.05) 0 1px, transparent 1px 26px),repeating-linear-gradient(90deg, rgba(176,141,62,.05) 0 1px, transparent 1px 26px);
@@ -454,7 +455,7 @@
     #chatFab{right:16px;bottom:16px;padding:12px 16px}
   }
 
-  /* ================= CHAPTER IV — THE SCREENING ROOM ================= */
+  /* ================= CHAPTER IV — THE CASE FILES ================= */
   #films{position:relative;min-height:100vh;width:100%;overflow:hidden;padding:0 0 9vh;color:#efe6d4;
     background:radial-gradient(1200px 800px at 50% 30%, #2b2119 0%, #1c150f 55%, #120c07 100%);}
   #films::before{content:'';position:absolute;top:0;left:0;right:0;height:26vh;z-index:1;pointer-events:none;
@@ -599,7 +600,7 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
   <a href="#flagship" data-t="★ Flagship · The AI agent"><i></i></a>
   <a href="#journey" data-t="II · The Journey"><i></i></a>
   <a href="#skills"  data-t="III · The Blueprint"><i></i></a>
-  <a href="#films"   data-t="IV · Screening Room"><i></i></a>
+  <a href="#films"   data-t="IV · The Case Files"><i></i></a>
   <a href="#contact" data-t="V · Get in touch"><i></i></a>
 </nav>
 
@@ -633,19 +634,19 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
       <div id="kicker">Data Scientist · Experimentation &amp; Applied GenAI</div>
       <h1 id="bigName" aria-label="Sourav Roy"><span class="ln" data-text="SOURAV"></span><span class="ln" data-text="ROY"></span></h1>
       <div id="role">Causal inference, experimentation &amp; LLM systems that move the P&amp;L — currently at <b>Amazon</b></div>
-      <p id="bio">I own both the measurement and the system that acts on it. At Amazon I built North American Grocery's most-adopted <b>generative AI agent</b> (Claude Opus in Kiro) — 100+ expert hours saved every week, <b>~$25M</b> in shrink opportunities surfaced — and redesigned shrink attribution to correct <b>~$17M</b> of misattributed loss while delivering <b>$17M</b> in margin through perishables interventions. Nine-plus years across <b>Amazon, EXL and Kantar</b>, spanning grocery operations, fintech fraud, streaming and luxury retail; MSBA from UC San Diego.</p>
+      <p id="bio">I own both the measurement and the system that acts on it. At Amazon I built an <b>LLM-based analytics agent</b> — 1,000+ queries from 35+ users, ~60% less reporting effort, <b>~$25M</b> in liquidation-reduction opportunities surfaced — and a days-on-hand decomposition that corrected <b>~$32M</b> of misattributed liquidation, while delivering <b>$17M</b> in margin through perishables optimization. Nine-plus years across <b>Amazon, EXL and Kantar</b>, spanning grocery operations, fintech fraud, streaming and luxury retail; MSBA from UC San Diego.</p>
       <div id="stats">
         <div class="stat"><div class="n">9+</div><div class="l">Years</div></div>
         <div class="stat"><div class="n">$17M</div><div class="l">Margin delivered · 2025</div></div>
-        <div class="stat"><div class="n">~$25M</div><div class="l">Surfaced by AI agent</div></div>
-        <div class="stat"><div class="n">100+</div><div class="l">Expert hrs saved / week</div></div>
+        <div class="stat"><div class="n">~$32M</div><div class="l">Misattribution corrected</div></div>
       </div>
       <div id="ctas">
         <a class="primary" href="Sourav-Roy-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
         <a href="agent-case-study.html">The AI agent · case study</a>
         <a href="https://www.linkedin.com/in/sourav-roy-12233828/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/SouravRoy93" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:souravroy.official93@gmail.com">Email</a>
+        <a href="mailto:emailsouravroy93@gmail.com">Email</a>
+        <a href="tel:+16462291562">Call</a>
       </div>
     </div>
   </div>
@@ -659,17 +660,18 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
     <div class="fgCopy">
       <div class="fgKick">Flagship · featured case study · Amazon</div>
       <h2>The Inventory-Health <em>Agent</em></h2>
-      <p class="fgLede">A generative AI agent — Claude Opus in Kiro — that became North American Grocery's most-adopted analyst. It plans the analysis, pulls from governed data through governed tools, computes deterministically, <b>validates before it speaks</b>, and hands every consequential choice back to a human.</p>
+      <p class="fgLede">An LLM-based analytics agent, built on a knowledge base and tool-calling skills, that automates inventory-health analysis, validation and executive reporting. It plans the analysis, pulls from governed data through governed tools, computes deterministically, <b>validates before it speaks</b>, and hands every consequential choice back to a human.</p>
       <div class="fgMetrics">
-        <div><b>100+ hrs</b><span>expert time returned weekly</span></div>
-        <div><b>~$25M</b><span>shrink opportunities surfaced</span></div>
-        <div><b>#1</b><span>most-adopted in NA Grocery</span></div>
+        <div><b>1,000+</b><span>queries from 35+ users</span></div>
+        <div><b>~60%</b><span>less reporting effort</span></div>
+        <div><b>~$25M</b><span>liquidation-reduction opportunities</span></div>
       </div>
       <div class="fgActs">
         <a class="fgBtn" href="agent-case-study.html">Read the full case study →</a>
         <span class="fgSub">Architecture · validation · review · adoption</span>
       </div>
-      <div class="fgMore">Also in depth: <a href="shrink-attribution-case-study.html">The Days-on-Hand Waterfall — how ~$17M of shrink found its real cause →</a><br><a href="experiment-case-study.html">Measuring what marketing actually moved — a causal-inference design end-to-end →</a></div>
+      <div class="fgMore"><a href="#films" class="fgAll">Browse all eight case studies &amp; three projects — Chapter IV →</a></div>
+      <div class="fgMore" style="border-top:none;padding-top:0;margin-top:10px">Also in depth: <a href="shrink-attribution-case-study.html">The Days-on-Hand Waterfall — how ~$32M of liquidation found its real cause →</a><br><a href="experiment-case-study.html">Measuring what marketing actually moved — a causal-inference design end-to-end →</a><br><a href="how-i-work.html">How I work — nine rules, each with the story that taught it, plus the recruiter FAQ →</a></div>
     </div>
     <a class="fgStack" href="agent-case-study.html" aria-label="Open the architecture case study">
       <div class="fgStamp">Plan A-07 · six layers</div>
@@ -771,21 +773,21 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
     </aside>
   </div>
 
-  <div class="chapCue" id="toChap4">Chapter IV — The Screening Room<span class="ar"></span></div>
+  <div class="chapCue" id="toChap4">Chapter IV — The Case Files<span class="ar"></span></div>
 </section>
 
-<!-- ================= CHAPTER IV — THE SCREENING ROOM ================= -->
+<!-- ================= CHAPTER IV — THE CASE FILES ================= -->
 <section id="films" aria-label="Projects">
   <div class="chapterHead">
     <div class="kick">Chapter IV</div>
-    <h2>The <em>Screening Room</em></h2>
-    <div class="note">Eight work case studies and three personal projects. Pick a reel to screen it.</div>
+    <h2>The <em>Case Files</em></h2>
+    <div class="note">Eight work case studies and three personal projects. Open a file to read the problem, the approach and the result.</div>
   </div>
 
   <div id="theater">
     <div id="beam"></div>
     <div id="screen">
-      <span class="frameLbl">Now screening</span>
+      <span class="frameLbl">Open file</span>
       <span class="frameNo" id="frameNo"></span>
       <div id="poster"></div>
       <div id="flick"></div>
@@ -807,20 +809,23 @@ addEventListener('pageshow', e=>{ if(e.persisted) window.scrollTo(0,0); });
 <section id="contact" aria-label="Contact">
   <div class="kick">Chapter V</div>
   <h2>Let's build something <em>measurable</em></h2>
-  <p class="lede">Nine-plus years turning messy data into decisions leaders act on — a GenAI agent executives use every week, <b>$17M</b> of margin delivered in 2025, <b>~$17M</b> of misattributed shrink corrected, <b>$50M+</b> in projected fraud losses averted, and experiments that moved real customer behaviour. If that's the kind of problem on your desk, I'd like to hear about it.</p>
+  <p class="lede">Nine-plus years turning messy data into decisions leaders act on — a GenAI agent executives use every week, <b>$17M</b> of margin delivered in 2025, <b>~$32M</b> of misattributed liquidation corrected, fraud detection supporting <b>$50M+</b> in potential future loss reduction, and experiments that moved real customer behaviour. If that's the kind of problem on your desk, I'd like to hear about it.</p>
 
   <div id="openTo"><span class="dot"></span>Open to Senior / Staff Data Science &amp; Analytics roles</div>
 
   <div id="contactActs">
     <a class="primary" href="Sourav-Roy-Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
-    <a href="mailto:souravroy.official93@gmail.com">Email me</a>
+    <a href="mailto:emailsouravroy93@gmail.com">Email me</a>
+    <a href="tel:+16462291562">Call +1 (646) 229-1562</a>
+    <a href="how-i-work.html">How I work &amp; FAQ</a>
     <a href="https://www.linkedin.com/in/sourav-roy-12233828/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/SouravRoy93" target="_blank" rel="noopener">GitHub</a>
   </div>
 
   <div id="contactMeta">
     <div><b>Based in</b>New York, USA · open to relocation</div>
-    <div><b>Email</b><a href="mailto:souravroy.official93@gmail.com">souravroy.official93@gmail.com</a></div>
+    <div><b>Email</b><a href="mailto:emailsouravroy93@gmail.com">emailsouravroy93@gmail.com</a></div>
+    <div><b>Phone</b><a href="tel:+16462291562">+1 (646) 229-1562</a></div>
     <div><b>Currently</b>Senior Analyst at Amazon</div>
   </div>
 
@@ -1078,10 +1083,10 @@ const ERAS = [
     chips:['Experimentation','Machine learning','Decision science'] },
   { yr:'2022 – 2025', where:'EXL Services', role:'Lead Data Scientist',
     body:`Owning strategy and a team. Led a three-person team across product analytics, data science and data engineering; developed an e-commerce <b>growth strategy and real-time dashboard</b> that contributed to <b>7% customer-base growth</b> in six months. A/B-tested call-center journeys (<b>+8% upsell</b>, 20+ agent-hours saved daily), built ETL pipelines and a fraud Tableau dashboard, and wired near-real-time detection supporting <b>$50M+</b> in future loss reduction.`,
-    chips:['Team lead','A/B testing','ETL','Fraud analytics','$50M+ averted'] },
-  { yr:'2025 – Present', where:'Amazon', role:'Senior Analyst',
-    body:`Where GenAI meets the P&L. Built North American Grocery's <b>most-adopted generative AI agent</b> (Claude Opus in Kiro) — automating inventory-health reporting, validation and self-service analysis for executive reviews, saving <b>100+ expert hours weekly</b> and surfacing <b>~$25M</b> in shrink opportunities — alongside <b>GenAI Shrink Playbooks</b> that lifted shrink-KPI compliance ~22%. Redesigned shrink attribution with a days-on-hand waterfall, correcting <b>~$17M</b> of misattributed shrink and setting 2026 category goals. Led perishables interventions with service-level and buy-down models: shrink −150+ bps, over-ordering −6%, <b>$17M</b> margin in 2025.`,
-    chips:['GenAI agent · Claude / Kiro','~$25M surfaced','$17M margin','Shrink attribution'] },
+    chips:['Team lead','A/B testing','ETL','Fraud analytics','Near-real-time detection'] },
+  { yr:'2025 – Present', where:'Amazon', role:'Senior Analyst (Data Science, Inventory Optimization & GenAI)',
+    body:`Where GenAI meets the P&L. Built an <b>LLM-based analytics agent</b> (knowledge base plus tool-calling skills) that automates inventory-health analysis, validation and executive reporting — <b>1,000+ queries from 35+ users</b>, reporting effort cut ~60%, <b>~$25M</b> in liquidation-reduction opportunities surfaced. Designed a days-on-hand decomposition model that attributes excess inventory to buying, forecast, sales and liquidation drivers, correcting <b>~$32M</b> of misattributed liquidation and setting 2026 category inventory targets. Built service-level and buy-down optimization models for perishables: liquidation −150+ bps, over-ordering −6%, <b>$17M</b> margin in 2025.`,
+    chips:['LLM analytics agent','~$25M surfaced','$17M margin','~$32M corrected'] },
 ];
 
 const total = track.getTotalLength();
@@ -1230,17 +1235,17 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
   /* No self-ratings. Every entry is: [capability, where it was used, the evidence, optional deep-dive link] */
   const ROOMS=[
     {tag:'01', name:'Applied GenAI & Agents', cat:'Applied GenAI & Agents', skills:[
-      ['Agent architecture & orchestration','Amazon · 2025',
-        'Designed and built a six-layer analytical agent — intent &amp; mode router, domain-context engine, planner, tool orchestrator, analytical reasoning, narrative generation — that became North American Grocery’s <b>most-adopted GenAI agent</b>: 100+ expert hours returned weekly, ~$25M in shrink opportunities surfaced.','agent-case-study.html'],
-      ['Claude Opus · Kiro','Amazon · 2025',
-        'The model and the agentic development environment the agent runs on. Thirteen analytical modes, from one-line questions to leadership bridges, each with its own templates, validations and output contract.','agent-case-study.html'],
-      ['MCP tool integration','Amazon · 2025',
-        'Wired the agent to a BI-platform MCP server and a data-catalog MCP server, a read-only SQL execution service and a deterministic local runtime — governed access, never raw credentials; independent queries in parallel, dependent ones sequenced.','agent-case-study.html'],
-      ['Validation &amp; guardrail design','Amazon · 2025',
+      ['Agent architecture & orchestration','Amazon',
+        'Designed and built a six-layer analytical agent — intent &amp; mode router, domain-context engine, planner, tool orchestrator, analytical reasoning, narrative generation — used by <b>35+ colleagues</b> for 1,000+ queries: reporting effort cut ~60%, ~$25M in liquidation-reduction opportunities surfaced.','agent-case-study.html'],
+      ['LLM agent development','Amazon',
+        'A frontier LLM in an agentic development environment, extended with a knowledge base and tool-calling skills. Thirteen analytical modes, from one-line questions to leadership bridges, each with its own templates, validations and output contract.','agent-case-study.html'],
+      ['MCP tool integration','Amazon',
+        'Wired the agent to BI and data-catalog tools over MCP, a read-only SQL execution service and a deterministic local runtime — governed access, never raw credentials; independent queries in parallel, dependent ones sequenced.','agent-case-study.html'],
+      ['Validation &amp; guardrail design','Amazon',
         'Validation as part of execution, not formatting: scope, date, query, metric-and-denominator, freshness and cross-source reconciliation checks; a failed control blocks confident reporting. Read-only by default; confirmation for any write, send or deploy.','agent-case-study.html'],
-      ['Human-in-the-loop review','Amazon · 2025',
+      ['Human-in-the-loop review','Amazon',
         'Five output states — Draft → Validated → Reviewed → Approved → Archived — with every consequential choice (scope, hypotheses, owners, publication) returned to the user. Every run ships raw outputs, execution IDs, assumptions, freshness and checksums.','agent-case-study.html'],
-      ['LLM-generated operational playbooks','Amazon · 2025',
+      ['LLM-generated operational playbooks','Amazon',
         'GenAI Shrink Playbooks: LLMs read shrink patterns and generate SOP recommendations for VP/Director weekly reviews — shrink-KPI compliance up <b>~22%</b>.']]},
     {tag:'02', name:'Experimentation & Causal Inference', cat:'Experimentation & Causal Inference', skills:[
       ['A/B test design &amp; analysis','Kantar · EXL',
@@ -1256,17 +1261,17 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       ['Regression &amp; impact estimation','All roles',
         'Linear and logistic regression as the backbone of driver analysis, propensity models and impact estimates — interpretable first, with statsmodels and scikit-learn.']]},
     {tag:'03', name:'Analytical Design & Attribution', cat:'Analytical Design & Attribution', skills:[
-      ['Sequential attribution frameworks','Amazon · 2025',
-        'The days-on-hand waterfall: twelve ordered buckets from demand to policy to buffers to residual, gated on ordering behaviour. Corrected <b>~$17M</b> of misattributed shrink and became the basis for 2026 category goals.','shrink-attribution-case-study.html'],
-      ['Metric &amp; semantic-rule design','Amazon · 2025',
+      ['Sequential attribution frameworks','Amazon',
+        'The days-on-hand waterfall: twelve ordered buckets from demand to policy to buffers to residual, gated on ordering behaviour. Corrected <b>~$32M</b> of misattributed liquidation and became the basis for 2026 category inventory targets.','shrink-attribution-case-study.html'],
+      ['Metric &amp; semantic-rule design','Amazon',
         'Controlled business definitions — week calendar, denominators, active-site rules, assortment classes, goal mappings — standardised across fulfilment formats so sites compare like-for-like and the agent never treats a column as self-explanatory.','agent-case-study.html'],
-      ['Shrink &amp; inventory-health analytics','Amazon · 2025',
-        'Led perishables interventions on service-level and buy-down models built from forecast error and demand volatility: shrink <b>−150+ bps</b>, over-ordering <b>−6%</b>, <b>$17M</b> margin in 2025.'],
+      ['Shrink &amp; inventory-health analytics','Amazon',
+        'Led perishables interventions on service-level and buy-down models built from forecast error and demand volatility: liquidation <b>−150+ bps</b>, over-ordering <b>−6%</b>, <b>$17M</b> margin in 2025.'],
       ['Customer lifetime value modelling','Kantar',
         'Tech lead for a supervised LTV model in R and SQL enabling targeted marketing — average customer LTV up <b>6%</b>.'],
       ['Segmentation &amp; targeting','Kantar',
         'Engagement analysis in R and Python for a US luxury jewelry brand informing targeted advertising (<b>+5%</b> repeat purchases); behavioural and geographic segmentation for an entertainment client’s theatrical campaign.'],
-      ['Weekly-review bridges &amp; driver analysis','Amazon · 2025',
+      ['Weekly-review bridges &amp; driver analysis','Amazon',
         'Contribution-to-change and contribution-to-miss decompositions, concentration by item and site, gross-loss versus positive-adjustment bridges — the quantitative layer of VP/Director reviews.','agent-case-study.html']]},
     {tag:'04', name:'Machine Learning & Statistics', cat:'Machine Learning & Statistics', skills:[
       ['Tree ensembles · XGBoost','Amazon · EXL',
@@ -1275,7 +1280,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
         'A production Python NLP system that mines unstructured customer feedback — manual review effort down <b>90%+</b>. On GitHub: multi-label tag prediction over Stack Overflow questions (TF-IDF, multi-label classification).'],
       ['Recommenders &amp; matrix factorization','Personal',
         'From similarity-based collaborative filtering to rating prediction with bias terms to latent-factor matrix factorization, each step measured against the last.'],
-      ['Forecast-error &amp; demand-volatility modelling','Amazon · 2025',
+      ['Forecast-error &amp; demand-volatility modelling','Amazon',
         'Service-level and buy-down models that decide how much to pull back, and where, from forecast error and volatility rather than point forecasts.'],
       ['Clustering &amp; cohorting','Kantar · EXL',
         'Segmentation for targeting, behaviour analysis and cohort construction across streaming, luxury retail and e-commerce clients.'],
@@ -1285,10 +1290,10 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       ['SQL at warehouse scale','Amazon · EXL · Kantar',
         'Daily item × site × day pipelines; bounded, partition-filtered, read-only query patterns; dedup-before-denominator and chunked extraction rules codified into the agent’s query guardrails.','agent-case-study.html'],
       ['ETL &amp; near-real-time pipelines','EXL',
-        'Designed and optimised end-to-end ETL for a financial-services client; partnered with product and engineering to integrate near-real-time data that accelerated fraud detection — <b>$50M+</b> projected loss reduction.'],
+        'Designed and optimised end-to-end ETL for a financial-services client; partnered with product and engineering to integrate near-real-time data that accelerated fraud detection — supporting <b>$50M+</b> in potential future loss reduction.'],
       ['Python data stack','All roles',
         'pandas, NumPy, scikit-learn, statsmodels — the working toolkit under every model, pipeline and analysis; Jupyter and Git as the daily environment.'],
-      ['Deterministic analysis runtime &amp; reproducibility','Amazon · 2025',
+      ['Deterministic analysis runtime &amp; reproducibility','Amazon',
         'Local deterministic computation over immutable raw extracts: joins, period classification, contribution math, derived files with run manifests and SHA-256 checksums.','agent-case-study.html'],
       ['Cloud platforms','Amazon · EXL · Kantar',
         'AWS, Google Cloud and Databricks across production and client engagements — the platforms under the pipelines above.'],
@@ -1301,19 +1306,19 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
         'Led a three-person team to an e-commerce growth strategy and real-time dashboard that contributed to <b>7%</b> customer-base growth in six months.'],
       ['Looker &amp; BI platforms','EXL · Amazon',
         'Executive reporting in Looker; dashboard-first metric sourcing inside the agent so its numbers match what leaders already see.'],
-      ['Executive narratives &amp; bridges','Amazon · 2025',
+      ['Executive narratives &amp; bridges','Amazon',
         'VP/Director weekly-review narratives that keep observed facts, hypotheses and recommended follow-up separate — and that moved network-wide decisions.','agent-case-study.html'],
-      ['Statistical graphics','Kantar · all roles',
+      ['Statistical graphics','Kantar',
         'Matplotlib, Seaborn and ggplot2 for diagnostics and readouts; the waterfall and DiD visuals in these case studies are built from the same instincts.']]},
     {tag:'07', name:'Leadership & Influence', cat:'Leadership & Influence', skills:[
-      ['Team leadership','EXL · 2022–2025',
+      ['Team leadership','EXL',
         'Led a three-person team across product analytics, data science and data engineering; owned the analytical strategy for an e-commerce client’s growth.'],
       ['Technical leadership','Kantar',
         'Tech lead for two data scientists building the customer-LTV model in R and SQL.'],
       ['Cross-functional delivery','Amazon · EXL',
         'Led perishables interventions across buying, operations and finance; partnered with product and engineering to integrate near-real-time fraud data.'],
-      ['Driving adoption','Amazon · 2025',
-        'Took an agent from one team’s weekly review to the most-adopted GenAI agent in North American Grocery — by making its numbers reconcile before making them pretty.','agent-case-study.html'],
+      ['Driving adoption','Amazon',
+        'Took an agent from one team’s weekly review to 35+ users and 1,000+ queries — by making its numbers reconcile before making them pretty.','agent-case-study.html'],
       ['Executive stakeholder management','Amazon · Kantar',
         'Regular VP/Director audiences; presenting lower-bound estimates with their caveats and still getting the reallocation approved.'],
       ['Mentoring','All roles',
@@ -1420,7 +1425,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
 <script>
 'use strict';
 /* ============================================================
-   CHAPTER IV — THE SCREENING ROOM
+   CHAPTER IV — THE CASE FILES
    Selected GitHub projects screened one reel at a time. Click a film
    frame (or the arrows) to project it; a shutter flicker sells the cut.
    IIFE-scoped; all motion reuses the loaded GSAP.
@@ -1443,45 +1448,45 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
 
   const REELS=[
     /* ---------- feature presentations: work ---------- */
-    { kind:'feature', kick:'Agentic AI · Executive Analytics', title:'The Inventory-Health AI Agent', short:'GenAI Agent · Claude in Kiro',
+    { kind:'feature', kick:'Agentic AI · Executive Analytics', title:'The Inventory-Health AI Agent', short:'GenAI Analytics Agent',
       org:'Amazon · 2025 – Present', icon:ICON.agent, deep:'agent-case-study.html', flag:true,
-      metrics:[{v:'100+ hrs',l:'Expert time saved / week'},{v:'~$25M',l:'Shrink opportunities surfaced'},{v:'#1',l:'Most-adopted in NA Grocery'}],
-      tech:['Claude Opus','Kiro','Agent Design','Validation Layer','Python','SQL'],
+      metrics:[{v:'1,000+',l:'Queries from 35+ users'},{v:'~60%',l:'Less reporting effort'},{v:'~$25M',l:'Liquidation-reduction opportunities'}],
+      tech:['LLMs','Tool Calling','Agent Design','Validation Layer','Python','SQL'],
       problem:'Inventory-health reporting for executive business reviews depended on subject-matter experts hand-building, validating and re-explaining the same analyses every week — slow, inconsistent, and impossible for leaders to query on their own.',
-      approach:'Built North American Grocery’s <b>most-adopted generative AI agent</b> on <b>Claude Opus in Kiro</b>: it automates inventory-health reporting, runs validation against source data before anything reaches a review, and gives executives <b>self-service analysis</b> in plain language.',
-      result:'Saves <b>100+ subject-matter-expert hours every week</b> and has surfaced <b>~$25M</b> in shrink-reduction opportunities that manual reporting had missed.' },
+      approach:'Built an <b>LLM-based analytics agent</b> with a knowledge base and tool-calling skills: it automates inventory-health reporting, runs validation against source data before anything reaches a review, and gives executives <b>self-service analysis</b> in plain language.',
+      result:'Scaled to <b>1,000+ queries from 35+ users</b>, cut reporting effort <b>~60%</b>, and surfaced <b>~$25M</b> in liquidation-reduction opportunities that manual reporting had missed.' },
 
     { kind:'feature', kick:'GenAI · Operations', title:'GenAI Shrink Playbooks', short:'GenAI Shrink Playbooks',
       org:'Amazon · 2025 – Present', icon:ICON.ai,
-      metrics:[{v:'~22%',l:'KPI compliance ↑'},{v:'NA-wide',l:'Deployment'},{v:'VP/Dir',l:'Audience'}],
+      metrics:[{v:'~22%',l:'KPI compliance ↑'},{v:'Network',l:'Deployment'},{v:'VP/Dir',l:'Audience'}],
       tech:['LLMs / GenAI','Python','SQL','SOP Automation'],
-      problem:'Shrink was diagnosed inconsistently across the North American network. Clearance execution varied site to site, and leaders had no standard, evidence-based playbook to act on.',
+      problem:'Shrink was diagnosed inconsistently across the network. Clearance execution varied site to site, and leaders had no standard, evidence-based playbook to act on.',
       approach:'Built and scaled <b>GenAI Shrink Playbooks</b> — LLMs that read shrink patterns and generate actionable SOP recommendations — then wired their output directly into VP and Director weekly business reviews.',
-      result:'Standardised clearance execution across NA and lifted shrink-KPI compliance <b>~22% network-wide</b>, making the playbooks the default language for shrink decisions.' },
+      result:'Standardised clearance execution and lifted shrink-KPI compliance <b>~22% network-wide</b>, making the playbooks the default language for shrink decisions.' },
 
-    { kind:'feature', kick:'Attribution · Analytical Design', title:'Shrink Attribution Waterfall', short:'Shrink Attribution · $17M corrected',
+    { kind:'feature', kick:'Attribution · Analytical Design', title:'Shrink Attribution Waterfall', short:'Liquidation Attribution · $32M corrected',
       org:'Amazon · 2025 – Present', icon:ICON.waterfall, deep:'shrink-attribution-case-study.html',
-      metrics:[{v:'~$17M',l:'Misattributed shrink corrected'},{v:'12',l:'Attribution buckets'},{v:'2026',l:'Category goals informed'}],
+      metrics:[{v:'~$32M',l:'Misattributed liquidation corrected'},{v:'12',l:'Attribution buckets'},{v:'2026',l:'Category goals informed'}],
       tech:['Days-on-Hand Decomposition','SQL','Python','Metric Design'],
       problem:'Shrink was being attributed inconsistently — buying, forecast, sales and expiration effects were tangled together, so categories were held to goals built on numbers that pointed at the wrong causes.',
       approach:'Redesigned attribution as a <b>days-on-hand waterfall</b> that decomposes shrink across buying, forecast, sales and shrink itself, with standardised categories and explicit expiration rules so every dollar lands on one cause.',
-      result:'Corrected <b>~$17M</b> of misattributed shrink and became the basis for <b>2026 category goals</b>.' },
+      result:'Corrected <b>~$32M</b> of misattributed liquidation and became the basis for <b>2026 category inventory targets</b>.' },
 
     { kind:'feature', kick:'Margin · Perishables Interventions', title:'Perishables Shrink Reduction', short:'Shrink Reduction · $17M margin',
       org:'Amazon · 2025', icon:ICON.box,
-      metrics:[{v:'$17M',l:'Margin improvement · 2025'},{v:'150+ bps',l:'Shrink ↓'},{v:'−6%',l:'Over-ordering'}],
+      metrics:[{v:'$17M',l:'Margin improvement · 2025'},{v:'150+ bps',l:'Liquidation ↓'},{v:'−6%',l:'Over-ordering'}],
       tech:['Service-Level Models','Buy-Down Models','Forecast Error','Demand Volatility','SQL','Python'],
       problem:'Perishables were bleeding margin: high-velocity items were over-ordered against volatile demand, spoiled on the shelf, and the interventions that could fix it sat across several teams.',
       approach:'Led cross-functional perishables interventions built on <b>service-level and buy-down models</b> that use forecast error and demand volatility to decide how much to pull back, and where.',
-      result:'Reduced shrink by <b>150+ basis points</b> and over-ordering by <b>6%</b>, delivering <b>$17M</b> in margin improvement in 2025.' },
+      result:'Reduced liquidation by <b>150+ basis points</b> and over-ordering by <b>6%</b>, delivering <b>$17M</b> in margin improvement in 2025.' },
 
     { kind:'feature', kick:'Risk · Real-Time Data', title:'Near-Real-Time Fraud Detection', short:'Fraud Detection · $50M',
       org:'EXL · Finance client', icon:ICON.shield,
-      metrics:[{v:'$50M+',l:'Losses averted'},{v:'Near-RT',l:'Detection latency'}],
+      metrics:[{v:'$50M+',l:'Potential loss reduction'},{v:'Near-RT',l:'Detection latency'}],
       tech:['ETL','Tableau','SQL','Python'],
       problem:'A finance-sector client was detecting fraud too late — data landed in batches and fraud KPIs were reported well after the losses had occurred.',
       approach:'Designed and optimised end-to-end <b>ETL pipelines</b>, single-handedly built a Tableau fraud-KPI dashboard, and partnered with product and engineering to integrate near-real-time data.',
-      result:'Accelerated detection and sharpened reporting accuracy — projected to reduce future fraud losses by <b>over $50M</b>.' },
+      result:'Accelerated detection and sharpened reporting accuracy — supporting potential future fraud-loss reductions of <b>over $50M</b>.' },
 
     { kind:'feature', kick:'Experimentation', title:'Call-Journey Experimentation', short:'Call-Journey A/B Tests',
       org:'EXL · 2022 – 2025', icon:ICON.ab,
@@ -1519,11 +1524,11 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
       repo:'https://github.com/SouravRoy93/StackOverflow-Tag-Prediction',
       tech:['Python','NLP','TF-IDF','Multi-label Classification'],
       blurb:'Predicting the tags of a Stack Overflow question from its title and body — a large-scale <b>multi-label text classification</b> problem over noisy, code-laden technical language, where each question can carry several correct labels at once.' },
-    { kind:'short', kick:'Computer Vision', title:'Simple Image Detection', short:'Image Detection',
+    { kind:'short', kick:'ML from first principles', title:'Handwritten-Digit Classifier', short:'Digit Classifier',
       org:'Personal · Jupyter, Python', icon:ICON.img,
       repo:'https://github.com/SouravRoy93/Simple-Image-detection',
-      tech:['Python','Jupyter','Computer Vision'],
-      blurb:'A hands-on <b>computer-vision</b> notebook that takes image detection end to end — loading and preparing image data, running detection, and reading the results — built to make the mechanics of vision models concrete.' },
+      tech:['Python','Jupyter','Logistic Regression','Gradient Descent'],
+      blurb:'Logistic regression implemented <b>from scratch with gradient descent</b> to classify handwritten digits (3 vs. 5) from 8×8 binary bitmaps — no libraries doing the learning, so every step of the optimisation is visible.' },
   ];
 
   const poster=document.getElementById('poster');
@@ -1538,7 +1543,7 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
   REELS.forEach((r,i)=>{
     if(r.kind!==lastKind){
       const lbl=document.createElement('div'); lbl.className='stripGrp';
-      lbl.textContent = r.kind==='feature' ? 'Feature presentations — work' : 'Short films — personal projects';
+      lbl.textContent = r.kind==='feature' ? 'Case files — work' : 'Side projects — personal';
       strip.appendChild(lbl); lastKind=r.kind;
     }
     const feature=r.kind==='feature';
@@ -1662,21 +1667,21 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
   -------------------------------------------------------------------- */
   const CHAT_API = 'https://sourav-portfolio-chat.onrender.com/api/chat';
 
-  const EMAIL='souravroy.official93@gmail.com', PHONE='+1 (646) 229-1562';
-  const CONTACT=`<a href="mailto:${EMAIL}">${EMAIL}</a> or ${PHONE}`;
+  const EMAIL='emailsouravroy93@gmail.com', PHONE='+1 (646) 229-1562';
+  const CONTACT=`<a href="mailto:${EMAIL}">${EMAIL}</a> or <a href="tel:+16462291562">${PHONE}</a>`;
 
   /* ---------- the knowledge base ---------- */
   const KB=[
     {k:['who is sourav','about you','about him','tell me about','introduce','summary','who are you','elevator pitch','background','who is he','who he is','summarize','summarise','overview','his career','career summary','profile','bio'],
-     a:`I'm a data scientist specialising in <b>experimentation, causal inference and applied GenAI</b>, with <b>9+ years</b> across Amazon, EXL Services and Kantar. My work sits where analytics meets real money — at Amazon I built North American Grocery's most-adopted <b>generative AI agent</b> (100+ expert hours saved weekly, ~$25M in shrink opportunities surfaced), corrected <b>~$17M</b> of misattributed shrink, and delivered <b>$17M</b> in margin in 2025; earlier, near-real-time fraud detection supporting <b>$50M+</b> in future loss reduction. I hold an <b>MSBA from UC San Diego</b> and a B.Tech from NIT Durgapur.`},
+     a:`I'm a data scientist specialising in <b>experimentation, causal inference and applied GenAI</b>, with <b>9+ years</b> across Amazon, EXL Services and Kantar. My work sits where analytics meets real money — at Amazon I built an <b>LLM-based analytics agent</b> (1,000+ queries from 35+ users, ~60% less reporting effort, ~$25M in liquidation-reduction opportunities surfaced), corrected <b>~$32M</b> of misattributed liquidation, and delivered <b>$17M</b> in margin in 2025; earlier, near-real-time fraud detection supporting <b>$50M+</b> in future loss reduction. I hold an <b>MSBA from UC San Diego</b> and a B.Tech from NIT Durgapur.`},
     {k:['current role','where do you work','who do you work for','current job','right now','currently','present role','amazon role'],
-     a:`I'm at <b>Amazon</b> (title: Senior Analyst) since February 2025, working as the data scientist behind North American Grocery's most-adopted GenAI agent, shrink attribution and reduction, and buying/service-level optimisation.`},
+     a:`I'm at <b>Amazon</b> (title: Senior Analyst — Data Science, Inventory Optimization &amp; GenAI) since February 2025, working on an LLM-based analytics agent, inventory and liquidation attribution, and buying/service-level optimisation.`},
     {k:['how many years','years of experience','experience level','how long','seniority','yoe'],
      a:`<b>9+ years</b> of professional data science and analytics experience — Kantar (2016–2020), EXL Services (2020–2021 and 2022–2025), and Amazon (2025–present), with an MSBA at UC San Diego in between.`},
     {k:['genai','gen ai','llm','llms','generative','ai experience','large language','chatgpt','claude','agentic'],
-     a:`This is my most current work, and there are two pieces. First, I built North American Grocery's <b>most-adopted generative AI agent</b> using <b>Claude Opus in Kiro</b> — it automates inventory-health reporting, validates its own outputs against source data, and gives executives self-service analysis for business reviews; it saves <b>100+ subject-matter-expert hours every week</b> and has surfaced <b>~$25M</b> in shrink-reduction opportunities. Second, <b>GenAI Shrink Playbooks</b> — LLMs that read shrink patterns and generate SOP recommendations for VP/Director reviews, lifting shrink-KPI compliance <b>~22%</b>. The full architecture — six layers, validation-as-execution, human-in-the-loop review and the adoption story — is written up in the <a href="agent-case-study.html">flagship case study</a>.`},
+     a:`This is my most current work, and there are two pieces. First, I built an <b>LLM-based analytics agent</b> (knowledge base plus tool-calling skills) — it automates inventory-health analysis, validates its own outputs against source data, and produces executive reporting; it has scaled to <b>1,000+ queries from 35+ users</b>, cut reporting effort <b>~60%</b>, and surfaced <b>~$25M</b> in liquidation-reduction opportunities. Second, <b>GenAI Shrink Playbooks</b> — LLMs that read shrink patterns and generate SOP recommendations for VP/Director reviews, lifting shrink-KPI compliance <b>~22%</b>. The full architecture — six layers, validation-as-execution, human-in-the-loop review and the adoption story — is written up in the <a href="agent-case-study.html">flagship case study</a>.`},
     {k:['amazon','what do you do at amazon','amazon work','shrink'],
-     a:`At Amazon I've delivered four main things: North American Grocery's <b>most-adopted GenAI agent</b> (Claude Opus in Kiro — 100+ expert hours saved weekly, ~$25M in shrink opportunities surfaced), <b>GenAI Shrink Playbooks</b> (~22% KPI-compliance lift), a redesigned <b>shrink attribution waterfall</b> that corrected ~$17M of misattributed shrink and set 2026 category goals (<a href="shrink-attribution-case-study.html">deep-dive with an interactive worked example</a>), and cross-functional <b>perishables interventions</b> using service-level and buy-down models (shrink −150+ bps, over-ordering −6%, <b>$17M</b> margin in 2025).`},
+     a:`At Amazon I've delivered four main things: an <b>LLM-based analytics agent</b> (1,000+ queries from 35+ users, ~60% less reporting effort, ~$25M in liquidation-reduction opportunities surfaced), <b>GenAI Shrink Playbooks</b> (~22% KPI-compliance lift), a <b>days-on-hand decomposition model</b> that corrected ~$32M of misattributed liquidation and set 2026 category inventory targets (<a href="shrink-attribution-case-study.html">deep-dive with an interactive worked example</a>), and cross-functional <b>perishables interventions</b> using service-level and buy-down models (liquidation −150+ bps, over-ordering −6%, <b>$17M</b> margin in 2025).`},
     {k:['exl','exl services','staff data scientist','fraud'],
      a:`I had two runs at EXL. As <b>Lead Data Scientist</b> (2022–2025) I led a three-person team across product analytics, data science and data engineering, developed an e-commerce growth strategy and real-time dashboard that contributed to <b>7% customer-base growth</b>, ran call-journey A/B tests (<b>+8% upsell</b>, 20+ agent-hours saved daily), and built ETL pipelines plus a fraud dashboard — with near-real-time detection supporting <b>$50M+</b> in future loss reduction. Earlier, as <b>Senior Data Scientist</b> (2020–2021), I built an NLP system that cut manual feedback review by over 90%.`},
     {k:['kantar','early career','first job','started career'],
@@ -1684,7 +1689,9 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
     {k:['education','degree','study','studied','university','college','school','msba','ucsd','uc san diego','nit','durgapur','qualification'],
      a:`<b>M.S. in Business Analytics</b> from the University of California, San Diego (Rady School, 2022), and a <b>B.Tech in Electrical Engineering</b> from the National Institute of Technology, Durgapur (2016).`},
     {k:['biggest impact','impact','achievement','proudest','accomplishment','results','roi','value delivered','money saved'],
-     a:`The headline numbers, stated precisely: <b>$17M</b> of realised margin improvement in 2025 from perishables interventions; <b>~$17M</b> of misattributed shrink corrected through the attribution redesign; <b>~$25M</b> in shrink-reduction opportunities surfaced by the GenAI agent, which also saves 100+ expert hours a week; <b>$50M+</b> in projected future fraud-loss reduction at EXL; and a string of experiment wins — +8% conversion, +8% upsell, +5% retention.`},
+     a:`The headline numbers, stated precisely: <b>$17M</b> of realised margin improvement in 2025 from perishables interventions; <b>~$32M</b> of misattributed liquidation corrected through the days-on-hand decomposition; <b>~$25M</b> in liquidation-reduction opportunities surfaced by the LLM agent, which also cut reporting effort ~60%; <b>$50M+</b> in projected future fraud-loss reduction at EXL; and a string of experiment wins — +8% conversion, +8% upsell, +5% retention.`},
+    {k:['how do you work','working style','principles','how he works','approach to work','weakness','weaknesses','strengths','relocat','remote','hybrid','on-site','onsite','faq','looking for','what roles'],
+     a:`I wrote this up properly: <a href="how-i-work.html">How I work</a> — nine operating principles, each with the real project that taught it, what I'm working on about myself, and a <a href="how-i-work.html#faq">recruiter FAQ</a> covering target roles, location and relocation, remote/hybrid, and what I'm not looking for. Short version: Senior / Staff Data Science and applied-AI roles, based in New York, open to relocation, hybrid by preference but flexible.`},
     {k:['skills','tech stack','technologies','tools','what can you do','technical skills','stack'],
      a:`Core stack: <b>Python, SQL and R</b>; Pandas/NumPy and scikit-learn; Tableau and Looker for executive dashboards; AWS, GCP and Databricks; Git, Jupyter and RStudio. Methodologically I'm strongest in <b>experimentation and causal inference</b> (A/B testing, CUPED, PSM, DiD) and applied ML (regression, tree models/XGBoost, clustering, NLP).`},
     {k:['python','programming language','code','coding'],
@@ -1706,9 +1713,9 @@ document.getElementById('toChap3').addEventListener('click', ()=>{
     {k:['leadership','manage','team','mentor','lead','managed','people','direct reports','stakeholder'],
      a:`I've <b>managed a team of three</b> at EXL (product analyst, data scientist and data engineer) and tech-led a team of two at Kantar. I mentor junior analysts, and much of my value is translating complex analysis into executive-ready narratives — my Amazon work drives <b>VP and Director</b> weekly business reviews.`},
     {k:['forecast','forecasting','demand','inventory','optimization','optimisation','supply chain'],
-     a:`At Amazon I led cross-functional perishables interventions built on <b>service-level and buy-down models</b> that use forecast error and demand volatility — reducing shrink by <b>150+ basis points</b> and over-ordering by <b>6%</b>, and delivering <b>$17M</b> in margin improvement in 2025.`},
+     a:`At Amazon I led cross-functional perishables interventions built on <b>service-level and buy-down models</b> that use forecast error and demand volatility — reducing liquidation by <b>150+ basis points</b> and over-ordering by <b>6%</b>, and delivering <b>$17M</b> in margin improvement in 2025.`},
     {k:['project','projects','github','portfolio project','side project','personal project','recommender','tag prediction','image detection','computer vision'],
-     a:`Beyond work, I've built a <b>Recommender System</b> (similarity baseline through to latent-factor matrix factorization), a <b>Stack Overflow Tag Prediction</b> multi-label NLP model, and a <b>computer-vision image detection</b> notebook. You can see them in the Screening Room chapter of this site — though note my GitHub account is temporarily unavailable.`},
+     a:`Beyond work, I've built a <b>Recommender System</b> (similarity baseline through to latent-factor matrix factorization), a <b>Stack Overflow Tag Prediction</b> multi-label NLP model, and a from-scratch <b>logistic-regression digit classifier</b> (gradient descent on 8×8 handwritten-digit bitmaps). All three are on <a href="https://github.com/SouravRoy93" target="_blank" rel="noopener">GitHub</a> and in the Case Files chapter of this site.`},
     {k:['location','where are you based','where do you live','city','based','relocate','relocation','move','remote'],
      a:`I'm based in <b>New York, USA</b>, and I'm <b>open to relocation</b>.`},
     {k:['available','availability','looking','open to','job search','new role','hiring','opportunity','interested in'],
